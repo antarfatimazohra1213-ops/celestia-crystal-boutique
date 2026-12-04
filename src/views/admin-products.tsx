@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { Plus, Save, Trash2 } from "lucide-react";
+import { ImagePlus, Plus, Save, Trash2, Upload } from "lucide-react";
 import { toast } from "sonner";
 import { img } from "@/config";
 import { AdminShell, Field, areaCls, fieldCls } from "@/components/admin/admin-shell";
 import { ImagePicker } from "@/components/admin/image-picker";
-import { adminErrorMessage, useAdminAction, useAdminStore } from "@/lib/admin-client";
+import { adminErrorMessage, uploadAdminImage, useAdminAction, useAdminStore } from "@/lib/admin-client";
 import type { AdminGame, AdminPackage } from "@/lib/admin-client";
+import type { PackageInput } from "@/lib/admin-schemas";
 import { ALL_CATEGORIES } from "@/lib/catalog-merge";
 import { formatDZD, usePageMeta } from "@/lib/format";
 
@@ -54,12 +55,42 @@ function GameForm({ initial, isNew, onSaved }: { initial: AdminGame; isNew: bool
 
 function PackageRow({ pkg, gameSlug, isNew, onDone }: { pkg: AdminPackage; gameSlug: string; isNew: boolean; onDone?: () => void }): React.JSX.Element {
   const act = useAdminAction();
-  const [p, setP] = useState({ id: pkg.id, amount: pkg.amount === null ? "" : String(pkg.amount), name_en: pkg.name_en ?? "", name_ar: pkg.name_ar ?? "", price: pkg.price_dzd === null ? "" : String(pkg.price_dzd), available: pkg.available, position: String(pkg.position) });
+  const [p, setP] = useState({ id: pkg.id, amount: pkg.amount === null ? "" : String(pkg.amount), name_en: pkg.name_en ?? "", name_ar: pkg.name_ar ?? "", price: pkg.price_dzd === null ? "" : String(pkg.price_dzd), available: pkg.available, position: String(pkg.position), image_path: pkg.image_path });
+  const [imageBusy, setImageBusy] = useState(false);
+  const [imageError, setImageError] = useState("");
+  const payload = (imagePath: string | null = p.image_path): PackageInput => ({
+    id: p.id.trim().toLowerCase(), game_slug: gameSlug, amount: toNum(p.amount), name_en: p.name_en, name_ar: p.name_ar,
+    price_dzd: toNum(p.price), available: p.available, position: Math.max(0, Number(p.position) || 0), image_path: imagePath,
+  });
   const save = (): void => {
-    act.mutate({ action: "savePackage", originalId: isNew ? null : pkg.id, pkg: {
-      id: p.id.trim().toLowerCase(), game_slug: gameSlug, amount: toNum(p.amount), name_en: p.name_en, name_ar: p.name_ar,
-      price_dzd: toNum(p.price), available: p.available, position: Math.max(0, Number(p.position) || 0),
-    } }, { onSuccess: () => { toast.success("Package saved"); onDone?.(); } });
+    act.mutate({ action: "savePackage", originalId: isNew ? null : pkg.id, pkg: payload() }, { onSuccess: () => { toast.success("Package saved"); onDone?.(); } });
+  };
+  const saveImage = (imagePath: string | null): void => {
+    setImageError("");
+    if (isNew) {
+      setP((current) => ({ ...current, image_path: imagePath }));
+      return;
+    }
+    act.mutate({ action: "savePackage", originalId: pkg.id, pkg: payload(imagePath) }, {
+      onSuccess: () => {
+        setP((current) => ({ ...current, image_path: imagePath }));
+        toast.success(imagePath === null ? "Package image removed" : "Package image updated");
+      },
+    });
+  };
+  const upload = (file: File): void => {
+    setImageBusy(true);
+    setImageError("");
+    void (async (): Promise<void> => {
+      try {
+        const result = await uploadAdminImage(file);
+        saveImage(result.objectPath);
+      } catch (error) {
+        setImageError(adminErrorMessage(error instanceof Error ? error : null));
+      } finally {
+        setImageBusy(false);
+      }
+    })();
   };
   return (
     <div className="rounded-2xl border border-border bg-card p-3" data-testid={`admin-package-${isNew ? "new" : pkg.id}`}>
@@ -71,11 +102,32 @@ function PackageRow({ pkg, gameSlug, isNew, onDone }: { pkg: AdminPackage; gameS
         <Field label="Price (DZD, empty = on request)"><input className={fieldCls} inputMode="numeric" aria-label={`Price for ${p.id}`} value={p.price} onChange={(e) => { setP({ ...p, price: e.target.value }); }} /></Field>
         <Field label="Order"><input className={fieldCls} inputMode="numeric" value={p.position} onChange={(e) => { setP({ ...p, position: e.target.value }); }} /></Field>
       </div>
+      <div className="mt-3 flex flex-wrap items-center gap-3 rounded-xl bg-secondary/45 p-3">
+        {p.image_path === null ? (
+          <span className="grid h-16 w-20 shrink-0 place-items-center rounded-lg border border-dashed border-border bg-card text-muted-foreground" aria-label="No custom package image"><ImagePlus className="h-5 w-5" /></span>
+        ) : (
+          <img src={img(`/api/media/${p.image_path}`)} alt="Custom package" className="h-16 w-20 shrink-0 rounded-lg object-cover" data-testid={`image-package-${isNew ? "new" : pkg.id}`} />
+        )}
+        <div className="min-w-40 flex-1">
+          <p className="text-xs font-bold text-[hsl(var(--wine))]">Package image</p>
+          <p className="mt-0.5 text-[11px] text-muted-foreground">{isNew ? "Saved when you add the package." : "Separate from the game cover. Changes save immediately."}</p>
+          {p.image_path === null && <p className="mt-0.5 text-[11px] text-muted-foreground">The game cover is used until you upload one.</p>}
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <label className={`btn-outline inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-2 text-xs font-bold ${imageBusy || act.isPending ? "pointer-events-none opacity-60" : ""}`}>
+            <Upload className="h-3.5 w-3.5" />{imageBusy ? "Uploading…" : p.image_path === null ? "Upload image" : "Replace image"}
+            <input type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" disabled={imageBusy || act.isPending} aria-label={`Upload image for ${p.id}`} data-testid={`input-package-image-${isNew ? "new" : pkg.id}`}
+              onChange={(e) => { const file = e.target.files?.[0]; e.target.value = ""; if (file !== undefined) { upload(file); } }} />
+          </label>
+          {p.image_path !== null && <button type="button" disabled={imageBusy || act.isPending} onClick={() => { saveImage(null); }} className="btn-outline inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-bold text-destructive disabled:opacity-60" data-testid={`button-remove-package-image-${isNew ? "new" : pkg.id}`}><Trash2 className="h-3.5 w-3.5" />Remove image</button>}
+        </div>
+      </div>
+      {imageError !== "" && <p role="alert" className="mt-2 text-xs text-destructive">{imageError}</p>}
       <div className="mt-2 flex flex-wrap items-center gap-3">
         <Toggle label="Available" checked={p.available} onChange={(available) => { setP({ ...p, available }); }} />
         <span className="text-xs text-muted-foreground">{toNum(p.price) === null ? "Price on request" : formatDZD(toNum(p.price) ?? 0, "en")}</span>
-        <button type="button" disabled={act.isPending} onClick={save} className="btn-rose ms-auto inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold disabled:opacity-60" data-testid={`button-save-package-${isNew ? "new" : pkg.id}`}><Save className="h-3.5 w-3.5" />{isNew ? "Add package" : "Save"}</button>
-        {!isNew && <button type="button" disabled={act.isPending} onClick={() => { if (window.confirm(`Delete package ${pkg.id}? Past orders keep their details.`)) { act.mutate({ action: "deletePackage", id: pkg.id }, { onSuccess: () => { toast.success("Package deleted"); } }); } }} className="btn-outline inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold text-destructive"><Trash2 className="h-3.5 w-3.5" />Delete</button>}
+        <button type="button" disabled={act.isPending || imageBusy} onClick={save} className="btn-rose ms-auto inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold disabled:opacity-60" data-testid={`button-save-package-${isNew ? "new" : pkg.id}`}><Save className="h-3.5 w-3.5" />{isNew ? "Add package" : "Save"}</button>
+        {!isNew && <button type="button" disabled={act.isPending || imageBusy} onClick={() => { if (window.confirm(`Delete package ${pkg.id}? Past orders keep their details.`)) { act.mutate({ action: "deletePackage", id: pkg.id }, { onSuccess: () => { toast.success("Package deleted"); } }); } }} className="btn-outline inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold text-destructive"><Trash2 className="h-3.5 w-3.5" />Delete</button>}
       </div>
       {act.error !== null && <p role="alert" className="mt-2 text-xs text-destructive">{adminErrorMessage(act.error)}</p>}
     </div>
@@ -119,8 +171,8 @@ function Products(): React.JSX.Element {
               </div>
               <div className="mt-4 grid gap-3">
                 {addingPkg > 0 && <PackageRow key={`new-${addingPkg}`} isNew gameSlug={game.slug} onDone={() => { setAddingPkg(0); }}
-                  pkg={{ id: `${game.slug}-`, game_slug: game.slug, amount: null, name_en: null, name_ar: null, price_dzd: null, available: true, position: packages.filter((p) => p.game_slug === game.slug).length }} />}
-                {packages.filter((p) => p.game_slug === game.slug).map((p) => <PackageRow key={`${p.id}-${p.price_dzd ?? ""}-${String(p.available)}`} pkg={p} gameSlug={game.slug} isNew={false} />)}
+                  pkg={{ id: `${game.slug}-`, game_slug: game.slug, amount: null, name_en: null, name_ar: null, price_dzd: null, available: true, position: packages.filter((p) => p.game_slug === game.slug).length, image_path: null }} />}
+                {packages.filter((p) => p.game_slug === game.slug).map((p) => <PackageRow key={`${p.id}-${p.price_dzd ?? ""}-${String(p.available)}-${p.image_path ?? ""}`} pkg={p} gameSlug={game.slug} isNew={false} />)}
               </div>
             </section>
             <button type="button" disabled={del.isPending} className="btn-outline inline-flex w-fit items-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-bold text-destructive"

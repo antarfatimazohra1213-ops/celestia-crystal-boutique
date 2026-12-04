@@ -10,7 +10,7 @@ const game = (over: Partial<GameRow> = {}): GameRow => ({
   slug: "genshin-impact", name: "Genshin Impact", name_ar: "", category: "rpg", image: "genshin.jpg", currency_en: "Crystals", currency_ar: "",
   tagline_en: "t", tagline_ar: "", description_en: "d", description_ar: "", featured: true, popular: false, available: true, position: 0, ...over,
 });
-const pkg = (over: Partial<PackageRow> = {}): PackageRow => ({ id: "gi-60", game_slug: "genshin-impact", amount: 60, name_en: null, name_ar: null, price_dzd: 500, available: true, position: 0, ...over });
+const pkg = (over: Partial<PackageRow> = {}): PackageRow => ({ id: "gi-60", game_slug: "genshin-impact", amount: 60, name_en: null, name_ar: null, price_dzd: 500, available: true, position: 0, image_path: null, ...over });
 const discount = (over: Partial<DiscountRow> = {}): DiscountRow => ({ id: "d1", package_id: "gi-60", sale_price_dzd: 400, title_en: "Sale", title_ar: "", detail_en: "", detail_ar: "", starts_at: null, ends_at: null, active: true, ...over });
 
 describe("live catalog", () => {
@@ -34,6 +34,15 @@ describe("live catalog", () => {
     expect(isDiscountLive(discount({ starts_at: "2026-12-03T00:00:00Z" }), now)).toBe(false);
     expect(isDiscountLive(discount({ ends_at: "2026-12-01T00:00:00Z" }), now)).toBe(false);
     expect(isDiscountLive(discount({ starts_at: "2026-12-01T00:00:00Z", ends_at: "2026-12-03T00:00:00Z" }), now)).toBe(true);
+  });
+  it("keeps package images separate from the game cover", () => {
+    const r = mergeCatalog(GAMES, [game({ image: "genshin.jpg" })], [pkg({ image_path: "media/123e4567-e89b-42d3-a456-426614174000.png" })], [], now);
+    expect(r.games[0]?.image).toBe("genshin.jpg");
+    expect(r.games[0]?.packages[0]?.image).toBe("/api/media/media/123e4567-e89b-42d3-a456-426614174000.png");
+  });
+  it("leaves the package image unset so the existing game cover remains the fallback", () => {
+    const r = mergeCatalog(GAMES, [game()], [pkg({ image_path: null })], [], now);
+    expect(r.games[0]?.packages[0]?.image).toBeUndefined();
   });
   it("converts DZD with configured rates only", () => {
     expect(convertDzd(1000, { EUR: 0.0068, BAD: 0 })).toEqual([{ code: "EUR", value: 6.8 }]);
@@ -59,5 +68,12 @@ describe("admin input", () => {
   it("rejects a package with neither amount nor name and a non-https social link", () => {
     expect(adminAction.safeParse({ action: "savePackage", originalId: null, pkg: { id: "x-1", game_slug: "x", amount: null, name_en: null, name_ar: null, price_dzd: null, available: true, position: 0 } }).success).toBe(false);
     expect(adminAction.safeParse({ action: "saveSettings", settings: { store_name: "C", currency: "DZD", exchange_rates: {}, whatsapp_number: "213652069902", whatsapp_display: "x", instagram_url: "javascript:alert(1)", facebook_url: null, messenger_url: null, contact_email: null } }).success).toBe(false);
+  });
+  it("accepts only managed package media paths or no package image", () => {
+    const base = { id: "gi-60", game_slug: "genshin-impact", amount: 60, name_en: null, name_ar: null, price_dzd: 500, available: true, position: 0 };
+    expect(adminAction.safeParse({ action: "savePackage", originalId: "gi-60", pkg: { ...base, image_path: "media/123e4567-e89b-42d3-a456-426614174000.webp" } }).success).toBe(true);
+    expect(adminAction.safeParse({ action: "savePackage", originalId: "gi-60", pkg: { ...base, image_path: null } }).success).toBe(true);
+    expect(adminAction.safeParse({ action: "savePackage", originalId: "gi-60", pkg: { ...base, image_path: "genshin.jpg" } }).success).toBe(false);
+    expect(adminAction.safeParse({ action: "savePackage", originalId: "gi-60", pkg: { ...base, image_path: "https://example.com/package.png" } }).success).toBe(false);
   });
 });

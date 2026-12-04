@@ -26,7 +26,7 @@ function PackageCard({ game, pkg }: { game: Game; pkg: Package }) {
   return (
     <div className="soft-card flex flex-col rounded-[1.5rem] p-2" data-testid={`card-package-${pkg.id}`}>
       <div className="relative aspect-[5/3] overflow-hidden rounded-[1.1rem]">
-        <img src={img(game.image)} alt="" loading="lazy" className="h-full w-full object-cover" />
+        <img src={pkg.image ?? img(game.image)} alt="" loading="lazy" className="h-full w-full object-cover" />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_30%,hsl(343_50%_20%/.65))]" />
         <Sparkle className="absolute end-2 top-2 h-4 w-4 text-[hsl(30_60%_98%)]" />
         {pkg.amount !== null && <p className="absolute bottom-2 start-3 text-xl font-extrabold text-[hsl(30_60%_98%)] md:text-2xl"><bdi dir="ltr">{pkg.amount.toLocaleString("en-US")}</bdi></p>}

@@ -229,6 +229,7 @@ export type Database = {
           created_at: string
           game_slug: string
           id: string
+          image_path: string | null
           name_ar: string | null
           name_en: string | null
           position: number
@@ -242,6 +243,7 @@ export type Database = {
           created_at?: string
           game_slug: string
           id: string
+          image_path?: string | null
           name_ar?: string | null
           name_en?: string | null
           position?: number
@@ -254,6 +256,7 @@ export type Database = {
           created_at?: string
           game_slug?: string
           id?: string
+          image_path?: string | null
           name_ar?: string | null
           name_en?: string | null
           position?: number

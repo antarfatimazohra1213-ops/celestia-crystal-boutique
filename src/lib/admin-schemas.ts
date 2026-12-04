@@ -4,6 +4,7 @@ import { z } from "zod";
 const slug = z.string().trim().min(2).max(80).regex(/^[a-z0-9]+(-[a-z0-9]+)*$/u);
 const short = (max: number): z.ZodString => z.string().trim().max(max);
 const imageRef = z.string().trim().max(500).refine((v) => v === "" || v.startsWith("/api/media/media/") || v.startsWith("https://") || /^[a-z0-9-]+\.(jpg|png)$/u.test(v), "invalid_image");
+const packageImagePath = z.string().regex(/^media\/[0-9a-f-]{36}\.(jpg|png|webp)$/u).nullable();
 const price = z.number().int().positive().max(100_000_000).nullable();
 const optionalUrl = z.string().trim().max(500).nullable().refine((v) => v === null || v === "" || v.startsWith("https://"), "invalid_url");
 const dateOrNull = z.string().trim().nullable().refine((v) => v === null || v === "" || !Number.isNaN(Date.parse(v)), "invalid_date");
@@ -17,7 +18,7 @@ export const gameInput = z.object({
 export const packageInput = z.object({
   id: slug, game_slug: slug, amount: z.number().int().positive().max(100_000_000).nullable(),
   name_en: short(120).nullable(), name_ar: short(120).nullable(), price_dzd: price, available: z.boolean(),
-  position: z.number().int().min(0).max(10_000),
+  position: z.number().int().min(0).max(10_000), image_path: packageImagePath,
 }).refine((p) => p.amount !== null || (p.name_en !== null && p.name_en !== ""), "package_needs_amount_or_name");
 export const discountInput = z.object({
   package_id: slug, sale_price_dzd: z.number().int().positive().max(100_000_000),
