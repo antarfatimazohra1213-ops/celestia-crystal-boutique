@@ -8,9 +8,9 @@ import { isTrustedPushEndpoint } from "@/lib/notification-rules";
 const settingsSchema = z.object({ publicKey: z.string() });
 const statusSchema = z.object({ subscribed: z.boolean() });
 
-function applicationKey(value: string): Uint8Array {
+function applicationKey(value: string): Uint8Array<ArrayBuffer> {
   const base64 = value.replaceAll("-", "+").replaceAll("_", "/") + "=".repeat((4 - value.length % 4) % 4);
-  return Uint8Array.from(atob(base64), (character) => character.charCodeAt(0));
+  return new Uint8Array(Uint8Array.from(atob(base64), (character) => character.charCodeAt(0)));
 }
 
 export function CustomerPushSettings({ reference, token }: { reference: string; token: string }) {

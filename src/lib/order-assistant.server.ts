@@ -29,7 +29,7 @@ export async function createOrderAssistantResponse(order: OrderRow, question: st
           if (event.type === "response.output_text.delta" || event.type === "response.refusal.delta") {
             length += event.delta.length;
             controller.enqueue(encoder.encode(event.delta));
-          } else if (event.type === "response.failed" || event.type === "response.incomplete" || event.type === "error") {
+          } else if (event.type === "response.incomplete") {
             throw new Error("assistant_stream_incomplete");
           }
         }

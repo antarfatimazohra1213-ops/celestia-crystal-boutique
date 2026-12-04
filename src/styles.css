@@ -487,3 +487,14 @@ body::after { content:''; position:fixed; inset:0; pointer-events:none; z-index:
 /* Google authentication keeps the provider's required neutral identity colors. */
 :root { --google-background: oklch(1 0 0); --google-foreground: oklch(0.239 0 0); --google-border: oklch(0.57 0.004 110); }
 .google-signin { background: var(--google-background); color: var(--google-foreground); border: 1px solid var(--google-border); }
+
+/* Native-style safe areas without altering the existing storefront theme. */
+@media (display-mode: standalone) {
+  .app-shell { padding-bottom: env(safe-area-inset-bottom); }
+  [data-testid="button-scroll-top"] { bottom: calc(1.25rem + env(safe-area-inset-bottom)); }
+}
+
+@media (pointer: coarse) {
+  button, a, summary { touch-action: manipulation; }
+  textarea, input { font-size: 16px; }
+}

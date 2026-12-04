@@ -43,12 +43,12 @@ export function InstallAppButton() {
       setBusy(false);
     }
   };
+  const label = lang === "ar" ? "ثبّت تطبيق سيليستيا" : busy ? "Opening Celestia installation" : "Install Celestia app";
   return (
-    <button type="button" onClick={() => void install()} disabled={busy}
-      className="btn-outline mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl px-4 py-3 text-sm font-bold"
+    <button type="button" onClick={() => void install()} disabled={busy} aria-label={label} title={label}
+      className="relative grid h-11 w-11 shrink-0 place-items-center rounded-full border border-border bg-card text-[hsl(var(--wine))] transition hover:bg-secondary active:scale-95"
       data-testid="button-install-app">
-      <Download className="h-4 w-4" />
-      {lang === "ar" ? "ثبّت تطبيق سيليستيا" : busy ? "Opening install…" : "Install Celestia app"}
+      <Download className="h-[18px] w-[18px]" />
     </button>
   );
 }
