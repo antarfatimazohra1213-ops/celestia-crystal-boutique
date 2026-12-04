@@ -567,6 +567,7 @@ async function deliverPush(rows: Array<StoredPushRow>, payload: PushPayload, rem
       const details = webPush.generateRequestDetails(subscription, new URLSearchParams({ title: payload.title, body: payload.body, tag: payload.tag, url: payload.url }).toString(), options);
       const response = await fetch(details.endpoint, { method: "POST", headers: details.headers, body: new Uint8Array(details.body ?? []), signal: AbortSignal.timeout(5000), redirect: "manual" });
       if (!response.ok) { throw { statusCode: response.status }; }
+      await sentRow(row.id);
       result.pushServiceAccepted += 1;
     } catch (error) {
       const parsedError = z.object({ statusCode: z.number() }).safeParse(error);
