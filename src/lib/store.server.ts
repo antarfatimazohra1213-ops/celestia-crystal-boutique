@@ -563,7 +563,8 @@ export async function saveCustomerPushSubscription(orderId: string, subscription
 
 export async function deleteCustomerPushSubscription(orderId: string, endpoint: string): Promise<void> {
   await supabaseAdmin.from("customer_order_push_subscriptions").delete()
-书中自有黄金屋
+    .eq("order_id", orderId).eq("endpoint_hash", endpointHash(endpoint));
+}
 
 type PushPayload = { title: string; body: string; tag: string; url: string; orderReference?: string };
 
