@@ -14,6 +14,65 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_push_subscriptions: {
+        Row: {
+          admin_user_id: string
+          created_at: string
+          encrypted_subscription: string
+          endpoint_hash: string
+          id: string
+          last_sent_at: string | null
+          updated_at: string
+          user_agent: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          admin_user_id: string
+          created_at?: string
+          encrypted_subscription: string
+          endpoint_hash: string
+          id?: string
+          last_sent_at?: string | null
+          updated_at?: string
+          user_agent?: string | null
+        }
+        Update: {
+          admin_user_id?: string
+          created_at?: string
+          encrypted_subscription?: string
+          endpoint_hash?: string
+          id?: string
+          last_sent_at?: string | null
+          updated_at?: string
+          user_agent?: string | null
+        }
+        Relationships: []
+      }
+      admin_push_vapid_settings: {
+        Row: {
+          created_at: string
+          encrypted_private_key: string
+          public_key: string
+          singleton_id: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          encrypted_private_key: string
+          public_key: string
+          singleton_id?: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          encrypted_private_key?: string
+          public_key?: string
+          singleton_id?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       customer_order_notifications: {
         Row: {
           created_at: string
@@ -250,6 +309,46 @@ export type Database = {
           tracking_token_hash?: string
           unpriced_count?: number
           updated_at?: string
+        }
+        Relationships: []
+      }
+      customer_reviews: {
+        Row: {
+          client_hash: string
+          comment: string
+          created_at: string
+          duplicate_hash: string
+          id: string
+          moderated_at: string | null
+          name: string | null
+          order_reference: string | null
+          rating: number
+          status: Database["public"]["Enums"]["customer_review_status"]
+        }
+        ComputedFields: never
+        Insert: {
+          client_hash: string
+          comment: string
+          created_at?: string
+          duplicate_hash: string
+          id?: string
+          moderated_at?: string | null
+          name?: string | null
+          order_reference?: string | null
+          rating: number
+          status?: Database["public"]["Enums"]["customer_review_status"]
+        }
+        Update: {
+          client_hash?: string
+          comment?: string
+          created_at?: string
+          duplicate_hash?: string
+          id?: string
+          moderated_at?: string | null
+          name?: string | null
+          order_reference?: string | null
+          rating?: number
+          status?: Database["public"]["Enums"]["customer_review_status"]
         }
         Relationships: []
       }
