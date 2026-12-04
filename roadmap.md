@@ -10,11 +10,12 @@
 - [ ] Verify original-user email recovery and access — waiting for user exports and email interaction.
 - [ ] Verify Resend delivery — waiting for retained provider settings.
 - [ ] Verify browser push — waiting for a real administrator browser permission.
-- [ ] Finish full-page and payment-proof upload verification — not yet verified.
+- [ ] Finish full-page and payment-proof upload verification — requires a payment-proof test file and remaining original-import checks.
 
 # Requested notification updates
-- [ ] Stop reviews carousel from scrolling the page; open homepage at top.
-- [ ] Extend existing private notification history, rejection reasons, secure realtime updates and read counts.
-- [ ] Add customer and administrator notification centers, menu dots and admin push controls.
-- [ ] Connect website-management events to existing alerts and Web Push.
-- [ ] Test customer/admin isolation, status changes, history, read state, mobile layout and homepage scrolling.
+- [x] Stop reviews carousel from scrolling the page; open homepage at top.
+- [x] Extend existing private notification history, rejection reasons, secure realtime updates and read counts.
+- [x] Add customer and administrator notification centers, menu dots and admin push controls.
+- [x] Connect website-management events to existing alerts and encrypted, fetch-delivered Web Push.
+- [x] Test customer/admin isolation, status changes, history, read state, mobile layout and homepage scrolling; all 23 regression tests passed and temporary records/role removed.
+- [ ] Verify external push arrival with the website closed — blocked by the sandbox browser denying a real push subscription; requires publishing and enabling notifications on the authorized administrator’s device.
