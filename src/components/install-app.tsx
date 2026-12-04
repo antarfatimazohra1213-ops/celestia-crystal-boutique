@@ -8,17 +8,40 @@ type InstallPrompt = Event & {
 };
 
 /**
- * The browser fires `beforeinstallprompt` once per session, so the captured
- * prompt is kept outside React: a menu that unmounts and reopens can still
- * offer the installation.
+ * The browser offers `beforeinstallprompt` once per session, and only while a
+ * listener is attached, so the prompt is captured at module level: the menu
+ * that shows it is mounted only while the hamburger drawer is open.
  */
 let capturedPrompt: InstallPrompt | null = null;
-const promptListeners = new Set<(prompt: InstallPrompt | null) => void>();
+let appInstalled = false;
+const subscribers = new Set<() => void>();
 
-function publishPrompt(prompt: InstallPrompt | null): void {
-  capturedPrompt = prompt;
-  for (const listener of promptListeners) {
-    listener(prompt);
+function publish(): void {
+  for (const notify of subscribers) {
+    notify();
+  }
+}
+
+if (typeof window !== "undefined") {
+  const standalone = window.matchMedia("(display-mode: standalone)");
+  const markInstalled = (): void => {
+    appInstalled = true;
+    capturedPrompt = null;
+    publish();
+  };
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    capturedPrompt = event as InstallPrompt;
+    publish();
+  });
+  window.addEventListener("appinstalled", markInstalled);
+  standalone.addEventListener("change", () => {
+    if (standalone.matches) {
+      markInstalled();
+    }
+  });
+  if (standalone.matches) {
+    appInstalled = true;
   }
 }
 
@@ -34,44 +57,21 @@ export function InstallAppButton({
   onInstall?: () => void;
 }) {
   const { t, lang } = useI18n();
-  const [prompt, setPrompt] = useState<InstallPrompt | null>(capturedPrompt);
-  const [installed, setInstalled] = useState(false);
+  const [, refresh] = useState(0);
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    const standalone = window.matchMedia("(display-mode: standalone)");
-    const onPrompt = (event: Event) => {
-      event.preventDefault();
-      publishPrompt(event as InstallPrompt);
+    const notify = (): void => {
+      refresh((n) => n + 1);
     };
-    const onInstalled = () => {
-      setInstalled(true);
-      publishPrompt(null);
-    };
-    const onDisplayMode = () => {
-      if (standalone.matches) {
-        onInstalled();
-      }
-    };
-    const onCaptured = (next: InstallPrompt | null) => {
-      setPrompt(next);
-    };
-    promptListeners.add(onCaptured);
-    if (standalone.matches) {
-      setInstalled(true);
-    }
-    window.addEventListener("beforeinstallprompt", onPrompt);
-    window.addEventListener("appinstalled", onInstalled);
-    standalone.addEventListener("change", onDisplayMode);
+    subscribers.add(notify);
     return () => {
-      promptListeners.delete(onCaptured);
-      window.removeEventListener("beforeinstallprompt", onPrompt);
-      window.removeEventListener("appinstalled", onInstalled);
-      standalone.removeEventListener("change", onDisplayMode);
+      subscribers.delete(notify);
     };
   }, []);
 
-  if (prompt === null || installed) {
+  const prompt = capturedPrompt;
+  if (prompt === null || appInstalled) {
     return null;
   }
 
@@ -82,7 +82,8 @@ export function InstallAppButton({
       await prompt.prompt();
       const choice = await prompt.userChoice;
       if (choice.outcome === "accepted") {
-        publishPrompt(null);
+        capturedPrompt = null;
+        publish();
       }
     } finally {
       setBusy(false);
