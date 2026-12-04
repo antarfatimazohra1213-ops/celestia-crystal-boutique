@@ -6,15 +6,15 @@
       "capability": "TanStack Start storefront, catalog, cart, checkout, order tracking, reviews, authentication pages, wallet, and admin dashboard code",
       "source": "src/routes, src/views, src/components, src/lib, src/data",
       "outcome": "migrate",
-      "status": "in_progress",
-      "next_action": "Copy application code while preserving the target project's generated integrations and pinned framework versions."
+      "status": "implemented",
+      "next_action": "Original wallet routes redirect to home; wallet schema retained for existing records. All source pages copied."
     },
     {
       "capability": "Database schema and seed settings",
       "source": "drizzle/migrations/0000 through 0003",
       "outcome": "migrate",
-      "status": "pending",
-      "next_action": "Apply all four source migrations in order through Lovable Cloud."
+      "status": "implemented",
+      "next_action": "Source schema recreated in 14 migrations; catalog has 12 games and 77 packages. Original dynamic records still require exports."
     },
     {
       "capability": "Existing application records",
@@ -34,15 +34,15 @@
       "capability": "Server-side administrator authorization",
       "source": "user_roles, store_admin_emails, has_role, admin API routes",
       "outcome": "migrate",
-      "status": "in_progress",
-      "next_action": "Apply the source role schema and verify administrator-only access."
+      "status": "verified",
+      "next_action": "Temporary test administrator read and accepted an order; signed-out administrator read returned 401; test role removed."
     },
     {
       "capability": "Built-in storefront artwork",
       "source": "src/assets/*.asset.json and the original live app",
       "outcome": "migrate",
-      "status": "pending",
-      "next_action": "Restore the original image assets for the imported catalog and storefront."
+      "status": "verified",
+      "next_action": "All 15 original images imported into this project; storefront images render."
     },
     {
       "capability": "Uploaded catalog media and payment-proof file bytes",
@@ -62,15 +62,15 @@
       "capability": "Administrator browser push notifications",
       "source": "src/lib/store.server.ts, admin push routes, public/service-worker.js",
       "outcome": "migrate",
-      "status": "in_progress",
-      "next_action": "Preserve VAPID settings generation, encrypted subscriptions, and service-worker behavior; verify Worker compatibility."
+      "status": "verification_pending",
+      "next_action": "Code preserved; actual push subscription and delivery still require a real administrator browser permission and live verification."
     },
     {
       "capability": "Public customer and administrator HTTP endpoints",
       "source": "src/routes/api",
       "outcome": "document",
-      "status": "in_progress",
-      "next_action": "Preserve endpoint paths, payloads, bearer authentication, tracking tokens, and upload flows; verify no private data is exposed."
+      "status": "partially_verified",
+      "next_action": "Customer order creation and private tracking read verified; administrator read and status update verified. File upload and all remaining endpoints need checks."
     },
     {
       "capability": "External schedules, callbacks, webhooks, Stripe, and AI features",
@@ -83,8 +83,8 @@
       "capability": "Build, routes, runtime, CRUD, access boundaries, and provider verification",
       "source": "Migration verification requirements",
       "outcome": "verify",
-      "status": "pending",
-      "next_action": "Run source tests, inspect build output, exercise desktop and phone flows, and record any credential-blocked checks."
+      "status": "partially_verified",
+      "next_action": "Build clean; 15 source tests passed; desktop search, language, FAQ, hero navigation and phone menu compared. Existing-user first-login, uploads, Resend delivery, push, and exhaustive route verification remain pending."
     }
   ]
 }
