@@ -102,6 +102,27 @@ function PackageRow({ pkg, gameSlug, isNew, onDone }: { pkg: AdminPackage; gameS
         <Field label="Price (DZD, empty = on request)"><input className={fieldCls} inputMode="numeric" aria-label={`Price for ${p.id}`} value={p.price} onChange={(e) => { setP({ ...p, price: e.target.value }); }} /></Field>
         <Field label="Order"><input className={fieldCls} inputMode="numeric" value={p.position} onChange={(e) => { setP({ ...p, position: e.target.value }); }} /></Field>
       </div>
+      <div className="mt-3 flex flex-wrap items-center gap-3 rounded-xl bg-secondary/45 p-3">
+        {p.image_path === null ? (
+          <span className="grid h-16 w-20 shrink-0 place-items-center rounded-lg border border-dashed border-border bg-card text-muted-foreground" aria-label="No custom package image"><ImagePlus className="h-5 w-5" /></span>
+        ) : (
+          <img src={img(`/api/media/${p.image_path}`)} alt="Custom package" className="h-16 w-20 shrink-0 rounded-lg object-cover" data-testid={`image-package-${isNew ? "new" : pkg.id}`} />
+        )}
+        <div className="min-w-40 flex-1">
+          <p className="text-xs font-bold text-[hsl(var(--wine))]">Package image</p>
+          <p className="mt-0.5 text-[11px] text-muted-foreground">{isNew ? "Saved when you add the package." : "Separate from the game cover. Changes save immediately."}</p>
+          {p.image_path === null && <p className="mt-0.5 text-[11px] text-muted-foreground">The game cover is used until you upload one.</p>}
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <label className={`btn-outline inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-2 text-xs font-bold ${imageBusy || act.isPending ? "pointer-events-none opacity-60" : ""}`}>
+            <Upload className="h-3.5 w-3.5" />{imageBusy ? "Uploading…" : p.image_path === null ? "Upload image" : "Replace image"}
+            <input type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" disabled={imageBusy || act.isPending} aria-label={`Upload image for ${p.id}`} data-testid={`input-package-image-${isNew ? "new" : pkg.id}`}
+              onChange={(e) => { const file = e.target.files?.[0]; e.target.value = ""; if (file !== undefined) { upload(file); } }} />
+          </label>
+          {p.image_path !== null && <button type="button" disabled={imageBusy || act.isPending} onClick={() => { saveImage(null); }} className="btn-outline inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-bold text-destructive disabled:opacity-60" data-testid={`button-remove-package-image-${isNew ? "new" : pkg.id}`}><Trash2 className="h-3.5 w-3.5" />Remove image</button>}
+        </div>
+      </div>
+      {imageError !== "" && <p role="alert" className="mt-干部2 text-xs text-destructive">{imageError}</p>}
       <div className="mt-2 flex flex-wrap items-center gap-3">
         <Toggle label="Available" checked={p.available} onChange={(available) => { setP({ ...p, available }); }} />
         <span className="text-xs text-muted-foreground">{toNum(p.price) === null ? "Price on request" : formatDZD(toNum(p.price) ?? 0, "en")}</span>
