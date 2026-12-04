@@ -19,7 +19,7 @@ function initial(): Lang {
   return "en";
 }
 
-type Ctx = { lang: Lang; dir: "ltr" | "rtl"; t: Dict; setLang: (l: Lang) => void; l: (x: L) => string };
+type Ctx = { lang: Lang; dir: "ltr" | "rtl"; t: Dict; setLang: (l: Lang) => void; l: (x: L) => string; tr: (en: string, ar: string) => string };
 const I18nContext = createContext<Ctx | null>(null);
 
 export function I18nProvider({ children }: { children: ReactNode }): React.JSX.Element  {
@@ -36,7 +36,7 @@ export function I18nProvider({ children }: { children: ReactNode }): React.JSX.E
     root.dir = lang === "ar" ? "rtl" : "ltr";
   }, [lang]);
   const value = useMemo<Ctx>(() => ({
-    lang, dir: lang === "ar" ? "rtl" : "ltr", t: lang === "ar" ? ar : en, setLang, l: (x: L): string  => x[lang],
+    lang, dir: lang === "ar" ? "rtl" : "ltr", t: lang === "ar" ? ar : en, setLang, l: (x: L): string  => x[lang], tr: (e: string, a: string): string => (lang === "ar" ? a : e),
   }), [lang, setLang]);
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }
