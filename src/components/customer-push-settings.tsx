@@ -27,7 +27,7 @@ export function CustomerPushSettings({ reference, token }: { reference: string; 
     void navigator.serviceWorker.register("/service-worker.js", { scope: "/" }).then(async (registration) => {
       const subscription = await registration.pushManager.getSubscription();
       if (subscription) {
-        const status = await apiRequest(path, statusSchema, { method: "PUT", headers, body: JSON.stringify({ endpoint: subscription.endpoint }) });
+        const status = await apiRequest(path, statusSchema, { method: "PUT", headers: { "X-Order-Access-Token": token }, body: JSON.stringify({ endpoint: subscription.endpoint }) });
         setEnabled(status.subscribed);
       }
     }).catch(() => {});
@@ -40,7 +40,7 @@ export function CustomerPushSettings({ reference, token }: { reference: string; 
       const subscription = await registration.pushManager.getSubscription();
       if (enabled) {
         if (subscription) {
-          await apiRequest(path, statusSchema, { method: "DELETE", headers, body: JSON.stringify({ endpoint: subscription.endpoint }) });
+          await apiRequest(path, statusSchema, { method: "DELETE", headers: { "X-Order-Access-Token": token }, body: JSON.stringify({ endpoint: subscription.endpoint }) });
         }
         setEnabled(false);
         setMessage("Status notifications are off on this device. · تم إيقاف إشعارات الحالة على هذا الجهاز.");
@@ -52,7 +52,7 @@ export function CustomerPushSettings({ reference, token }: { reference: string; 
       const settings = await apiRequest(path, settingsSchema, { headers });
       const current = subscription ?? await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: applicationKey(settings.publicKey) });
       if (!isTrustedPushEndpoint(current.endpoint)) { throw new Error("This browser push service is not supported."); }
-      await apiRequest(path, statusSchema, { method: "POST", headers, body: JSON.stringify({ ...current.toJSON(), userAgent: navigator.userAgent }) });
+      await apiRequest(path, statusSchema, { method: "POST", headers: { "X-Order-Access-Token": token }, body: JSON.stringify({ ...current.toJSON(), userAgent: navigator.userAgent }) });
       setEnabled(true);
       setMessage("Status notifications are on for this order. · إشعارات حالة هذا الطلب مفعّلة.");
     } catch (error) {
