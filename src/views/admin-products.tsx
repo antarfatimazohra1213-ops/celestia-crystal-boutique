@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { Plus, Save, Trash2 } from "lucide-react";
+import { ImagePlus, Plus, Save, Trash2, Upload } from "lucide-react";
 import { toast } from "sonner";
 import { img } from "@/config";
 import { AdminShell, Field, areaCls, fieldCls } from "@/components/admin/admin-shell";
 import { ImagePicker } from "@/components/admin/image-picker";
-import { adminErrorMessage, useAdminAction, useAdminStore } from "@/lib/admin-client";
+import { adminErrorMessage, uploadAdminImage, useAdminAction, useAdminStore } from "@/lib/admin-client";
 import type { AdminGame, AdminPackage } from "@/lib/admin-client";
+import type { PackageInput } from "@/lib/admin-schemas";
 import { ALL_CATEGORIES } from "@/lib/catalog-merge";
 import { formatDZD, usePageMeta } from "@/lib/format";
 
