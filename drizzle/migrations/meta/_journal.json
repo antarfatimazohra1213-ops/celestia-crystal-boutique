@@ -92,6 +92,13 @@
       "when": 1796385657812,
       "tag": "0012_celestia_notification_center",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1796385666731,
+      "tag": "0013_celestia_role_access_hardening",
+      "breakpoints": true
     }
   ]
 }
