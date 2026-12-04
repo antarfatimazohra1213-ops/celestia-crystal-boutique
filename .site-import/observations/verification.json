@@ -1,0 +1,26 @@
+{
+  "source": "https://celestia-crystals.lovable.app",
+  "mode": "repository migration; website capture tool not used for GitHub source",
+  "desktop": "1280x1800",
+  "phone": "360x540",
+  "passed": [
+    "desktop search opens and submits to /games?q=Genshin",
+    "desktop FAQ expands",
+    "desktop Arabic switch changes lang and dir",
+    "desktop hero links to /games?popular=1",
+    "phone menu opens, links to /games, closes on Escape",
+    "source and preview bottom sections visible",
+    "customer order created and private tracking read",
+    "temporary administrator read and accepted order",
+    "unsigned admin request returns 401"
+  ],
+  "remaining": [
+    "original dynamic records missing",
+    "existing user recovery not verified",
+    "push and email delivery not verified",
+    "payment receipt upload not verified",
+    "exhaustive all-route interaction review incomplete"
+  ],
+  "static_fallbacks": "none introduced",
+  "normal_flow_replacements": "none introduced"
+}
