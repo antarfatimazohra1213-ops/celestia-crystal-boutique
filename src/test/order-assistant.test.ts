@@ -31,7 +31,8 @@ describe("private order assistant grounding", () => {
   });
 
   it("keeps an unpriced total unknown rather than calling it free", () => {
-лін
+    const context = buildOrderAssistantContext(order, [], false);
+    expect(context.order.requestedTotalDzd).toBeNull();
     expect(context.order.unpricedCount).toBe(1);
   });
 

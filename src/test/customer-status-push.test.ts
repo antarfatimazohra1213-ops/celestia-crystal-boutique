@@ -32,7 +32,7 @@ describe("customer status push privacy and deduplication", () => {
     expect(mocks.deliver).toHaveBeenCalledWith([row], expect.objectContaining({
       url: "/order-tracking",
       tag: "celestia-customer-order-order-1-2026-12-04T13:00:00Z",
-      body周四: "CEL-1234567890ABCDEF: Rejected · مرفوض",
+      body: "CEL-1234567890ABCDEF: Rejected · مرفوض",
     }), expect.any(Function), expect.any(Function));
   });
 });
