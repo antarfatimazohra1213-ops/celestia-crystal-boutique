@@ -1,0 +1,90 @@
+{
+  "source": "https://github.com/antarfatimazohra1213-ops/celestia-crystals.git",
+  "live_reference": "https://celestia-crystals.lovable.app",
+  "capabilities": [
+    {
+      "capability": "TanStack Start storefront, catalog, cart, checkout, order tracking, reviews, authentication pages, wallet, and admin dashboard code",
+      "source": "src/routes, src/views, src/components, src/lib, src/data",
+      "outcome": "migrate",
+      "status": "in_progress",
+      "next_action": "Copy application code while preserving the target project's generated integrations and pinned framework versions."
+    },
+    {
+      "capability": "Database schema and seed settings",
+      "source": "drizzle/migrations/0000 through 0003",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Apply all four source migrations in order through Lovable Cloud."
+    },
+    {
+      "capability": "Existing application records",
+      "source": "Original Lovable Cloud database",
+      "outcome": "pending_export",
+      "status": "blocked",
+      "next_action": "Request filtered CSV or JSON exports of application tables after preview verification."
+    },
+    {
+      "capability": "Existing user identities, profiles, roles, and legacy ID mapping",
+      "source": "Original authentication users and legacy_user_identities",
+      "outcome": "migrate",
+      "status": "blocked",
+      "next_action": "Request user exports containing original user IDs and email addresses; preserve first-login email verification and password setup."
+    },
+    {
+      "capability": "Server-side administrator authorization",
+      "source": "user_roles, store_admin_emails, has_role, admin API routes",
+      "outcome": "migrate",
+      "status": "in_progress",
+      "next_action": "Apply the source role schema and verify administrator-only access."
+    },
+    {
+      "capability": "Built-in storefront artwork",
+      "source": "src/assets/*.asset.json and the original live app",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Restore the original image assets for the imported catalog and storefront."
+    },
+    {
+      "capability": "Uploaded catalog media and payment-proof file bytes",
+      "source": "store-media and payment-proofs storage buckets",
+      "outcome": "pending_export",
+      "status": "blocked",
+      "next_action": "Create required buckets now; request original uploaded files or a storage export after preview verification."
+    },
+    {
+      "capability": "Order status email notifications through Resend",
+      "source": "src/lib/store.server.ts and order-status-email.server.ts",
+      "outcome": "preserve",
+      "status": "pending_credentials",
+      "next_action": "Preserve the provider and request RESEND_API_KEY, RESEND_FROM_EMAIL, and RESEND_EMAIL_NOTIFICATIONS_ENABLED securely before live verification."
+    },
+    {
+      "capability": "Administrator browser push notifications",
+      "source": "src/lib/store.server.ts, admin push routes, public/service-worker.js",
+      "outcome": "migrate",
+      "status": "in_progress",
+      "next_action": "Preserve VAPID settings generation, encrypted subscriptions, and service-worker behavior; verify Worker compatibility."
+    },
+    {
+      "capability": "Public customer and administrator HTTP endpoints",
+      "source": "src/routes/api",
+      "outcome": "document",
+      "status": "in_progress",
+      "next_action": "Preserve endpoint paths, payloads, bearer authentication, tracking tokens, and upload flows; verify no private data is exposed."
+    },
+    {
+      "capability": "External schedules, callbacks, webhooks, Stripe, and AI features",
+      "source": "Repository inspection",
+      "outcome": "not_detected",
+      "status": "not_applicable",
+      "next_action": "No action required; no production call sites were detected."
+    },
+    {
+      "capability": "Build, routes, runtime, CRUD, access boundaries, and provider verification",
+      "source": "Migration verification requirements",
+      "outcome": "verify",
+      "status": "pending",
+      "next_action": "Run source tests, inspect build output, exercise desktop and phone flows, and record any credential-blocked checks."
+    }
+  ]
+}

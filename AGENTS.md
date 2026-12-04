@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+
+- Keep TanStack Start route modules in `src/routes/` as thin wrappers around the storefront and admin views in `src/views/`; this preserves the imported application's established separation between routing and presentation.
+- Keep privileged store operations in `src/lib/*.server.ts` and the existing TanStack server routes, and preserve generated Lovable Cloud integrations; this maintains the imported server's security boundaries and Worker compatibility.
