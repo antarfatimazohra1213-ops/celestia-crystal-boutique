@@ -150,6 +150,7 @@ function Drawer({ open, onClose }: { open: boolean; onClose: () => void }) {
                 className="grid h-11 w-11 place-items-center rounded-full border border-border bg-card"><X className="h-5 w-5" /></button>
             </div>
             <div className="mt-6"><SearchBox id="drawer-search" onDone={onClose} /></div>
+            <InstallAppButton variant="menu" onInstall={onClose} />
             <nav aria-label={t.nav.mobile} className="mt-5 flex flex-col gap-1.5">
               {nav.map((n, i) => (
                 <motion.div key={n.id} initial={{ opacity: 0, x: dir === "rtl" ? -16 : 16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.04 * i + 0.08 }}>
@@ -258,7 +259,6 @@ function Header() {
           </nav>
           <AccountNavigation />
           <div className="flex shrink-0 items-center gap-1 sm:gap-2">
-            <InstallAppButton />
             <Link href={notifications.isAdmin ? "/admin/notifications" : "/notifications"} aria-label="Notifications" title="Notifications" className={circle}><Bell className="h-[18px] w-[18px]" /><NotificationDot /></Link>
             <button type="button" onClick={(): void  =>{  setSearchOpen((s) => !s); }} aria-label={searchOpen ? t.header.closeSearch : t.header.search} aria-expanded={searchOpen} data-testid="button-search" className={circle}>
               {searchOpen ? <X className="h-[18px] w-[18px]" /> : <Search className="h-[18px] w-[18px]" />}
