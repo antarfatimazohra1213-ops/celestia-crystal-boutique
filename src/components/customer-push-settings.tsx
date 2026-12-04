@@ -19,7 +19,6 @@ export function CustomerPushSettings({ reference, token }: { reference: string; 
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const path = `/api/orders/${encodeURIComponent(reference)}/push-notifications`;
-  const headers = { "X-Order-Access-Token": token };
 
   useEffect(() => {
     const available = window.isSecureContext && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
