@@ -22,6 +22,27 @@
       "when": 1796385538533,
       "tag": "0002_celestia_reviews_and_push",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796385566224,
+      "tag": "0003_celestia_create_customer_order",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796385569354,
+      "tag": "0004_celestia_admin_update_order_status",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796385573364,
+      "tag": "0005_celestia_submit_customer_review",
+      "breakpoints": true
     }
   ]
 }

@@ -389,12 +389,30 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_update_order_status: {
+        Args: {
+          _actor: string
+          _order_id: string
+          _reason: string
+          _set_reason: boolean
+          _status: Database["public"]["Enums"]["customer_order_status"]
+        }
+        Returns: Json
+      }
+      create_customer_order: {
+        Args: { _max_per_hour: number; _order: Json }
+        Returns: Json
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
         Returns: boolean
+      }
+      submit_customer_review: {
+        Args: { _max_per_hour: number; _review: Json }
+        Returns: string
       }
     }
     Enums: {
