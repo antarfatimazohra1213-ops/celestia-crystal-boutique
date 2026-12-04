@@ -11,3 +11,10 @@
 - [ ] Verify Resend delivery — waiting for retained provider settings.
 - [ ] Verify browser push — waiting for a real administrator browser permission.
 - [ ] Finish full-page and payment-proof upload verification — not yet verified.
+
+# Requested notification updates
+- [ ] Stop reviews carousel from scrolling the page; open homepage at top.
+- [ ] Extend existing private notification history, rejection reasons, secure realtime updates and read counts.
+- [ ] Add customer and administrator notification centers, menu dots and admin push controls.
+- [ ] Connect website-management events to existing alerts and Web Push.
+- [ ] Test customer/admin isolation, status changes, history, read state, mobile layout and homepage scrolling.
