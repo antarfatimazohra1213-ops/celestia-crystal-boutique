@@ -85,6 +85,13 @@
       "when": 1796385647048,
       "tag": "0011_celestia_catalog_packages_content",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1796385657812,
+      "tag": "0012_celestia_notification_center",
+      "breakpoints": true
     }
   ]
 }
