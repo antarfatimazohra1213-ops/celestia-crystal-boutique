@@ -73,6 +73,67 @@ export type Database = {
         }
         Relationships: []
       }
+      catalog_games: {
+        Row: {
+          available: boolean
+          category: string
+          created_at: string
+          currency_ar: string
+          currency_en: string
+          description_ar: string
+          description_en: string
+          featured: boolean
+          image: string
+          name: string
+          name_ar: string
+          popular: boolean
+          position: number
+          slug: string
+          tagline_ar: string
+          tagline_en: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          available?: boolean
+          category?: string
+          created_at?: string
+          currency_ar?: string
+          currency_en?: string
+          description_ar?: string
+          description_en?: string
+          featured?: boolean
+          image?: string
+          name: string
+          name_ar?: string
+          popular?: boolean
+          position?: number
+          slug: string
+          tagline_ar?: string
+          tagline_en?: string
+          updated_at?: string
+        }
+        Update: {
+          available?: boolean
+          category?: string
+          created_at?: string
+          currency_ar?: string
+          currency_en?: string
+          description_ar?: string
+          description_en?: string
+          featured?: boolean
+          image?: string
+          name?: string
+          name_ar?: string
+          popular?: boolean
+          position?: number
+          slug?: string
+          tagline_ar?: string
+          tagline_en?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       customer_order_notifications: {
         Row: {
           created_at: string
@@ -513,6 +574,58 @@ export type Database = {
         }
         Update: {
           email?: string
+        }
+        Relationships: []
+      }
+      store_settings: {
+        Row: {
+          catalog_seeded_at: string | null
+          contact_email: string | null
+          currency: string
+          exchange_rates: NonNullable<Json>
+          facebook_url: string | null
+          id: number
+          instagram_url: string | null
+          max_qty: number
+          messenger_url: string | null
+          store_name: string
+          updated_at: string
+          updated_by: string | null
+          whatsapp_display: string
+          whatsapp_number: string
+        }
+        ComputedFields: never
+        Insert: {
+          catalog_seeded_at?: string | null
+          contact_email?: string | null
+          currency?: string
+          exchange_rates?: NonNullable<Json>
+          facebook_url?: string | null
+          id?: number
+          instagram_url?: string | null
+          max_qty?: number
+          messenger_url?: string | null
+          store_name?: string
+          updated_at?: string
+          updated_by?: string | null
+          whatsapp_display?: string
+          whatsapp_number?: string
+        }
+        Update: {
+          catalog_seeded_at?: string | null
+          contact_email?: string | null
+          currency?: string
+          exchange_rates?: NonNullable<Json>
+          facebook_url?: string | null
+          id?: number
+          instagram_url?: string | null
+          max_qty?: number
+          messenger_url?: string | null
+          store_name?: string
+          updated_at?: string
+          updated_by?: string | null
+          whatsapp_display?: string
+          whatsapp_number?: string
         }
         Relationships: []
       }
