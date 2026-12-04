@@ -11,7 +11,7 @@ export function InstallAppButton() {
   const { lang } = useI18n();
   const [prompt, setPrompt] = useState<InstallPrompt | null>(null);
   const [installed, setInstalled] = useState(false);
-  const [busy Sam, setBusy] = useState(false);
+  const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     const standalone = window.matchMedia("(display-mode: standalone)");
