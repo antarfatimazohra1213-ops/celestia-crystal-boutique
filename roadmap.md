@@ -1,3 +1,9 @@
+# Package image management
+- [ ] Add a permanent per-package image field without changing game covers.
+- [ ] Add secure admin upload, replace, and remove controls for every package.
+- [ ] Show custom images on package and offer cards with the existing game-cover fallback.
+- [ ] Add regression coverage and verify the admin-to-storefront flow on mobile and desktop.
+
 # Celestia Crystals import
 
 - [x] Confirm permission and inspect the source repository.
