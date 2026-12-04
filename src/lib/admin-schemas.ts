@@ -18,7 +18,7 @@ export const gameInput = z.object({
 export const packageInput = z.object({
   id: slug, game_slug: slug, amount: z.number().int().positive().max(100_000_000).nullable(),
   name_en: short(120).nullable(), name_ar: short(120).nullable(), price_dzd: price, available: z.boolean(),
-  position: z.number().int().min(0).max(10_000),
+  position: z.number().int().min(0).max(10_000), image_path: packageImagePath,
 }).refine((p) => p.amount !== null || (p.name_en !== null && p.name_en !== ""), "package_needs_amount_or_name");
 export const discountInput = z.object({
   package_id: slug, sale_price_dzd: z.number().int().positive().max(100_000_000),

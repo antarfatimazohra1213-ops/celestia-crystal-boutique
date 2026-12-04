@@ -10,7 +10,7 @@ const game = (over: Partial<GameRow> = {}): GameRow => ({
   slug: "genshin-impact", name: "Genshin Impact", name_ar: "", category: "rpg", image: "genshin.jpg", currency_en: "Crystals", currency_ar: "",
   tagline_en: "t", tagline_ar: "", description_en: "d", description_ar: "", featured: true, popular: false, available: true, position: 0, ...over,
 });
-const pkg = (over: Partial<PackageRow> = {}): PackageRow => ({ id: "gi-60", game_slug: "genshin-impact", amount: 60, name_en: null, name_ar: null, price_dzd: 500, available: true, position: 0, ...over });
+const pkg = (over: Partial<PackageRow> = {}): PackageRow => ({ id: "gi-60", game_slug: "genshin-impact", amount: 60, name_en: null, name_ar: null, price_dzd: 500, available: true, position: 0, image_path: null, ...over });
 const discount = (over: Partial<DiscountRow> = {}): DiscountRow => ({ id: "d1", package_id: "gi-60", sale_price_dzd: 400, title_en: "Sale", title_ar: "", detail_en: "", detail_ar: "", starts_at: null, ends_at: null, active: true, ...over });
 
 describe("live catalog", () => {

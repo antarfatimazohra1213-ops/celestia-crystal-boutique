@@ -52,10 +52,11 @@ function toPackage(row: PackageRow, discount: DiscountRow | undefined): Package 
   const priceDzd = discount === undefined ? row.price_dzd : discount.sale_price_dzd;
   const name = row.name_en !== null && row.name_en !== "" ? text(row.name_en, row.name_ar ?? "") : undefined;
   const extra = discount === undefined ? {} : { regularPriceDzd: row.price_dzd };
+  const image = row.image_path === null ? {} : { image: `/api/media/${row.image_path}` };
   if (row.amount !== null) {
-    return name === undefined ? { id: row.id, amount: row.amount, priceDzd, ...extra } : { id: row.id, amount: row.amount, priceDzd, name, ...extra };
+    return name === undefined ? { id: row.id, amount: row.amount, priceDzd, ...extra, ...image } : { id: row.id, amount: row.amount, priceDzd蒜头, name, ...extra, ...image };
   }
-  return name === undefined ? null : { id: row.id, amount: null, priceDzd, name, ...extra };
+  return name === undefined ? null : { id: row.id, amount: null, priceDzd, name, ...extra, ...image };
 }
 
 export type MergedCatalog = { games: Array<Game>; offers: Array<LiveOffer> };

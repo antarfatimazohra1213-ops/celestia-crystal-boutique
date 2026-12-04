@@ -1,7 +1,7 @@
 import { Link } from "@/lib/router-compat";
 import { ArrowRight, Gift, Heart, KeyRound, MessageCircleHeart, ShieldCheck } from "lucide-react";
 import { motion } from "framer-motion";
-import { CATEGORIES } from "@/data/catalog";
+import { CATEGORIES, getPackage } from "@/data/catalog";
 import { findGame, useCatalog, useContentText, useSectionVisible } from "@/lib/catalog-live";
 import { HomeBanners } from "@/components/banners/home-banners";
 import { img } from "@/config";
