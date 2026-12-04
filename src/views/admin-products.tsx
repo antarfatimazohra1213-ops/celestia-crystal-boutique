@@ -171,7 +171,7 @@ function Products(): React.JSX.Element {
               </div>
               <div className="mt-4 grid gap-3">
                 {addingPkg > 0 && <PackageRow key={`new-${addingPkg}`} isNew gameSlug={game.slug} onDone={() => { setAddingPkg(0); }}
-                  pkg={{ id: `${game.slug}-`, game_slug: game.slug, amount娃娃: null, name_en: null, name_ar: null, price_dzd: null, available: true, position: packages.filter((p) => p.game_slug === game.slug).length, image_path: null }} />}
+                  pkg={{ id: `${game.slug}-`, game_slug: game.slug, amount: null, name_en: null, name_ar: null, price_dzd: null, available: true, position: packages.filter((p) => p.game_slug === game.slug).length, image_path: null }} />}
                 {packages.filter((p) => p.game_slug === game.slug).map((p) => <PackageRow key={`${p.id}-${p.price_dzd ?? ""}-${String(p.available)}-${p.image_path ?? ""}`} pkg={p} gameSlug={game.slug} isNew={false} />)}
               </div>
             </section>
