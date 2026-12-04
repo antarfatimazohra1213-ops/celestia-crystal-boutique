@@ -19,3 +19,10 @@
 - [x] Connect website-management events to existing alerts and encrypted, fetch-delivered Web Push.
 - [x] Test customer/admin isolation, status changes, history, read state, mobile layout and homepage scrolling; all 23 regression tests passed and temporary records/role removed.
 - [ ] Verify external push arrival with the website closed — blocked by the sandbox browser denying a real push subscription; requires publishing and enabling notifications on the authorized administrator’s device.
+
+# Installable app and private AI order helper
+- [ ] Add CELESTIA manifest, Android/maskable icons, splash metadata, install action, and real push service-worker registration without offline caching.
+- [ ] Add token-verified customer push subscriptions and status-change delivery for every genuine status transition.
+- [ ] Add a streaming AI Gateway helper grounded only in the verified order and stated store policies.
+- [ ] Preserve native-feeling mobile navigation, safe areas, existing design, and homepage top-on-open behavior.
+- [ ] Test AI privacy and answers, install metadata, mobile navigation, ordering, admin updates, customer/admin notification logic, and all regressions.
