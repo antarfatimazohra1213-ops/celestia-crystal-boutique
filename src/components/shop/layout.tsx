@@ -257,7 +257,7 @@ function Header() {
             </Link>
           </nav>
           <AccountNavigation />
-          <div className="flex shrink-0 items-center gap-1 sm运载工具:gap-2">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             <InstallAppButton />
             <Link href={notifications.isAdmin ? "/admin/notifications" : "/notifications"} aria-label="Notifications" title="Notifications" className={circle}><Bell className="h-[18px] w-[18px]" /><NotificationDot /></Link>
             <button type="button" onClick={(): void  =>{  setSearchOpen((s) => !s); }} aria-label={searchOpen ? t.header.closeSearch : t.header.search} aria-expanded={searchOpen} data-testid="button-search" className={circle}>
