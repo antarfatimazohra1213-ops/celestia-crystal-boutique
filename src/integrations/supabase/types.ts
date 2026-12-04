@@ -504,6 +504,209 @@ export type Database = {
         }
         Relationships: []
       }
+      wallet_accounts: {
+        Row: {
+          balance_dzd: number
+          clerk_user_id: string
+          created_at: string
+          customer_email: string | null
+          id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          balance_dzd?: number
+          clerk_user_id: string
+          created_at?: string
+          customer_email?: string | null
+          id?: string
+          updated_at?: string
+        }
+        Update: {
+          balance_dzd?: number
+          clerk_user_id?: string
+          created_at?: string
+          customer_email?: string | null
+          id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      wallet_notifications: {
+        Row: {
+          amount_dzd: number | null
+          clerk_user_id: string
+          created_at: string
+          id: string
+          read_at: string | null
+          reference_id: string
+          reference_label: string | null
+          type: Database["public"]["Enums"]["wallet_notification_type"]
+          wallet_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount_dzd?: number | null
+          clerk_user_id: string
+          created_at?: string
+          id?: string
+          read_at?: string | null
+          reference_id: string
+          reference_label?: string | null
+          type: Database["public"]["Enums"]["wallet_notification_type"]
+          wallet_id: string
+        }
+        Update: {
+          amount_dzd?: number | null
+          clerk_user_id?: string
+          created_at?: string
+          id?: string
+          read_at?: string | null
+          reference_id?: string
+          reference_label?: string | null
+          type?: Database["public"]["Enums"]["wallet_notification_type"]
+          wallet_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wallet_notifications_wallet_id_fkey"
+            columns: ["wallet_id"]
+            isOneToOne: false
+            referencedRelation: "wallet_accounts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      wallet_order_payments: {
+        Row: {
+          admin_note: string | null
+          amount_dzd: number
+          clerk_user_id: string
+          created_at: string
+          id: string
+          order_reference: string
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: Database["public"]["Enums"]["wallet_order_payment_status"]
+          wallet_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          admin_note?: string | null
+          amount_dzd: number
+          clerk_user_id: string
+          created_at?: string
+          id?: string
+          order_reference: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: Database["public"]["Enums"]["wallet_order_payment_status"]
+          wallet_id: string
+        }
+        Update: {
+          admin_note?: string | null
+          amount_dzd?: number
+          clerk_user_id?: string
+          created_at?: string
+          id?: string
+          order_reference?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: Database["public"]["Enums"]["wallet_order_payment_status"]
+          wallet_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wallet_order_payments_wallet_id_fkey"
+            columns: ["wallet_id"]
+            isOneToOne: false
+            referencedRelation: "wallet_accounts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      wallet_payment_method_settings: {
+        Row: {
+          compliance_confirmed_at: string | null
+          compliance_confirmed_by: string | null
+          enabled: boolean
+          instructions: string
+          method: Database["public"]["Enums"]["wallet_payment_method"]
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          compliance_confirmed_at?: string | null
+          compliance_confirmed_by?: string | null
+          enabled?: boolean
+          instructions?: string
+          method: Database["public"]["Enums"]["wallet_payment_method"]
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          compliance_confirmed_at?: string | null
+          compliance_confirmed_by?: string | null
+          enabled?: boolean
+          instructions?: string
+          method?: Database["public"]["Enums"]["wallet_payment_method"]
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
+      wallet_refunds: {
+        Row: {
+          admin_note: string | null
+          amount_dzd: number
+          clerk_user_id: string
+          created_at: string
+          id: string
+          order_reference: string
+          reason: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: Database["public"]["Enums"]["wallet_refund_status"]
+          wallet_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          admin_note?: string | null
+          amount_dzd: number
+          clerk_user_id: string
+          created_at?: string
+          id?: string
+          order_reference: string
+          reason?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: Database["public"]["Enums"]["wallet_refund_status"]
+          wallet_id: string
+        }
+        Update: {
+          admin_note?: string | null
+          amount_dzd?: number
+          clerk_user_id?: string
+          created_at?: string
+          id?: string
+          order_reference?: string
+          reason?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: Database["public"]["Enums"]["wallet_refund_status"]
+          wallet_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wallet_refunds_wallet_id_fkey"
+            columns: ["wallet_id"]
+            isOneToOne: false
+            referencedRelation: "wallet_accounts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
