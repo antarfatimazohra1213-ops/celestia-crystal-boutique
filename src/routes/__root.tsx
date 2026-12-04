@@ -21,6 +21,7 @@ import { AdminSessionGuard, AuthProvider } from "@/lib/auth";
 import { useLocation } from "@/lib/router-compat";
 import NotFound from "@/views/not-found";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { NotificationProvider } from "@/lib/notification-center";
 
 function NotFoundComponent(): ReactNode {
   return <NotFound />;
@@ -140,12 +141,14 @@ function RootComponent(): ReactNode {
           <CartProvider>
             <AuthProvider>
               <AdminSessionGuard />
+              <NotificationProvider>
               <Layout>
                 <RoutedErrorBoundary>
                   {/* Required: nested routes render here. */}
                   <Outlet />
                 </RoutedErrorBoundary>
               </Layout>
+              </NotificationProvider>
             </AuthProvider>
           </CartProvider>
           </CatalogProvider>

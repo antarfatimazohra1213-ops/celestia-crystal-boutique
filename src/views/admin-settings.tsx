@@ -7,6 +7,7 @@ import { AdminShell, Field, fieldCls } from "@/components/admin/admin-shell";
 import { adminErrorMessage, useAdminAction, useAdminStore } from "@/lib/admin-client";
 import type { AdminStore } from "@/lib/admin-client";
 import { usePageMeta } from "@/lib/format";
+import AdminPushSettings from "@/components/admin-push-settings";
 
 function SettingsForm({ initial }: { initial: AdminStore["settings"] }): React.JSX.Element {
   const save = useAdminAction();
@@ -70,6 +71,7 @@ export default function AdminSettingsPage(): React.JSX.Element {
       {store.data === undefined ? <p className="py-10 text-center text-sm text-muted-foreground">{store.isLoading ? "Loading…" : "Settings could not load."}</p> : <SettingsForm initial={store.data.settings} />}
       <AdminOrderPaymentSettings />
       <AdminOrderEmailSettings />
+      <AdminPushSettings />
     </AdminShell>
   );
 }

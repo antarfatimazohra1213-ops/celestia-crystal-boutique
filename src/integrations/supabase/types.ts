@@ -555,6 +555,7 @@ export type Database = {
           id: string
           order_id: string
           read_at: string | null
+          rejection_reason: string | null
           status: Database["public"]["Enums"]["customer_order_status"]
           status_event_id: string
         }
@@ -564,6 +565,7 @@ export type Database = {
           id?: string
           order_id: string
           read_at?: string | null
+          rejection_reason?: string | null
           status: Database["public"]["Enums"]["customer_order_status"]
           status_event_id: string
         }
@@ -572,6 +574,7 @@ export type Database = {
           id?: string
           order_id?: string
           read_at?: string | null
+          rejection_reason?: string | null
           status?: Database["public"]["Enums"]["customer_order_status"]
           status_event_id?: string
         }
@@ -1207,6 +1210,10 @@ export type Database = {
           _status: Database["public"]["Enums"]["customer_order_status"]
         }
         Returns: Json
+      }
+      can_receive_notification_signal: {
+        Args: { topic: string }
+        Returns: boolean
       }
       create_customer_order: {
         Args: { _max_per_hour: number; _order: Json }

@@ -29,6 +29,9 @@ export const Route = createFileRoute("/api/admin/order-payment-methods/$method")
         if (error !== null) {
           return s.errorResponse("payment_settings_unavailable", 503);
         }
+        const key = `payment-settings:${crypto.randomUUID()}`;
+        await supabaseAdmin.from("admin_site_notifications").insert({ kind: "website_management", title_en: `Payment settings updated · ${path.data.method}`, title_ar: "تم تحديث إعدادات الدفع", link: "/admin/settings", dedupe_key: key });
+        await s.sendAdminSitePush(key, "Payment settings updated", "/admin/settings").catch(() => {});
         return s.json({
           method: data.method, accountDetails: data.account_details, instructions: data.instructions,
           editable: true, updatedAt: data.updated_at,

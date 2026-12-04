@@ -99,6 +99,13 @@
       "when": 1796385666731,
       "tag": "0013_celestia_role_access_hardening",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1796388556984,
+      "tag": "0014_secure_notification_doorbells",
+      "breakpoints": true
     }
   ]
 }

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { SubmitEvent, ReactNode } from 'react';
 import { Link, useLocation, useSearch } from "@/lib/router-compat";
 import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "framer-motion";
-import { ArrowUp, Languages, Menu, Search, ShoppingBag, X } from "lucide-react";
+import { ArrowUp, Languages, Menu, Search, ShoppingBag, X, Bell } from "lucide-react";
 import { useClerk, useUser } from "@/lib/auth";
 import { SiWhatsapp } from "react-icons/si";
 import { Logo, Sparkle, Wordmark } from "./logo";
@@ -10,6 +10,7 @@ import { SocialIcons } from "./social";
 import { useCart } from "@/lib/cart";
 import { useI18n } from "@/lib/i18n";
 import { useCatalog, useStoreContact } from "@/lib/catalog-live";
+import { NotificationDot, useNotifications } from "@/lib/notification-center";
 
 function useNav() {
   const { t } = useI18n();
@@ -103,6 +104,7 @@ function SearchBox({ onDone, id, autoFocus }: { onDone?: () => void; id: string;
 
 function Drawer({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { t, dir } = useI18n();
+  const notifications = useNotifications();
   const { waLink } = useStoreContact();
   const nav = useNav();
   const isActive = useIsActive();
@@ -172,6 +174,7 @@ function Drawer({ open, onClose }: { open: boolean; onClose: () => void }) {
               </motion.div>
             </nav>
             <AccountNavigation mobile onDone={onClose} />
+            <Link href={notifications.isAdmin ? "/admin/notifications" : "/notifications"} onClick={onClose} className="relative mt-3 flex items-center gap-2 rounded-xl border border-border px-4 py-3 font-semibold"><Bell className="h-4 w-4" />{dir === "rtl" ? "الإشعارات" : "Notifications"}{notifications.unread > 0 && <span className="ms-auto text-destructive">{notifications.unread}</span>}</Link>
             <div className="mt-5 flex items-center justify-between rounded-2xl bg-secondary/70 p-3">
               <span className="text-sm font-semibold text-[hsl(var(--wine))]">{t.header.language}</span>
               <LangSwitch />
@@ -190,6 +193,7 @@ function Drawer({ open, onClose }: { open: boolean; onClose: () => void }) {
 
 function Header() {
   const { t } = useI18n();
+  const notifications = useNotifications();
   const [location] = useLocation();
   const search = useSearch();
   const { count } = useCart();
@@ -253,6 +257,7 @@ function Header() {
           </nav>
           <AccountNavigation />
           <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+            <Link href={notifications.isAdmin ? "/admin/notifications" : "/notifications"} aria-label="Notifications" title="Notifications" className={circle}><Bell className="h-[18px] w-[18px]" /><NotificationDot /></Link>
             <button type="button" onClick={(): void  =>{  setSearchOpen((s) => !s); }} aria-label={searchOpen ? t.header.closeSearch : t.header.search} aria-expanded={searchOpen} data-testid="button-search" className={circle}>
               {searchOpen ? <X className="h-[18px] w-[18px]" /> : <Search className="h-[18px] w-[18px]" />}
             </button>
@@ -267,6 +272,7 @@ function Header() {
             </Link>
             <button type="button" onClick={(): void  =>{  setMenu(true); }} aria-label={t.header.openMenu} aria-expanded={menu} aria-haspopup="dialog" data-testid="button-menu" className={`${circle} lg:hidden`}>
               <Menu className="h-5 w-5" />
+              <NotificationDot />
             </button>
           </div>
         </div>
@@ -383,7 +389,12 @@ export function Layout({ children }: { children: ReactNode }): React.JSX.Element
   const previousRoute = useRef(routeKey);
   const [sparkleRoute, setSparkleRoute] = useState<string | null>(null);
 
-  useEffect((): void  => { window.scrollTo(0, 0); }, [location]);
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    // Run once after router restoration, never in response to manual scrolling.
+    const frame = window.requestAnimationFrame(() => { if (location === "/") { window.scrollTo({ top: 0, left: 0, behavior: "instant" }); } });
+    return () => window.cancelAnimationFrame(frame);
+  }, [location]);
   useEffect(() => {
     if (previousRoute.current === routeKey) {return () => {
         /* No listener was registered. */
