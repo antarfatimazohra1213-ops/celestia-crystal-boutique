@@ -1,0 +1,22 @@
+CREATE TABLE public.promotional_banner_images(id uuid PRIMARY KEY DEFAULT gen_random_uuid(), admin_user_id varchar(255) NOT NULL, source_path text NOT NULL, object_path text, content_type varchar(40) NOT NULL, size_bytes integer NOT NULL, width integer, height integer, created_at timestamptz NOT NULL DEFAULT now());
+GRANT ALL ON public.promotional_banner_images TO service_role;
+ALTER TABLE public.promotional_banner_images ENABLE ROW LEVEL SECURITY;
+CREATE TABLE public.promotional_banner_state(id integer PRIMARY KEY DEFAULT 1 CHECK(id=1), initialized_at timestamptz NOT NULL DEFAULT now());
+GRANT ALL ON public.promotional_banner_state TO service_role;
+ALTER TABLE public.promotional_banner_state ENABLE ROW LEVEL SECURITY;
+CREATE TABLE public.promotional_banners(id uuid PRIMARY KEY DEFAULT gen_random_uuid(), title_en varchar(120) NOT NULL, title_ar varchar(120) NOT NULL, destination text, image_id uuid REFERENCES public.promotional_banner_images(id), builtin_image varchar(80), active boolean NOT NULL DEFAULT false, position integer NOT NULL DEFAULT 0, created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now(), CHECK((image_id IS NOT NULL) <> (builtin_image IS NOT NULL)));
+GRANT ALL ON public.promotional_banners TO service_role;
+ALTER TABLE public.promotional_banners ENABLE ROW LEVEL SECURITY;
+CREATE UNIQUE INDEX promotional_banners_image_unique ON public.promotional_banners(image_id);
+CREATE TABLE public.store_admin_bindings(singleton_id integer PRIMARY KEY DEFAULT 1 CHECK(singleton_id=1), clerk_user_id varchar(255) NOT NULL UNIQUE, claimed_at timestamptz NOT NULL DEFAULT now());
+GRANT ALL ON public.store_admin_bindings TO service_role;
+ALTER TABLE public.store_admin_bindings ENABLE ROW LEVEL SECURITY;
+COMMENT ON TABLE public.store_admin_bindings IS 'Legacy identity audit only. Current authorization uses user_roles.';
+
+CREATE TYPE public.wallet_notification_type AS ENUM ('top_up_approved','top_up_rejected','refund_credited','order_payment_approved','order_payment_rejected');
+CREATE TYPE public.wallet_order_payment_status AS ENUM ('pending','approved','rejected');
+CREATE TYPE public.wallet_payment_method AS ENUM ('baridimob','ccp','binance');
+CREATE TYPE public.wallet_refund_status AS ENUM ('pending','credited','rejected');
+CREATE TYPE public.wallet_top_up_status AS ENUM ('awaiting_proof','pending','approved','rejected');
+CREATE TYPE public.wallet_transaction_direction AS ENUM ('credit','debit');
+CREATE TYPE public.wallet_transaction_kind AS ENUM ('top_up','refund','order_payment');

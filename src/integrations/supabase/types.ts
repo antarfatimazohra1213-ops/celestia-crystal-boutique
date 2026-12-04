@@ -352,6 +352,126 @@ export type Database = {
         }
         Relationships: []
       }
+      promotional_banner_images: {
+        Row: {
+          admin_user_id: string
+          content_type: string
+          created_at: string
+          height: number | null
+          id: string
+          object_path: string | null
+          size_bytes: number
+          source_path: string
+          width: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          admin_user_id: string
+          content_type: string
+          created_at?: string
+          height?: number | null
+          id?: string
+          object_path?: string | null
+          size_bytes: number
+          source_path: string
+          width?: number | null
+        }
+        Update: {
+          admin_user_id?: string
+          content_type?: string
+          created_at?: string
+          height?: number | null
+          id?: string
+          object_path?: string | null
+          size_bytes?: number
+          source_path?: string
+          width?: number | null
+        }
+        Relationships: []
+      }
+      promotional_banner_state: {
+        Row: {
+          id: number
+          initialized_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: number
+          initialized_at?: string
+        }
+        Update: {
+          id?: number
+          initialized_at?: string
+        }
+        Relationships: []
+      }
+      promotional_banners: {
+        Row: {
+          active: boolean
+          builtin_image: string | null
+          created_at: string
+          destination: string | null
+          id: string
+          image_id: string | null
+          position: number
+          title_ar: string
+          title_en: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          builtin_image?: string | null
+          created_at?: string
+          destination?: string | null
+          id?: string
+          image_id?: string | null
+          position?: number
+          title_ar: string
+          title_en: string
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          builtin_image?: string | null
+          created_at?: string
+          destination?: string | null
+          id?: string
+          image_id?: string | null
+          position?: number
+          title_ar?: string
+          title_en?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "promotional_banners_image_id_fkey"
+            columns: ["image_id"]
+            isOneToOne: false
+            referencedRelation: "promotional_banner_images"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      store_admin_bindings: {
+        Row: {
+          claimed_at: string
+          clerk_user_id: string
+          singleton_id: number
+        }
+        ComputedFields: never
+        Insert: {
+          claimed_at?: string
+          clerk_user_id: string
+          singleton_id?: number
+        }
+        Update: {
+          claimed_at?: string
+          clerk_user_id?: string
+          singleton_id?: number
+        }
+        Relationships: []
+      }
       store_admin_emails: {
         Row: {
           email: string
@@ -432,6 +552,22 @@ export type Database = {
         | "processing"
         | "completed"
       customer_review_status: "pending" | "approved" | "rejected"
+      wallet_notification_type:
+        | "top_up_approved"
+        | "top_up_rejected"
+        | "refund_credited"
+        | "order_payment_approved"
+        | "order_payment_rejected"
+      wallet_order_payment_status: "pending" | "approved" | "rejected"
+      wallet_payment_method: "baridimob" | "ccp" | "binance"
+      wallet_refund_status: "pending" | "credited" | "rejected"
+      wallet_top_up_status:
+        | "awaiting_proof"
+        | "pending"
+        | "approved"
+        | "rejected"
+      wallet_transaction_direction: "credit" | "debit"
+      wallet_transaction_kind: "top_up" | "refund" | "order_payment"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -577,6 +713,24 @@ export const Constants = {
         "completed",
       ],
       customer_review_status: ["pending", "approved", "rejected"],
+      wallet_notification_type: [
+        "top_up_approved",
+        "top_up_rejected",
+        "refund_credited",
+        "order_payment_approved",
+        "order_payment_rejected",
+      ],
+      wallet_order_payment_status: ["pending", "approved", "rejected"],
+      wallet_payment_method: ["baridimob", "ccp", "binance"],
+      wallet_refund_status: ["pending", "credited", "rejected"],
+      wallet_top_up_status: [
+        "awaiting_proof",
+        "pending",
+        "approved",
+        "rejected",
+      ],
+      wallet_transaction_direction: ["credit", "debit"],
+      wallet_transaction_kind: ["top_up", "refund", "order_payment"],
     },
   },
 } as const
