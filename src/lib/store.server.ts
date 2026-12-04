@@ -670,10 +670,3 @@ export async function sendAdminSitePush(key: string, title: string, url: string)
   return sendToAdmins((data ?? []).map((r) => r.user_id), { title: `Celestia · ${title}`, body: "Open your private dashboard for details.", tag: `celestia-site-${key}`, url });
 }
 
-const CUSTOMER_STATUS_LABELS: Record<OrderStatus, { en: string; ar: string }> = {
-  pending: { en: "Pending", ar: "قيد الانتظار" },
-  accepted: { en: "Accepted", ar: "مقبول" },
-  rejected: { en: "Rejected", ar: "مرفوض" },
-  processing: { en: "Processing", ar: "قيد التنفيذ" },
-  completed: { en: "Completed", ar: "مكتمل" },
-};
