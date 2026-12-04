@@ -6,7 +6,7 @@ export const ORDER_ASSISTANT_POLICIES = [
   "New requests begin as Pending and are reviewed personally by Celestia.",
   "Accepted means Celestia accepted the request. Processing means work is underway. Completed means Celestia marked fulfillment complete. Rejected means the request is not proceeding; include the recorded rejection reason when one exists.",
   "Prices and availability are reviewed before fulfillment. The checkout total is an estimate until Celestia confirms the final price. Unpriced packages are not free.",
-  "BaridiMidwife, CCP, and Binance payments are reviewed manually. Payment time is supplied by the customer. A payment receipt can be uploaded on the tracking page; report only whether this order has one.",
+  "BaridiMob, CCP, and Binance payments are reviewed manually. Payment time is supplied by the customer. A payment receipt can be uploaded on the tracking page; report only whether this order has one.",
   "Never request passwords, verification codes, login tokens, or other account secrets. Only player ID and required server or platform details are needed.",
   "Do not promise delivery times, refunds, cancellations, changes, stock, or payment confirmation. Those policies are not stated here; direct the customer to Celestia support for those questions.",
   "Celestia is an independent Algerian store and is not affiliated with game publishers.",
