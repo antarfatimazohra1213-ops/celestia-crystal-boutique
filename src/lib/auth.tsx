@@ -85,6 +85,17 @@ type StoreSignOut = { signOut: (options?: { redirectUrl?: string }) => Promise<v
 export function useClerk(): StoreSignOut {
   return {
     signOut: async (options) => {
+      // Disconnect this browser before dropping the session; other authorized devices stay connected.
+      try {
+        const registration = await navigator.serviceWorker?.getRegistration("/");
+        const subscription = await registration?.pushManager.getSubscription();
+        if (subscription) {
+          const { data } = await supabase.auth.getSession();
+          const token = data.session?.access_token;
+          if (token) { await fetch("/api/admin/push-notifications/subscriptions", { method: "DELETE", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" }, body: JSON.stringify({ endpoint: subscription.endpoint }) }); }
+          await subscription.unsubscribe();
+        }
+      } catch { /* Sign-out remains available when the browser is offline. */ }
       await supabase.auth.signOut();
       window.location.assign(options?.redirectUrl ?? "/");
     },

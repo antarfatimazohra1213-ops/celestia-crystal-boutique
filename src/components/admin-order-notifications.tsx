@@ -33,6 +33,7 @@ export default function AdminOrderNotifications(): React.JSX.Element  {
     try {
       await markAdminOrderNotificationRead(id);
       await queryClient.invalidateQueries({ queryKey: ["/api/admin/order-notifications"] });
+      await queryClient.invalidateQueries({ queryKey: ["admin-notifications"] });
     } catch {
       setActionError(true);
     } finally {

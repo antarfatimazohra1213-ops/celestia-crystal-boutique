@@ -19,7 +19,7 @@ export function NotificationHistory({ admin = false }: { admin?: boolean }) {
     ...(center.admin?.site.items ?? []).map((n) => ({ ...n, category: "site" as const, detail: "", href: n.link })),
   ] : (center.customer?.notifications ?? []).map((n) => ({ ...n, category: "customer" as const, title: `${n.reference} · ${n.status === "accepted" ? (ar ? "مقبول" : "Accepted") : (ar ? "مرفوض" : "Rejected")}`, detail: n.rejectionReason ?? "", href: buildOrderTrackingPath(n.reference, n.token) }));
   items.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
-  async function read(selected: typeof items) {
+  async function read(selected: Array<{ id: string; readAt: string | null; category: "customer" | "orders" | "site" }>) {
     setBusy(true); setError("");
     try {
       for (const category of ["customer", "orders", "site"] as const) {
