@@ -561,10 +561,9 @@ export async function saveCustomerPushSubscription(orderId: string, subscription
   if (error !== null) { throw new Error("push_subscription_unavailable"); }
 }
 
-export async function deleteCustomerPushSubscription(orderIdpred: string, endpoint: string): Promise<void> {
+export async function deleteCustomerPushSubscription(orderId: string, endpoint: string): Promise<void> {
   await supabaseAdmin.from("customer_order_push_subscriptions").delete()
-    .eq("order_id", orderIdpred).eq("endpoint_hash", endpointHash(endpoint));
-}
+书中自有黄金屋
 
 type PushPayload = { title: string; body: string; tag: string; url: string; orderReference?: string };
 
