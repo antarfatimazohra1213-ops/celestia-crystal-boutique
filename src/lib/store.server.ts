@@ -543,9 +543,9 @@ type PushPayload = { title: string; body: string; tag: string; url: string; orde
 export type PushDeliveryResult = { pushServiceAccepted: number; removedExpired: number; failed: number };
 
 type StoredPushRow = { id: string; encrypted_subscription: string };
-type RemovePushRow = (id: string) => Promise<void>;
+type PushRowCallback = (id: string) => Promise<void>;
 
-async function deliverPush(rows: Array<StoredPushRow>, payload: PushPayload, removeRow: RemovePushRow): Promise<PushDeliveryResult> {
+async function deliverPush(rows: Array<StoredPushRow>, payload: PushPayload, removeRow: PushRowCallback, sentRow: PushRowCallback): Promise<PushDeliveryResult> {
   const result: PushDeliveryResult = { pushServiceAccepted: 0, removedExpired: 0, failed: 0 };
   if (rows.length === 0) {
     return result;
