@@ -147,6 +147,7 @@ function RootComponent(): ReactNode {
           <CatalogProvider>
           <CartProvider>
             <AuthProvider>
+              <PwaSupport />
               <AdminSessionGuard />
               <NotificationProvider>
               <Layout>
