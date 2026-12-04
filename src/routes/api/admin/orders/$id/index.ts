@@ -34,6 +34,10 @@ export const Route = createFileRoute("/api/admin/orders/$id/")({
         }
         const { data: signalOrder } = await supabaseAdmin.from("customer_orders").select("tracking_token_hash").eq("id", path.data.id).maybeSingle();
         if (signalOrder) { await s.sendNotificationSignal([`celestia:order:${signalOrder.tracking_token_hash}`]).catch(() => {}); }
+        if (result.data.status_changed === true) {
+          const { sendCustomerOrderStatusPush } = await import("@/lib/customer-status-push.server");
+          await sendCustomerOrderStatusPush(path.data.id, body.data.status).catch(() => {});
+        }
         if (result.data.to_accepted === true) {
           await s.processOrderEmail(path.data.id, "accepted").catch(() => {});
         }

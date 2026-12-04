@@ -153,6 +153,8 @@ export default function OrderStatusPage({ reference }: { reference: string }): R
                 ))}
               </ol>
             </section>
+            <OrderAssistant reference={reference} token={token} />
+            <CustomerPushSettings reference={reference} token={token} />
             <p className="mt-5 text-xs text-muted-foreground" role="status">{t.orders.autoRefresh}</p>
             <p className="mt-2 text-xs text-muted-foreground">{t.orders.linkSaved}</p>
             <button type="button" onClick={() => void copyPrivateLink()}

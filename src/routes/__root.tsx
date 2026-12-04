@@ -74,8 +74,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { name: "theme-color", content: "#fbf3ee" },
+      { name: "application-name", content: "Celestia" },
+      { name: "mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-status-bar-style", content: "default" },
       { title: "Celestia Store — Gaming top-ups in Algeria" },
       { name: "description", content: "Celestia Store is an independent Algerian store for game top-up requests." },
       { property: "og:site_name", content: "Celestia Store" },
