@@ -82,6 +82,7 @@ export const Route = createFileRoute("/api/reviews/")({
         if (data === "duplicate") {
           return s.errorResponse("duplicate_review", 409);
         }
+        await s.sendAdminSitePush(duplicateHash, "New review awaiting approval", "/admin/reviews").catch(() => {});
         return s.json({ status: "pending" }, 201);
       },
     },

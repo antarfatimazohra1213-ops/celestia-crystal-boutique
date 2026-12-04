@@ -29,6 +29,13 @@ export const Route = createFileRoute("/api/admin/store")({
         }
         const { runAdminAction } = await import("@/lib/admin-store.server");
         const result = await runAdminAction(parsed.data, admin.userId);
+        if (result.ok) {
+          const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+          const key = `management:${crypto.randomUUID()}`;
+          const title = `Website updated · ${parsed.data.action}`;
+          await supabaseAdmin.from("admin_site_notifications").insert({ kind: "website_management", title_en: title, title_ar: "تم تحديث الموقع", link: "/admin", dedupe_key: key });
+          await s.sendAdminSitePush(key, "Website management", "/admin/notifications").catch(() => {});
+        }
         return result.ok ? s.json({ ok: true }) : s.errorResponse(result.code, result.status);
       },
     },

@@ -35,7 +35,7 @@ export async function listCustomerNotifications(orders: z.infer<typeof customerO
   }
   const [rows, count] = await Promise.all([supabaseAdmin.from("customer_status_notifications")
     .select("id, order_id, status, read_at, created_at, rejection_reason").in("order_id", [...verified.keys()])
-    .order("created_at", { ascending: false }).limit(200);
+    .order("created_at", { ascending: false }).limit(200),
   supabaseAdmin.from("customer_status_notifications").select("id", { count: "exact", head: true }).in("order_id", [...verified.keys()]).is("read_at", null)]);
   const { data, error } = rows;
   if (error !== null || count.error !== null) {

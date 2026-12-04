@@ -6,6 +6,7 @@ import { CreateCustomerOrderBody } from "@/lib/api-zod/generated/api";
 import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes } from "node:crypto";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import type { Database, Json } from "@/integrations/supabase/types";
+import { isTrustedPushEndpoint } from "@/lib/notification-rules";
 
 type Tables = Database["public"]["Tables"];
 export type OrderRow = Tables["customer_orders"]["Row"];
@@ -517,6 +518,7 @@ export async function getAdminPushSubscriptionStatus(adminUserId: string, endpoi
 }
 
 export async function saveAdminPushSubscription(adminUserId: string, subscription: PushSubscription, userAgent: string | null): Promise<void> {
+  if (!isTrustedPushEndpoint(subscription.endpoint)) { throw new Error("invalid_push_endpoint"); }
   const secret = requireSecret();
   const endpoint = subscription.endpoint;
   const { error } = await supabaseAdmin.from("admin_push_subscriptions").upsert({
@@ -554,7 +556,7 @@ async function sendToAdmins(adminUserIds: Array<string>, payload: PushPayload): 
   const webPush = await import("web-push");
   const options: RequestOptions = {
     vapidDetails: { subject: `mailto:${STORE_CONTACT_EMAIL}`, publicKey: keys.publicKey, privateKey: keys.privateKey },
-    TTL: 60,
+    TTL: 86400,
     urgency: "high",
     timeout: 5000,
   };
@@ -563,7 +565,10 @@ async function sendToAdmins(adminUserIds: Array<string>, payload: PushPayload): 
     const result = await previous;
     try {
       const subscription = pushSubscriptionSchema.parse(JSON.parse(decryptPushData(row.encrypted_subscription, secret)));
-      await webPush.sendNotification(subscription, new URLSearchParams({ title: payload.title, body: payload.body, tag: payload.tag, url: payload.url }).toString(), options);
+      if (!isTrustedPushEndpoint(subscription.endpoint)) { throw new Error("invalid_push_endpoint"); }
+      const details = webPush.generateRequestDetails(subscription, new URLSearchParams({ title: payload.title, body: payload.body, tag: payload.tag, url: payload.url }).toString(), options);
+      const response = await fetch(details.endpoint, { method: "POST", headers: details.headers, body: new Uint8Array(details.body ?? []), signal: AbortSignal.timeout(5000), redirect: "error" });
+      if (!response.ok) { throw { statusCode: response.status }; }
       await supabaseAdmin.from("admin_push_subscriptions").update({ last_sent_at: new Date().toISOString() }).eq("id", row.id);
       result.pushServiceAccepted += 1;
     } catch (error) {
@@ -592,12 +597,16 @@ export function sendAdminTestPush(adminUserId: string): Promise<PushDeliveryResu
 export async function sendAdminNewOrderPush(order: { id: string; reference: string; customerName: string; items: Array<OrderLine> }): Promise<PushDeliveryResult> {
   const { data: admins } = await supabaseAdmin.from("user_roles").select("user_id").eq("role", "admin");
   const adminUserIds = (admins ?? []).map((row) => row.user_id);
-  const products = order.items.map((item) => `${item.gameName} · ${item.itemLabel} × ${item.quantity}`).join(" | ");
   return sendToAdmins(adminUserIds, {
     title: "Celestia · New order / طلب جديد",
-    body: `${order.reference} · ${order.customerName}${products === "" ? "" : ` · ${products}`}`,
+    body: "A new order is awaiting review. Open your private dashboard.",
     tag: `celestia-order-${order.id}`,
     url: `/admin/orders?search=${encodeURIComponent(order.reference)}`,
     orderReference: order.reference,
   });
+}
+
+export async function sendAdminSitePush(key: string, title: string, url: string): Promise<PushDeliveryResult> {
+  const { data } = await supabaseAdmin.from("user_roles").select("user_id").eq("role", "admin");
+  return sendToAdmins((data ?? []).map((r) => r.user_id), { title: `Celestia · ${title}`, body: "Open your private dashboard for details.", tag: `celestia-site-${key}`, url });
 }
