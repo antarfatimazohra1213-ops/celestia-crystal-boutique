@@ -43,6 +43,13 @@
       "when": 1796385573364,
       "tag": "0005_celestia_submit_customer_review",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796385586951,
+      "tag": "0006_celestia_fix_admin_order_status",
+      "breakpoints": true
     }
   ]
 }
