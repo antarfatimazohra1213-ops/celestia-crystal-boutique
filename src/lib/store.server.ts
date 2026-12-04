@@ -594,6 +594,8 @@ async function sendToAdmins(adminUserIds: Array<string>, payload: PushPayload): 
   }
   return deliverPush(rows, payload, async (id) => {
     await supabaseAdmin.from("admin_push_subscriptions").delete().eq("id", id);
+  }, async (id) => {
+    await supabaseAdmin.from("admin_push_subscriptions").update({ last_sent_at: new Date().toISOString() }).eq("id", id);
   });
 }
 
