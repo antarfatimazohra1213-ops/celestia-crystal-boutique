@@ -7,8 +7,18 @@ type InstallPrompt = Event & {
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 };
 
-export function InstallAppButton() {
-  const { lang } = useI18n();
+/**
+ * Opens the browser's PWA installation prompt. Renders nothing when the browser
+ * has no installation to offer, or when the app is already installed.
+ */
+export function InstallAppButton({
+  variant = "icon",
+  onInstall,
+}: {
+  variant?: "icon" | "menu";
+  onInstall?: () => void;
+}) {
+  const { t, lang } = useI18n();
   const [prompt, setPrompt] = useState<InstallPrompt | null>(null);
   const [installed, setInstalled] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -44,7 +54,9 @@ export function InstallAppButton() {
   if (prompt === null || installed) {
     return null;
   }
+
   const install = async () => {
+    onInstall?.();
     setBusy(true);
     try {
       await prompt.prompt();
@@ -56,6 +68,28 @@ export function InstallAppButton() {
       setBusy(false);
     }
   };
+
+  if (variant === "menu") {
+    const label = t.header.downloadApp;
+    return (
+      <button
+        type="button"
+        onClick={() => void install()}
+        disabled={busy}
+        aria-label={label}
+        title={label}
+        data-testid="button-install-app"
+        className="mt-3 flex w-full items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 text-start font-semibold text-[hsl(var(--wine))] transition hover:bg-secondary active:scale-[0.99] disabled:opacity-70"
+      >
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-primary text-[hsl(var(--primary-foreground))]">
+          <Download className="h-4 w-4" />
+        </span>
+        <span className="flex-1">{label}</span>
+        <Download className="h-4 w-4 shrink-0 opacity-60" />
+      </button>
+    );
+  }
+
   const label =
     lang === "ar"
       ? "ثبّت تطبيق سيليستيا"
