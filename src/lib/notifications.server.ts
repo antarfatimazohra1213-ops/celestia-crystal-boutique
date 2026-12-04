@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
-import { findOrderByToken, orderLines } from "@/lib/store.server";
+import { findOrderByToken, orderLines, hashToken } from "@/lib/store.server";
 import type { Json } from "@/integrations/supabase/types";
 
 const MAX_ORDERS = 30;
@@ -31,12 +31,14 @@ async function verifiedOrders(orders: z.infer<typeof customerOrdersSchema>["orde
 export async function listCustomerNotifications(orders: z.infer<typeof customerOrdersSchema>["orders"]): Promise<Json> {
   const verified = await verifiedOrders(orders);
   if (verified.size === 0) {
-    return { unreadCount: 0, notifications: [] };
+    return { unreadCount: 0, notifications: [], topics: [] };
   }
-  const { data, error } = await supabaseAdmin.from("customer_status_notifications")
-    .select("id, order_id, status, read_at, created_at").in("order_id", [...verified.keys()])
+  const [rows, count] = await Promise.all([supabaseAdmin.from("customer_status_notifications")
+    .select("id, order_id, status, read_at, created_at, rejection_reason").in("order_id", [...verified.keys()])
     .order("created_at", { ascending: false }).limit(200);
-  if (error !== null) {
+  supabaseAdmin.from("customer_status_notifications").select("id", { count: "exact", head: true }).in("order_id", [...verified.keys()]).is("read_at", null)]);
+  const { data, error } = rows;
+  if (error !== null || count.error !== null) {
     throw new Error("notifications_unavailable");
   }
   const notifications = data.flatMap((n) => {
@@ -46,10 +48,10 @@ export async function listCustomerNotifications(orders: z.infer<typeof customerO
     }
     return [{
       id: n.id, reference: order.reference, token: order.token, status: n.status, currentStatus: order.status,
-      rejectionReason: n.status === "rejected" ? order.rejectionReason : null, createdAt: n.created_at, readAt: n.read_at,
+      rejectionReason: n.rejection_reason, createdAt: n.created_at, readAt: n.read_at,
     }];
   });
-  return { unreadCount: notifications.filter((n) => n.readAt === null).length, notifications };
+  return { unreadCount: count.count ?? 0, notifications, topics: [...verified.values()].map((o) => `celestia:order:${hashToken(o.token)}`) };
 }
 
 export async function markCustomerNotificationsRead(input: z.infer<typeof customerReadSchema>): Promise<void> {

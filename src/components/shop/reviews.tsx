@@ -127,10 +127,9 @@ export function ReviewsCarousel(): React.JSX.Element  {
     if (!target || nextIndex === indexRef.current) {return;}
     indexRef.current = nextIndex;
     autoplayDirection.current = step;
-    target.scrollIntoView({
+    el.scrollTo({
+      left: el.scrollLeft + target.getBoundingClientRect().left - el.getBoundingClientRect().left - (el.clientWidth - target.offsetWidth) / 2,
       behavior: (reducedMotion ?? false) ? "auto" : "smooth",
-      block: "nearest",
-      inline: "center",
     });
   };
   goRef.current = go;
