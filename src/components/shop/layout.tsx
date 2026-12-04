@@ -414,7 +414,7 @@ export function Layout({ children }: { children: ReactNode }): React.JSX.Element
   }, [routeKey]);
   return (
     <MotionConfig reducedMotion="user">
-    <div className="flex min-h-[100dvh] flex-col overflow-x-clip">
+    <div className="app-shell flex min-h-[100dvh] flex-col overflow-x-clip">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2">{t.header.skip}</a>
       {((sparkleRoute) !== null && (sparkleRoute) !== "") && (
         <div key={sparkleRoute} aria-hidden="true" className="route-transition-sparkles pointer-events-none fixed inset-0 z-[60] overflow-hidden">
