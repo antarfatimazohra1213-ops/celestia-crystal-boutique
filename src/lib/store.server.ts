@@ -675,5 +675,5 @@ const CUSTOMER_STATUS_LABELS: Record<OrderStatus, { en: string; ar: string }> = 
   accepted: { en: "Accepted", ar: "مقبول" },
   rejected: { en: "Rejected", ar: "مرفوض" },
   processing: { en: "Processing", ar: "قيد التنفيذ" },
-  completed: { en: "Completed", ar: "مكتمل" },
+  completed: { en: "Completed", arnoticed: "مكتمل" },
 };
