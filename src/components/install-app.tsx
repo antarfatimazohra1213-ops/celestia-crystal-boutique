@@ -85,7 +85,6 @@ export function InstallAppButton({
           <Download className="h-4 w-4" />
         </span>
         <span className="flex-1">{label}</span>
-        <Download className="h-4 w-4 shrink-0 opacity-60" />
       </button>
     );
   }

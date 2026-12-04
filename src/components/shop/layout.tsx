@@ -176,6 +176,7 @@ function Drawer({ open, onClose }: { open: boolean; onClose: () => void }) {
             </nav>
             <AccountNavigation mobile onDone={onClose} />
             <Link href={notifications.isAdmin ? "/admin/notifications" : "/notifications"} onClick={onClose} className="relative mt-3 flex items-center gap-2 rounded-xl border border-border px-4 py-3 font-semibold"><Bell className="h-4 w-4" />{dir === "rtl" ? "الإشعارات" : "Notifications"}{notifications.unread > 0 && <span className="ms-auto text-destructive">{notifications.unread}</span>}</Link>
+            <InstallAppButton variant="menu" onInstall={onClose} />
             <div className="mt-5 flex items-center justify-between rounded-2xl bg-secondary/70 p-3">
               <span className="text-sm font-semibold text-[hsl(var(--wine))]">{t.header.language}</span>
               <LangSwitch />
@@ -258,7 +259,6 @@ function Header() {
           </nav>
           <AccountNavigation />
           <div className="flex shrink-0 items-center gap-1 sm:gap-2">
-            <InstallAppButton />
             <Link href={notifications.isAdmin ? "/admin/notifications" : "/notifications"} aria-label="Notifications" title="Notifications" className={circle}><Bell className="h-[18px] w-[18px]" /><NotificationDot /></Link>
             <button type="button" onClick={(): void  =>{  setSearchOpen((s) => !s); }} aria-label={searchOpen ? t.header.closeSearch : t.header.search} aria-expanded={searchOpen} data-testid="button-search" className={circle}>
               {searchOpen ? <X className="h-[18px] w-[18px]" /> : <Search className="h-[18px] w-[18px]" />}
