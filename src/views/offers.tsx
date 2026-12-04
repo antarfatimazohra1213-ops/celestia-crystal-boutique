@@ -34,7 +34,7 @@ export default function Offers(): React.JSX.Element  {
               if (!g || !p) {return null;}
               return (
                 <Link key={o.id} href={`/game/${g.slug}`} className="soft-card flex items-center gap-4 rounded-[1.6rem] p-3">
-                  <img src={img(g.image)} alt="" className="h-24 w-20 rounded-2xl object-cover" />
+                  <img src={p.image ?? img(g.image)} alt="" className="h-24 w-20 rounded-2xl object-cover" />
                   <div><p className="font-bold text-[hsl(var(--wine))]">{l(o.title)}</p><p className="text-sm"><bdi>{g.name}</bdi> · {amountLabel(g, p, lang)}</p><p className="text-xs text-muted-foreground">{l(o.detail)}</p><p className="mt-1 text-sm font-bold text-[hsl(var(--wine))]" data-testid={`text-offer-price-${o.id}`}><bdi>{priceLabel(o.salePriceDzd, lang)}</bdi>{o.regularPriceDzd !== null && <s className="ms-2 text-xs font-normal text-muted-foreground"><bdi>{priceLabel(o.regularPriceDzd, lang)}</bdi></s>}</p></div>
                 </Link>
               );

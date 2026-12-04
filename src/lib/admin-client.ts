@@ -13,8 +13,8 @@ const gameRow = z.object({
   description_en: z.string(), description_ar: z.string(), featured: z.boolean(), popular: z.boolean(), available: z.boolean(), position: z.number(),
 });
 const packageRow = z.object({
-  id: z.string(), game_slug: z.string(), amount: z.number().nullable(), name_en: z.string().nullable(), name_ar: z.string().nullable(),
-  price_dzd: z.number().nullable(), available: z.boolean(), position: z.number(),
+  id: z.string(), game_slug encoding: z.string(), amount: z.number().nullable(), name_en: z.string().nullable(), name_ar: z.string().nullable(),
+  price_dzd: z.number().nullable(), available: z.boolean(), position: z.number(), image_path: z.string().nullable(),
 });
 const discountRow = z.object({
   id: z.string(), package_id: z.string(), sale_price_dzd: z.number(), title_en: z.string(), title_ar: z.string(),

@@ -14,7 +14,7 @@ export type GameRow = {
 };
 export type PackageRow = {
   id: string; game_slug: string; amount: number | null; name_en: string | null; name_ar: string | null;
-  price_dzd: number | null; available: boolean; position: number;
+  price_dzd: number | null; available: boolean; position: number; image_path: string | null;
 };
 export type DiscountRow = {
   id: string; package_id: string; sale_price_dzd: number; title_en: string; title_ar: string;
