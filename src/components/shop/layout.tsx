@@ -150,6 +150,7 @@ function Drawer({ open, onClose }: { open: boolean; onClose: () => void }) {
                 className="grid h-11 w-11 place-items-center rounded-full border border-border bg-card"><X className="h-5 w-5" /></button>
             </div>
             <div className="mt-6"><SearchBox id="drawer-search" onDone={onClose} /></div>
+            <InstallAppButton variant="menu" onInstall={onClose} />
             <nav aria-label={t.nav.mobile} className="mt-5 flex flex-col gap-1.5">
               {nav.map((n, i) => (
                 <motion.div key={n.id} initial={{ opacity: 0, x: dir === "rtl" ? -16 : 16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.04 * i + 0.08 }}>
@@ -176,7 +177,6 @@ function Drawer({ open, onClose }: { open: boolean; onClose: () => void }) {
             </nav>
             <AccountNavigation mobile onDone={onClose} />
             <Link href={notifications.isAdmin ? "/admin/notifications" : "/notifications"} onClick={onClose} className="relative mt-3 flex items-center gap-2 rounded-xl border border-border px-4 py-3 font-semibold"><Bell className="h-4 w-4" />{dir === "rtl" ? "الإشعارات" : "Notifications"}{notifications.unread > 0 && <span className="ms-auto text-destructive">{notifications.unread}</span>}</Link>
-            <InstallAppButton variant="menu" onInstall={onClose} />
             <div className="mt-5 flex items-center justify-between rounded-2xl bg-secondary/70 p-3">
               <span className="text-sm font-semibold text-[hsl(var(--wine))]">{t.header.language}</span>
               <LangSwitch />
