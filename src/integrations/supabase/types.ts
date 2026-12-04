@@ -14,6 +14,245 @@ export type Database = {
   }
   public: {
     Tables: {
+      customer_order_notifications: {
+        Row: {
+          created_at: string
+          id: string
+          kind: string
+          order_id: string
+          read_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          kind?: string
+          order_id: string
+          read_at?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          kind?: string
+          order_id?: string
+          read_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_order_notifications_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "customer_orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      customer_order_payment_settings: {
+        Row: {
+          account_details: string
+          instructions: string
+          method: Database["public"]["Enums"]["customer_order_payment_method"]
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          account_details?: string
+          instructions?: string
+          method: Database["public"]["Enums"]["customer_order_payment_method"]
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          account_details?: string
+          instructions?: string
+          method?: Database["public"]["Enums"]["customer_order_payment_method"]
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
+      customer_order_proofs: {
+        Row: {
+          content_type: string
+          created_at: string
+          file_name: string
+          id: string
+          object_path: string
+          order_id: string
+          size_bytes: number
+          uploaded_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          content_type: string
+          created_at?: string
+          file_name: string
+          id?: string
+          object_path: string
+          order_id: string
+          size_bytes: number
+          uploaded_at?: string | null
+        }
+        Update: {
+          content_type?: string
+          created_at?: string
+          file_name?: string
+          id?: string
+          object_path?: string
+          order_id?: string
+          size_bytes?: number
+          uploaded_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_order_proofs_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: true
+            referencedRelation: "customer_orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      customer_order_status_events: {
+        Row: {
+          changed_at: string
+          changed_by: string | null
+          id: string
+          order_id: string
+          status: Database["public"]["Enums"]["customer_order_status"]
+        }
+        ComputedFields: never
+        Insert: {
+          changed_at?: string
+          changed_by?: string | null
+          id?: string
+          order_id: string
+          status: Database["public"]["Enums"]["customer_order_status"]
+        }
+        Update: {
+          changed_at?: string
+          changed_by?: string | null
+          id?: string
+          order_id?: string
+          status?: Database["public"]["Enums"]["customer_order_status"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_order_status_events_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "customer_orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      customer_orders: {
+        Row: {
+          acceptance_email_attempted_at: string | null
+          acceptance_email_attempts: number
+          acceptance_email_last_error: string | null
+          acceptance_email_sent_at: string | null
+          acceptance_email_status: Database["public"]["Enums"]["customer_order_completion_email_status"]
+          client_hash: string
+          completion_email_attempted_at: string | null
+          completion_email_attempts: number
+          completion_email_last_error: string | null
+          completion_email_sent_at: string | null
+          completion_email_status: Database["public"]["Enums"]["customer_order_completion_email_status"]
+          created_at: string
+          customer_email: string | null
+          customer_language: string
+          customer_name: string
+          customer_phone: string
+          id: string
+          items: NonNullable<Json>
+          known_subtotal_dzd: number
+          note: string | null
+          payment_method:
+            | Database["public"]["Enums"]["customer_order_payment_method"]
+            | null
+          payment_time: string | null
+          reference: string
+          rejection_reason: string | null
+          requested_total_dzd: number | null
+          status: Database["public"]["Enums"]["customer_order_status"]
+          status_updated_by: string | null
+          tracking_token_hash: string
+          unpriced_count: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          acceptance_email_attempted_at?: string | null
+          acceptance_email_attempts?: number
+          acceptance_email_last_error?: string | null
+          acceptance_email_sent_at?: string | null
+          acceptance_email_status?: Database["public"]["Enums"]["customer_order_completion_email_status"]
+          client_hash: string
+          completion_email_attempted_at?: string | null
+          completion_email_attempts?: number
+          completion_email_last_error?: string | null
+          completion_email_sent_at?: string | null
+          completion_email_status?: Database["public"]["Enums"]["customer_order_completion_email_status"]
+          created_at?: string
+          customer_email?: string | null
+          customer_language?: string
+          customer_name: string
+          customer_phone: string
+          id?: string
+          items: NonNullable<Json>
+          known_subtotal_dzd?: number
+          note?: string | null
+          payment_method?:
+            | Database["public"]["Enums"]["customer_order_payment_method"]
+            | null
+          payment_time?: string | null
+          reference: string
+          rejection_reason?: string | null
+          requested_total_dzd?: number | null
+          status?: Database["public"]["Enums"]["customer_order_status"]
+          status_updated_by?: string | null
+          tracking_token_hash: string
+          unpriced_count?: number
+          updated_at?: string
+        }
+        Update: {
+          acceptance_email_attempted_at?: string | null
+          acceptance_email_attempts?: number
+          acceptance_email_last_error?: string | null
+          acceptance_email_sent_at?: string | null
+          acceptance_email_status?: Database["public"]["Enums"]["customer_order_completion_email_status"]
+          client_hash?: string
+          completion_email_attempted_at?: string | null
+          completion_email_attempts?: number
+          completion_email_last_error?: string | null
+          completion_email_sent_at?: string | null
+          completion_email_status?: Database["public"]["Enums"]["customer_order_completion_email_status"]
+          created_at?: string
+          customer_email?: string | null
+          customer_language?: string
+          customer_name?: string
+          customer_phone?: string
+          id?: string
+          items?: NonNullable<Json>
+          known_subtotal_dzd?: number
+          note?: string | null
+          payment_method?:
+            | Database["public"]["Enums"]["customer_order_payment_method"]
+            | null
+          payment_time?: string | null
+          reference?: string
+          rejection_reason?: string | null
+          requested_total_dzd?: number | null
+          status?: Database["public"]["Enums"]["customer_order_status"]
+          status_updated_by?: string | null
+          tracking_token_hash?: string
+          unpriced_count?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       store_admin_emails: {
         Row: {
           email: string
