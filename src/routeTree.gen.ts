@@ -61,6 +61,8 @@ import { Route as ApiAdminPushNotificationsSubscriptionStatusRouteImport } from 
 import { Route as ApiAdminPushNotificationsSubscriptionsRouteImport } from './routes/api/admin/push-notifications/subscriptions'
 import { Route as ApiAdminPushNotificationsTestRouteImport } from './routes/api/admin/push-notifications/test'
 import { Route as ApiAdminReviewsIndexRouteImport } from './routes/api/admin/reviews/index'
+import { Route as ApiOrdersReferenceAssistantRouteImport } from './routes/api/orders/$reference/assistant'
+import { Route as ApiOrdersReferencePushNotificationsRouteImport } from './routes/api/orders/$reference/push-notifications'
 import { Route as ApiOrdersReferenceStatusRouteImport } from './routes/api/orders/$reference/status'
 import { Route as ApiOrdersNotificationsIndexRouteImport } from './routes/api/orders/notifications/index'
 import { Route as ApiAdminOrderNotificationsIdReadRouteImport } from './routes/api/admin/order-notifications/$id/read'
@@ -342,6 +344,18 @@ const ApiAdminReviewsIndexRoute = ApiAdminReviewsIndexRouteImport.update({
   path: '/api/admin/reviews/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiOrdersReferenceAssistantRoute =
+  ApiOrdersReferenceAssistantRouteImport.update({
+    id: '/api/orders/$reference/assistant',
+    path: '/api/orders/$reference/assistant',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiOrdersReferencePushNotificationsRoute =
+  ApiOrdersReferencePushNotificationsRouteImport.update({
+    id: '/api/orders/$reference/push-notifications',
+    path: '/api/orders/$reference/push-notifications',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiOrdersReferenceStatusRoute =
   ApiOrdersReferenceStatusRouteImport.update({
     id: '/api/orders/$reference/status',
@@ -453,6 +467,8 @@ export interface FileRoutesByFullPath {
   '/api/admin/push-notifications/subscription-status': typeof ApiAdminPushNotificationsSubscriptionStatusRoute
   '/api/admin/push-notifications/subscriptions': typeof ApiAdminPushNotificationsSubscriptionsRoute
   '/api/admin/push-notifications/test': typeof ApiAdminPushNotificationsTestRoute
+  '/api/orders/$reference/assistant': typeof ApiOrdersReferenceAssistantRoute
+  '/api/orders/$reference/push-notifications': typeof ApiOrdersReferencePushNotificationsRoute
   '/api/orders/$reference/status': typeof ApiOrdersReferenceStatusRoute
   '/api/admin/notifications/': typeof ApiAdminNotificationsIndexRoute
   '/api/admin/order-notifications/': typeof ApiAdminOrderNotificationsIndexRoute
@@ -518,6 +534,8 @@ export interface FileRoutesByTo {
   '/api/admin/push-notifications/subscription-status': typeof ApiAdminPushNotificationsSubscriptionStatusRoute
   '/api/admin/push-notifications/subscriptions': typeof ApiAdminPushNotificationsSubscriptionsRoute
   '/api/admin/push-notifications/test': typeof ApiAdminPushNotificationsTestRoute
+  '/api/orders/$reference/assistant': typeof ApiOrdersReferenceAssistantRoute
+  '/api/orders/$reference/push-notifications': typeof ApiOrdersReferencePushNotificationsRoute
   '/api/orders/$reference/status': typeof ApiOrdersReferenceStatusRoute
   '/api/admin/notifications': typeof ApiAdminNotificationsIndexRoute
   '/api/admin/order-notifications': typeof ApiAdminOrderNotificationsIndexRoute
@@ -584,6 +602,8 @@ export interface FileRoutesById {
   '/api/admin/push-notifications/subscription-status': typeof ApiAdminPushNotificationsSubscriptionStatusRoute
   '/api/admin/push-notifications/subscriptions': typeof ApiAdminPushNotificationsSubscriptionsRoute
   '/api/admin/push-notifications/test': typeof ApiAdminPushNotificationsTestRoute
+  '/api/orders/$reference/assistant': typeof ApiOrdersReferenceAssistantRoute
+  '/api/orders/$reference/push-notifications': typeof ApiOrdersReferencePushNotificationsRoute
   '/api/orders/$reference/status': typeof ApiOrdersReferenceStatusRoute
   '/api/admin/notifications/': typeof ApiAdminNotificationsIndexRoute
   '/api/admin/order-notifications/': typeof ApiAdminOrderNotificationsIndexRoute
@@ -651,6 +671,8 @@ export interface FileRouteTypes {
     | '/api/admin/push-notifications/subscription-status'
     | '/api/admin/push-notifications/subscriptions'
     | '/api/admin/push-notifications/test'
+    | '/api/orders/$reference/assistant'
+    | '/api/orders/$reference/push-notifications'
     | '/api/orders/$reference/status'
     | '/api/admin/notifications/'
     | '/api/admin/order-notifications/'
@@ -716,6 +738,8 @@ export interface FileRouteTypes {
     | '/api/admin/push-notifications/subscription-status'
     | '/api/admin/push-notifications/subscriptions'
     | '/api/admin/push-notifications/test'
+    | '/api/orders/$reference/assistant'
+    | '/api/orders/$reference/push-notifications'
     | '/api/orders/$reference/status'
     | '/api/admin/notifications'
     | '/api/admin/order-notifications'
@@ -781,6 +805,8 @@ export interface FileRouteTypes {
     | '/api/admin/push-notifications/subscription-status'
     | '/api/admin/push-notifications/subscriptions'
     | '/api/admin/push-notifications/test'
+    | '/api/orders/$reference/assistant'
+    | '/api/orders/$reference/push-notifications'
     | '/api/orders/$reference/status'
     | '/api/admin/notifications/'
     | '/api/admin/order-notifications/'
@@ -847,6 +873,8 @@ export interface RootRouteChildren {
   ApiAdminPushNotificationsSubscriptionStatusRoute: typeof ApiAdminPushNotificationsSubscriptionStatusRoute
   ApiAdminPushNotificationsSubscriptionsRoute: typeof ApiAdminPushNotificationsSubscriptionsRoute
   ApiAdminPushNotificationsTestRoute: typeof ApiAdminPushNotificationsTestRoute
+  ApiOrdersReferenceAssistantRoute: typeof ApiOrdersReferenceAssistantRoute
+  ApiOrdersReferencePushNotificationsRoute: typeof ApiOrdersReferencePushNotificationsRoute
   ApiOrdersReferenceStatusRoute: typeof ApiOrdersReferenceStatusRoute
   ApiAdminNotificationsIndexRoute: typeof ApiAdminNotificationsIndexRoute
   ApiAdminOrderNotificationsIndexRoute: typeof ApiAdminOrderNotificationsIndexRoute
@@ -1232,6 +1260,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAdminReviewsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/orders/$reference/assistant': {
+      id: '/api/orders/$reference/assistant'
+      path: '/api/orders/$reference/assistant'
+      fullPath: '/api/orders/$reference/assistant'
+      preLoaderRoute: typeof ApiOrdersReferenceAssistantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/orders/$reference/push-notifications': {
+      id: '/api/orders/$reference/push-notifications'
+      path: '/api/orders/$reference/push-notifications'
+      fullPath: '/api/orders/$reference/push-notifications'
+      preLoaderRoute: typeof ApiOrdersReferencePushNotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/orders/$reference/status': {
       id: '/api/orders/$reference/status'
       path: '/api/orders/$reference/status'
@@ -1362,6 +1404,9 @@ const rootRouteChildren: RootRouteChildren = {
   ApiAdminPushNotificationsSubscriptionsRoute:
     ApiAdminPushNotificationsSubscriptionsRoute,
   ApiAdminPushNotificationsTestRoute: ApiAdminPushNotificationsTestRoute,
+  ApiOrdersReferenceAssistantRoute: ApiOrdersReferenceAssistantRoute,
+  ApiOrdersReferencePushNotificationsRoute:
+    ApiOrdersReferencePushNotificationsRoute,
   ApiOrdersReferenceStatusRoute: ApiOrdersReferenceStatusRoute,
   ApiAdminNotificationsIndexRoute: ApiAdminNotificationsIndexRoute,
   ApiAdminOrderNotificationsIndexRoute: ApiAdminOrderNotificationsIndexRoute,

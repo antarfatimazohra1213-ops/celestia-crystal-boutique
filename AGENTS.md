@@ -36,3 +36,5 @@ use the editor.
 - Reuse existing notification tables with private, data-free broadcast doorbells; customer order topics are secret tracking-token hash capabilities, while admin topics require the authenticated admin role, so live updates never expose order data.
 - Emit the same data-free private signals after app actions as well as from database triggers; clients debounce them together to avoid relying on replication startup latency.
 - Generate encrypted Web Push requests with the existing library and deliver them using fetch to approved browser push hosts; this preserves Worker compatibility and prevents subscription-based SSRF.
+- Keep installability in the web manifest, branded icons, and the dedicated messaging service worker; do not add app-shell caching unless offline behavior is explicitly requested.
+- Keep the order assistant behind the existing private tracking-token check, ground it only in that verified order and stated store policies, and stream the default Lovable AI Gateway model without storing customer questions.

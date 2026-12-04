@@ -6,6 +6,8 @@ import { formatDZD, usePageMeta } from "@/lib/format";
 import { buildOrderTrackingPath } from "@/lib/order-request";
 import { saveOrderTrackingLink } from "@/lib/order-tracking";
 import { useOrderStatusNotice } from "@/hooks/use-order-status-notice";
+import { OrderAssistant } from "@/components/order-assistant";
+import { CustomerPushSettings } from "@/components/customer-push-settings";
 
 const STATUS_STYLES = {
   pending: "bg-secondary text-[hsl(var(--wine))]",
@@ -151,6 +153,8 @@ export default function OrderStatusPage({ reference }: { reference: string }): R
                 ))}
               </ol>
             </section>
+            <OrderAssistant reference={reference} token={token} />
+            <CustomerPushSettings reference={reference} token={token} />
             <p className="mt-5 text-xs text-muted-foreground" role="status">{t.orders.autoRefresh}</p>
             <p className="mt-2 text-xs text-muted-foreground">{t.orders.linkSaved}</p>
             <button type="button" onClick={() => void copyPrivateLink()}

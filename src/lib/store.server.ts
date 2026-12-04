@@ -538,18 +538,45 @@ export async function deleteAdminPushSubscription(adminUserId: string, endpoint:
     .eq("admin_user_id", adminUserId).eq("endpoint_hash", endpointHash(endpoint));
 }
 
+export async function getCustomerPushSettings(): Promise<{ publicKey: string }> {
+  const { publicKey } = await getVapidKeys();
+  return { publicKey };
+}
+
+export async function hasCustomerPushSubscription(orderId: string, endpoint: string): Promise<boolean> {
+  const { data } = await supabaseAdmin.from("customer_order_push_subscriptions").select("id")
+    .eq("order_id", orderId).eq("endpoint_hash", endpointHash(endpoint)).maybeSingle();
+  return data !== null;
+}
+
+export async function saveCustomerPushSubscription(orderId: string, subscription: PushSubscription, userAgent: string | null): Promise<void> {
+  if (!isTrustedPushEndpoint(subscription.endpoint)) { throw new Error("invalid_push_endpoint"); }
+  const { error } = await supabaseAdmin.from("customer_order_push_subscriptions").upsert({
+    order_id: orderId,
+    endpoint_hash: endpointHash(subscription.endpoint),
+    encrypted_subscription: encryptPushData(JSON.stringify(subscription), requireSecret()),
+    user_agent: userAgent !== null && userAgent !== "" ? userAgent.slice(0, 512) : null,
+    updated_at: new Date().toISOString(),
+  }, { onConflict: "order_id,endpoint_hash" });
+  if (error !== null) { throw new Error("push_subscription_unavailable"); }
+}
+
+export async function deleteCustomerPushSubscription(orderId: string, endpoint: string): Promise<void> {
+  await supabaseAdmin.from("customer_order_push_subscriptions").delete()
+    .eq("order_id", orderId).eq("endpoint_hash", endpointHash(endpoint));
+}
+
 type PushPayload = { title: string; body: string; tag: string; url: string; orderReference?: string };
 
 export type PushDeliveryResult = { pushServiceAccepted: number; removedExpired: number; failed: number };
 
-async function sendToAdmins(adminUserIds: Array<string>, payload: PushPayload): Promise<PushDeliveryResult> {
-  const empty: PushDeliveryResult = { pushServiceAccepted: 0, removedExpired: 0, failed: 0 };
-  if (adminUserIds.length === 0) {
-    return empty;
-  }
-  const { data: rows } = await supabaseAdmin.from("admin_push_subscriptions").select("*").in("admin_user_id", adminUserIds);
-  if (rows === null || rows.length === 0) {
-    return empty;
+type StoredPushRow = { id: string; encrypted_subscription: string };
+type PushRowCallback = (id: string) => Promise<void>;
+
+export async function deliverPush(rows: Array<StoredPushRow>, payload: PushPayload, removeRow: PushRowCallback, sentRow: PushRowCallback): Promise<PushDeliveryResult> {
+  const result: PushDeliveryResult = { pushServiceAccepted: 0, removedExpired: 0, failed: 0 };
+  if (rows.length === 0) {
+    return result;
   }
   const keys = await getVapidKeys();
   const secret = requireSecret();
@@ -560,29 +587,44 @@ async function sendToAdmins(adminUserIds: Array<string>, payload: PushPayload): 
     urgency: "high",
     timeout: 5000,
   };
-  // A sequential promise reduction keeps outbound requests below the platform limit.
-  return rows.reduce(async (previous, row) => {
-    const result = await previous;
+  // Sequential requests stay below the platform's outbound connection limit.
+  for (const row of rows) {
     try {
       const subscription = pushSubscriptionSchema.parse(JSON.parse(decryptPushData(row.encrypted_subscription, secret)));
       if (!isTrustedPushEndpoint(subscription.endpoint)) { throw new Error("invalid_push_endpoint"); }
       const details = webPush.generateRequestDetails(subscription, new URLSearchParams({ title: payload.title, body: payload.body, tag: payload.tag, url: payload.url }).toString(), options);
-      const response = await fetch(details.endpoint, { method: "POST", headers: details.headers, body: new Uint8Array(details.body ?? []), signal: AbortSignal.timeout(5000), redirect: "error" });
+      const response = await fetch(details.endpoint, { method: "POST", headers: details.headers, body: new Uint8Array(details.body ?? []), signal: AbortSignal.timeout(5000), redirect: "manual" });
       if (!response.ok) { throw { statusCode: response.status }; }
-      await supabaseAdmin.from("admin_push_subscriptions").update({ last_sent_at: new Date().toISOString() }).eq("id", row.id);
+      await sentRow(row.id);
       result.pushServiceAccepted += 1;
     } catch (error) {
       const parsedError = z.object({ statusCode: z.number() }).safeParse(error);
       const statusCode = parsedError.success ? parsedError.data.statusCode : null;
       if (statusCode === 404 || statusCode === 410) {
-        await supabaseAdmin.from("admin_push_subscriptions").delete().eq("id", row.id);
+        await removeRow(row.id);
         result.removedExpired += 1;
       } else {
         result.failed += 1;
       }
     }
-    return result;
-  }, Promise.resolve(empty));
+  }
+  return result;
+}
+
+async function sendToAdmins(adminUserIds: Array<string>, payload: PushPayload): Promise<PushDeliveryResult> {
+  const empty: PushDeliveryResult = { pushServiceAccepted: 0, removedExpired: 0, failed: 0 };
+  if (adminUserIds.length === 0) {
+    return empty;
+  }
+  const { data: rows } = await supabaseAdmin.from("admin_push_subscriptions").select("*").in("admin_user_id", adminUserIds);
+  if (rows === null || rows.length === 0) {
+    return empty;
+  }
+  return deliverPush(rows, payload, async (id) => {
+    await supabaseAdmin.from("admin_push_subscriptions").delete().eq("id", id);
+  }, async (id) => {
+    await supabaseAdmin.from("admin_push_subscriptions").update({ last_sent_at: new Date().toISOString() }).eq("id", id);
+  });
 }
 
 export function sendAdminTestPush(adminUserId: string): Promise<PushDeliveryResult> {
@@ -627,3 +669,4 @@ export async function sendAdminSitePush(key: string, title: string, url: string)
   const { data } = await supabaseAdmin.from("user_roles").select("user_id").eq("role", "admin");
   return sendToAdmins((data ?? []).map((r) => r.user_id), { title: `Celestia · ${title}`, body: "Open your private dashboard for details.", tag: `celestia-site-${key}`, url });
 }
+

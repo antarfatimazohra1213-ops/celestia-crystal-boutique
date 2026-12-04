@@ -370,6 +370,48 @@ export type Database = {
           },
         ]
       }
+      customer_order_push_subscriptions: {
+        Row: {
+          created_at: string
+          encrypted_subscription: string
+          endpoint_hash: string
+          id: string
+          last_sent_at: string | null
+          order_id: string
+          updated_at: string
+          user_agent: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          encrypted_subscription: string
+          endpoint_hash: string
+          id?: string
+          last_sent_at?: string | null
+          order_id: string
+          updated_at?: string
+          user_agent?: string | null
+        }
+        Update: {
+          created_at?: string
+          encrypted_subscription?: string
+          endpoint_hash?: string
+          id?: string
+          last_sent_at?: string | null
+          order_id?: string
+          updated_at?: string
+          user_agent?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_order_push_subscriptions_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "customer_orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       customer_order_status_events: {
         Row: {
           changed_at: string

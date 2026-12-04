@@ -22,6 +22,7 @@ import { useLocation } from "@/lib/router-compat";
 import NotFound from "@/views/not-found";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { NotificationProvider } from "@/lib/notification-center";
+import { PwaSupport } from "@/components/pwa-support";
 
 function NotFoundComponent(): ReactNode {
   return <NotFound />;
@@ -73,8 +74,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { name: "theme-color", content: "#fbf3ee" },
+      { name: "application-name", content: "Celestia" },
+      { name: "mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-status-bar-style", content: "default" },
       { title: "Celestia Store — Gaming top-ups in Algeria" },
       { name: "description", content: "Celestia Store is an independent Algerian store for game top-up requests." },
       { property: "og:site_name", content: "Celestia Store" },
@@ -85,7 +90,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "icon", href: "/icons/favicon-32.png", type: "image/png", sizes: "32x32" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
+      { rel: "apple-touch-icon", href: "/icons/apple-touch-icon.png", sizes: "180x180" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
@@ -140,6 +147,7 @@ function RootComponent(): ReactNode {
           <CatalogProvider>
           <CartProvider>
             <AuthProvider>
+              <PwaSupport />
               <AdminSessionGuard />
               <NotificationProvider>
               <Layout>

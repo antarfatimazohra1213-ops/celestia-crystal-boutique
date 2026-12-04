@@ -11,6 +11,7 @@ import { useCart } from "@/lib/cart";
 import { useI18n } from "@/lib/i18n";
 import { useCatalog, useStoreContact } from "@/lib/catalog-live";
 import { NotificationDot, useNotifications } from "@/lib/notification-center";
+import { InstallAppButton } from "@/components/install-app";
 
 function useNav() {
   const { t } = useI18n();
@@ -257,6 +258,7 @@ function Header() {
           </nav>
           <AccountNavigation />
           <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+            <InstallAppButton />
             <Link href={notifications.isAdmin ? "/admin/notifications" : "/notifications"} aria-label="Notifications" title="Notifications" className={circle}><Bell className="h-[18px] w-[18px]" /><NotificationDot /></Link>
             <button type="button" onClick={(): void  =>{  setSearchOpen((s) => !s); }} aria-label={searchOpen ? t.header.closeSearch : t.header.search} aria-expanded={searchOpen} data-testid="button-search" className={circle}>
               {searchOpen ? <X className="h-[18px] w-[18px]" /> : <Search className="h-[18px] w-[18px]" />}
@@ -412,7 +414,7 @@ export function Layout({ children }: { children: ReactNode }): React.JSX.Element
   }, [routeKey]);
   return (
     <MotionConfig reducedMotion="user">
-    <div className="flex min-h-[100dvh] flex-col overflow-x-clip">
+    <div className="app-shell flex min-h-[100dvh] flex-col overflow-x-clip">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2">{t.header.skip}</a>
       {((sparkleRoute) !== null && (sparkleRoute) !== "") && (
         <div key={sparkleRoute} aria-hidden="true" className="route-transition-sparkles pointer-events-none fixed inset-0 z-[60] overflow-hidden">
