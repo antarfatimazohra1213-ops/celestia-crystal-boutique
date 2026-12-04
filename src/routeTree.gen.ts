@@ -18,6 +18,7 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as GamesRouteImport } from './routes/games'
+import { Route as NotificationsRouteImport } from './routes/notifications'
 import { Route as OffersRouteImport } from './routes/offers'
 import { Route as OrderTrackingRouteImport } from './routes/order-tracking'
 import { Route as RecoverAccountRouteImport } from './routes/recover-account'
@@ -30,6 +31,7 @@ import { Route as WalletRouteImport } from './routes/wallet'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminContentRouteImport } from './routes/admin.content'
 import { Route as AdminDiscountsRouteImport } from './routes/admin.discounts'
+import { Route as AdminNotificationsRouteImport } from './routes/admin.notifications'
 import { Route as AdminOrdersRouteImport } from './routes/admin.orders'
 import { Route as AdminProductsRouteImport } from './routes/admin.products'
 import { Route as AdminReviewsRouteImport } from './routes/admin.reviews'
@@ -116,6 +118,11 @@ const GamesRoute = GamesRouteImport.update({
   path: '/games',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NotificationsRoute = NotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OffersRoute = OffersRouteImport.update({
   id: '/offers',
   path: '/offers',
@@ -174,6 +181,11 @@ const AdminContentRoute = AdminContentRouteImport.update({
 const AdminDiscountsRoute = AdminDiscountsRouteImport.update({
   id: '/admin/discounts',
   path: '/admin/discounts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminNotificationsRoute = AdminNotificationsRouteImport.update({
+  id: '/admin/notifications',
+  path: '/admin/notifications',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminOrdersRoute = AdminOrdersRouteImport.update({
@@ -404,6 +416,7 @@ export interface FileRoutesByFullPath {
   '/faq': typeof FaqRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/games': typeof GamesRoute
+  '/notifications': typeof NotificationsRoute
   '/offers': typeof OffersRoute
   '/order-tracking': typeof OrderTrackingRoute
   '/recover-account': typeof RecoverAccountRoute
@@ -415,6 +428,7 @@ export interface FileRoutesByFullPath {
   '/wallet': typeof WalletRoute
   '/admin/content': typeof AdminContentRoute
   '/admin/discounts': typeof AdminDiscountsRoute
+  '/admin/notifications': typeof AdminNotificationsRoute
   '/admin/orders': typeof AdminOrdersRoute
   '/admin/products': typeof AdminProductsRoute
   '/admin/reviews': typeof AdminReviewsRoute
@@ -467,6 +481,7 @@ export interface FileRoutesByTo {
   '/faq': typeof FaqRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/games': typeof GamesRoute
+  '/notifications': typeof NotificationsRoute
   '/offers': typeof OffersRoute
   '/order-tracking': typeof OrderTrackingRoute
   '/recover-account': typeof RecoverAccountRoute
@@ -478,6 +493,7 @@ export interface FileRoutesByTo {
   '/wallet': typeof WalletRoute
   '/admin/content': typeof AdminContentRoute
   '/admin/discounts': typeof AdminDiscountsRoute
+  '/admin/notifications': typeof AdminNotificationsRoute
   '/admin/orders': typeof AdminOrdersRoute
   '/admin/products': typeof AdminProductsRoute
   '/admin/reviews': typeof AdminReviewsRoute
@@ -531,6 +547,7 @@ export interface FileRoutesById {
   '/faq': typeof FaqRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/games': typeof GamesRoute
+  '/notifications': typeof NotificationsRoute
   '/offers': typeof OffersRoute
   '/order-tracking': typeof OrderTrackingRoute
   '/recover-account': typeof RecoverAccountRoute
@@ -542,6 +559,7 @@ export interface FileRoutesById {
   '/wallet': typeof WalletRoute
   '/admin/content': typeof AdminContentRoute
   '/admin/discounts': typeof AdminDiscountsRoute
+  '/admin/notifications': typeof AdminNotificationsRoute
   '/admin/orders': typeof AdminOrdersRoute
   '/admin/products': typeof AdminProductsRoute
   '/admin/reviews': typeof AdminReviewsRoute
@@ -596,6 +614,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/forgot-password'
     | '/games'
+    | '/notifications'
     | '/offers'
     | '/order-tracking'
     | '/recover-account'
@@ -607,6 +626,7 @@ export interface FileRouteTypes {
     | '/wallet'
     | '/admin/content'
     | '/admin/discounts'
+    | '/admin/notifications'
     | '/admin/orders'
     | '/admin/products'
     | '/admin/reviews'
@@ -659,6 +679,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/forgot-password'
     | '/games'
+    | '/notifications'
     | '/offers'
     | '/order-tracking'
     | '/recover-account'
@@ -670,6 +691,7 @@ export interface FileRouteTypes {
     | '/wallet'
     | '/admin/content'
     | '/admin/discounts'
+    | '/admin/notifications'
     | '/admin/orders'
     | '/admin/products'
     | '/admin/reviews'
@@ -722,6 +744,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/forgot-password'
     | '/games'
+    | '/notifications'
     | '/offers'
     | '/order-tracking'
     | '/recover-account'
@@ -733,6 +756,7 @@ export interface FileRouteTypes {
     | '/wallet'
     | '/admin/content'
     | '/admin/discounts'
+    | '/admin/notifications'
     | '/admin/orders'
     | '/admin/products'
     | '/admin/reviews'
@@ -786,6 +810,7 @@ export interface RootRouteChildren {
   FaqRoute: typeof FaqRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   GamesRoute: typeof GamesRoute
+  NotificationsRoute: typeof NotificationsRoute
   OffersRoute: typeof OffersRoute
   OrderTrackingRoute: typeof OrderTrackingRoute
   RecoverAccountRoute: typeof RecoverAccountRoute
@@ -797,6 +822,7 @@ export interface RootRouteChildren {
   WalletRoute: typeof WalletRoute
   AdminContentRoute: typeof AdminContentRoute
   AdminDiscountsRoute: typeof AdminDiscountsRoute
+  AdminNotificationsRoute: typeof AdminNotificationsRoute
   AdminOrdersRoute: typeof AdminOrdersRoute
   AdminProductsRoute: typeof AdminProductsRoute
   AdminReviewsRoute: typeof AdminReviewsRoute
@@ -905,6 +931,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GamesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/notifications': {
+      id: '/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof NotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/offers': {
       id: '/offers'
       path: '/offers'
@@ -987,6 +1020,13 @@ declare module '@tanstack/react-router' {
       path: '/admin/discounts'
       fullPath: '/admin/discounts'
       preLoaderRoute: typeof AdminDiscountsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/notifications': {
+      id: '/admin/notifications'
+      path: '/admin/notifications'
+      fullPath: '/admin/notifications'
+      preLoaderRoute: typeof AdminNotificationsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/orders': {
@@ -1282,6 +1322,7 @@ const rootRouteChildren: RootRouteChildren = {
   FaqRoute: FaqRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
   GamesRoute: GamesRoute,
+  NotificationsRoute: NotificationsRoute,
   OffersRoute: OffersRoute,
   OrderTrackingRoute: OrderTrackingRoute,
   RecoverAccountRoute: RecoverAccountRoute,
@@ -1293,6 +1334,7 @@ const rootRouteChildren: RootRouteChildren = {
   WalletRoute: WalletRoute,
   AdminContentRoute: AdminContentRoute,
   AdminDiscountsRoute: AdminDiscountsRoute,
+  AdminNotificationsRoute: AdminNotificationsRoute,
   AdminOrdersRoute: AdminOrdersRoute,
   AdminProductsRoute: AdminProductsRoute,
   AdminReviewsRoute: AdminReviewsRoute,
