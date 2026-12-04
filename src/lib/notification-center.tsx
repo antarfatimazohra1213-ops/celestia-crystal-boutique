@@ -46,7 +46,7 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
     };
     const channels = topicKey.split(",").map((topic) => {
       let connected = false;
-      return supabase.channel(topic, { config: { private: true } }).on("broadcast", { event: "changed" }, refresh).subscribe((status) => {
+      return supabase.channel(topic, { config: { private: true, broadcast: { replication_ready: true } } }).on("broadcast", { event: "changed" }, refresh).subscribe((status) => {
         if (status === "SUBSCRIBED") {
           const cached = qc.getQueryState(topic.startsWith("celestia:admin:") ? [...ADMIN_KEY, user?.id] : [...CUSTOMER_KEY, orders.map((o) => `${o.reference}:${o.token}`).join(",")]);
           if (connected || (cached && cached.fetchStatus !== "fetching" && Date.now() - cached.dataUpdatedAt > 10000)) { refresh(); }

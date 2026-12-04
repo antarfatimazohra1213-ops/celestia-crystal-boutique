@@ -34,4 +34,5 @@ use the editor.
 - Keep TanStack Start route modules in `src/routes/` as thin wrappers around the storefront and admin views in `src/views/`; this preserves the imported application's established separation between routing and presentation.
 - Keep privileged store operations in `src/lib/*.server.ts` and the existing TanStack server routes, and preserve generated Lovable Cloud integrations; this maintains the imported server's security boundaries and Worker compatibility.
 - Reuse existing notification tables with private, data-free broadcast doorbells; customer order topics are secret tracking-token hash capabilities, while admin topics require the authenticated admin role, so live updates never expose order data.
+- Emit the same data-free private signals after app actions as well as from database triggers; clients debounce them together to avoid relying on replication startup latency.
 - Generate encrypted Web Push requests with the existing library and deliver them using fetch to approved browser push hosts; this preserves Worker compatibility and prevents subscription-based SSRF.

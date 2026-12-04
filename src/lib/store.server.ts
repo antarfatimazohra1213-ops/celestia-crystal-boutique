@@ -594,7 +594,23 @@ export function sendAdminTestPush(adminUserId: string): Promise<PushDeliveryResu
   });
 }
 
+// The database also rings these topics. Direct signals keep app actions immediate
+// while the replication connection is starting; the browser debounces both.
+export async function sendNotificationSignal(topics: string[]): Promise<void> {
+  await Promise.all(topics.map(async (topic) => {
+    const channel = supabaseAdmin.channel(topic, { config: { private: true } });
+    try { await channel.send({ type: "broadcast", event: "changed", payload: {} }); }
+    finally { await supabaseAdmin.removeChannel(channel); }
+  }));
+}
+
+export async function sendAdminNotificationSignal(): Promise<void> {
+  const { data } = await supabaseAdmin.from("user_roles").select("user_id").eq("role", "admin");
+  await sendNotificationSignal((data ?? []).map((row) => `celestia:admin:${row.user_id}`));
+}
+
 export async function sendAdminNewOrderPush(order: { id: string; reference: string; customerName: string; items: Array<OrderLine> }): Promise<PushDeliveryResult> {
+  await sendAdminNotificationSignal().catch(() => {});
   const { data: admins } = await supabaseAdmin.from("user_roles").select("user_id").eq("role", "admin");
   const adminUserIds = (admins ?? []).map((row) => row.user_id);
   return sendToAdmins(adminUserIds, {
@@ -607,6 +623,7 @@ export async function sendAdminNewOrderPush(order: { id: string; reference: stri
 }
 
 export async function sendAdminSitePush(key: string, title: string, url: string): Promise<PushDeliveryResult> {
+  await sendAdminNotificationSignal().catch(() => {});
   const { data } = await supabaseAdmin.from("user_roles").select("user_id").eq("role", "admin");
   return sendToAdmins((data ?? []).map((r) => r.user_id), { title: `Celestia · ${title}`, body: "Open your private dashboard for details.", tag: `celestia-site-${key}`, url });
 }

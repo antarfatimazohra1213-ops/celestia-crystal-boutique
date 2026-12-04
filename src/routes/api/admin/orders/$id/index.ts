@@ -32,6 +32,8 @@ export const Route = createFileRoute("/api/admin/orders/$id/")({
         if (result.data.kind === "not_found") {
           return s.errorResponse("order_not_found", 404);
         }
+        const { data: signalOrder } = await supabaseAdmin.from("customer_orders").select("tracking_token_hash").eq("id", path.data.id).maybeSingle();
+        if (signalOrder) { await s.sendNotificationSignal([`celestia:order:${signalOrder.tracking_token_hash}`]).catch(() => {}); }
         if (result.data.to_accepted === true) {
           await s.processOrderEmail(path.data.id, "accepted").catch(() => {});
         }

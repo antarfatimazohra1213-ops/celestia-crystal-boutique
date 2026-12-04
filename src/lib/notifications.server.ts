@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
-import { findOrderByToken, orderLines, hashToken } from "@/lib/store.server";
+import { findOrderByToken, orderLines, hashToken, sendNotificationSignal, sendAdminNotificationSignal } from "@/lib/store.server";
 import type { Json } from "@/integrations/supabase/types";
 
 const MAX_ORDERS = 30;
@@ -64,6 +64,7 @@ export async function markCustomerNotificationsRead(input: z.infer<typeof custom
   if (error !== null) {
     throw new Error("notifications_unavailable");
   }
+  await sendNotificationSignal([...verified.values()].map((o) => `celestia:order:${hashToken(o.token)}`)).catch(() => {});
 }
 
 export async function listAdminNotifications(): Promise<Json> {
@@ -112,4 +113,5 @@ export async function markAdminNotificationsRead(input: z.infer<typeof adminRead
   if (error !== null) {
     throw new Error("notifications_unavailable");
   }
+  await sendAdminNotificationSignal().catch(() => {});
 }

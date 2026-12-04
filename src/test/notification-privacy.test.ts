@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({ find: vi.fn(), from: vi.fn() }));
 vi.mock("@/integrations/supabase/client.server", () => ({ supabaseAdmin: { from: mocks.from } }));
-vi.mock("@/lib/store.server", () => ({ findOrderByToken: mocks.find, orderLines: () => [], hashToken: () => "verified-hash" }));
+vi.mock("@/lib/store.server", () => ({ findOrderByToken: mocks.find, orderLines: () => [], hashToken: () => "verified-hash", sendNotificationSignal: async () => {}, sendAdminNotificationSignal: async () => {} }));
 import { listCustomerNotifications, markCustomerNotificationsRead } from "@/lib/notifications.server";
 
 function chain(result: unknown) {
