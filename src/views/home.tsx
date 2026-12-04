@@ -164,9 +164,9 @@ export default function Home(): React.JSX.Element  {
           </div>
         ) : (
           <div className="grid gap-3 sm:grid-cols-2">
-            {OFFERS.map((o) => { const g = getGame(o.gameSlug); return g && (
+            {OFFERS.map((o) => { const g = getGame(o.gameSlug); const p = g && getPackage(g, o.packageId); return g && p && (
               <Link key={o.id} href={`/game/${g.slug}`} className="soft-card flex items-center gap-4 rounded-[1.6rem] p-3">
-                <img src={img(g.image)} alt="" className="h-20 w-16 rounded-xl object-cover" />
+                <img src={p.image ?? img(g.image)} alt="" className="h-20 w-16 rounded-xl object-cover" />
                 <div><p className="font-bold text-[hsl(var(--wine))]">{l(o.title)}</p><p className="text-sm text-muted-foreground">{l(o.detail)}</p></div>
               </Link>); })}
           </div>

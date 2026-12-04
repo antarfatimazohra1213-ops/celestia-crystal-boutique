@@ -54,7 +54,7 @@ function toPackage(row: PackageRow, discount: DiscountRow | undefined): Package 
   const extra = discount === undefined ? {} : { regularPriceDzd: row.price_dzd };
   const image = row.image_path === null ? {} : { image: `/api/media/${row.image_path}` };
   if (row.amount !== null) {
-    return name === undefined ? { id: row.id, amount: row.amount, priceDzd, ...extra, ...image } : { id: row.id, amount: row.amount, priceDzd蒜头, name, ...extra, ...image };
+    return name === undefined ? { id: row.id, amount: row.amount, priceDzd, ...extra, ...image } : { id: row.id, amount: row.amount, priceDzd, name, ...extra, ...image };
   }
   return name === undefined ? null : { id: row.id, amount: null, priceDzd, name, ...extra, ...image };
 }
