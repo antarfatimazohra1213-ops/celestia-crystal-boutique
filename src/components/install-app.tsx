@@ -8,6 +8,21 @@ type InstallPrompt = Event & {
 };
 
 /**
+ * The browser fires `beforeinstallprompt` once per session, so the captured
+ * prompt is kept outside React: a menu that unmounts and reopens can still
+ * offer the installation.
+ */
+let capturedPrompt: InstallPrompt | null = null;
+const promptListeners = new Set<(prompt: InstallPrompt | null) => void>();
+
+function publishPrompt(prompt: InstallPrompt | null): void {
+  capturedPrompt = prompt;
+  for (const listener of promptListeners) {
+    listener(prompt);
+  }
+}
+
+/**
  * Opens the browser's PWA installation prompt. Renders nothing when the browser
  * has no installation to offer, or when the app is already installed.
  */
@@ -19,7 +34,7 @@ export function InstallAppButton({
   onInstall?: () => void;
 }) {
   const { t, lang } = useI18n();
-  const [prompt, setPrompt] = useState<InstallPrompt | null>(null);
+  const [prompt, setPrompt] = useState<InstallPrompt | null>(capturedPrompt);
   const [installed, setInstalled] = useState(false);
   const [busy, setBusy] = useState(false);
 
@@ -27,17 +42,21 @@ export function InstallAppButton({
     const standalone = window.matchMedia("(display-mode: standalone)");
     const onPrompt = (event: Event) => {
       event.preventDefault();
-      setPrompt(event as InstallPrompt);
+      publishPrompt(event as InstallPrompt);
     };
     const onInstalled = () => {
       setInstalled(true);
-      setPrompt(null);
+      publishPrompt(null);
     };
     const onDisplayMode = () => {
       if (standalone.matches) {
         onInstalled();
       }
     };
+    const onCaptured = (next: InstallPrompt | null) => {
+      setPrompt(next);
+    };
+    promptListeners.add(onCaptured);
     if (standalone.matches) {
       setInstalled(true);
     }
@@ -45,6 +64,7 @@ export function InstallAppButton({
     window.addEventListener("appinstalled", onInstalled);
     standalone.addEventListener("change", onDisplayMode);
     return () => {
+      promptListeners.delete(onCaptured);
       window.removeEventListener("beforeinstallprompt", onPrompt);
       window.removeEventListener("appinstalled", onInstalled);
       standalone.removeEventListener("change", onDisplayMode);
@@ -62,7 +82,7 @@ export function InstallAppButton({
       await prompt.prompt();
       const choice = await prompt.userChoice;
       if (choice.outcome === "accepted") {
-        setPrompt(null);
+        publishPrompt(null);
       }
     } finally {
       setBusy(false);
