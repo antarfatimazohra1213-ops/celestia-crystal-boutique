@@ -352,6 +352,37 @@ export type Database = {
         }
         Relationships: []
       }
+      legacy_user_identities: {
+        Row: {
+          auth_user_id: string | null
+          imported_at: string
+          linked_at: string | null
+          original_memberships: NonNullable<Json>
+          original_user_id: string
+          profile_fields: NonNullable<Json>
+          verified_email: string
+        }
+        ComputedFields: never
+        Insert: {
+          auth_user_id?: string | null
+          imported_at?: string
+          linked_at?: string | null
+          original_memberships?: NonNullable<Json>
+          original_user_id: string
+          profile_fields?: NonNullable<Json>
+          verified_email: string
+        }
+        Update: {
+          auth_user_id?: string | null
+          imported_at?: string
+          linked_at?: string | null
+          original_memberships?: NonNullable<Json>
+          original_user_id?: string
+          profile_fields?: NonNullable<Json>
+          verified_email?: string
+        }
+        Relationships: []
+      }
       promotional_banner_images: {
         Row: {
           admin_user_id: string
@@ -700,6 +731,144 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "wallet_refunds_wallet_id_fkey"
+            columns: ["wallet_id"]
+            isOneToOne: false
+            referencedRelation: "wallet_accounts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      wallet_top_ups: {
+        Row: {
+          admin_note: string | null
+          amount_dzd: number
+          clerk_user_id: string
+          created_at: string
+          credited_amount_dzd: number | null
+          id: string
+          method: Database["public"]["Enums"]["wallet_payment_method"]
+          payment_reference: string | null
+          proof_data: string | null
+          proof_mime_type: string | null
+          proof_sha256: string | null
+          request_reference: string
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: Database["public"]["Enums"]["wallet_top_up_status"]
+          submitted_at: string | null
+          wallet_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          admin_note?: string | null
+          amount_dzd: number
+          clerk_user_id: string
+          created_at?: string
+          credited_amount_dzd?: number | null
+          id?: string
+          method: Database["public"]["Enums"]["wallet_payment_method"]
+          payment_reference?: string | null
+          proof_data?: string | null
+          proof_mime_type?: string | null
+          proof_sha256?: string | null
+          request_reference?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: Database["public"]["Enums"]["wallet_top_up_status"]
+          submitted_at?: string | null
+          wallet_id: string
+        }
+        Update: {
+          admin_note?: string | null
+          amount_dzd?: number
+          clerk_user_id?: string
+          created_at?: string
+          credited_amount_dzd?: number | null
+          id?: string
+          method?: Database["public"]["Enums"]["wallet_payment_method"]
+          payment_reference?: string | null
+          proof_data?: string | null
+          proof_mime_type?: string | null
+          proof_sha256?: string | null
+          request_reference?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: Database["public"]["Enums"]["wallet_top_up_status"]
+          submitted_at?: string | null
+          wallet_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wallet_top_ups_wallet_id_fkey"
+            columns: ["wallet_id"]
+            isOneToOne: false
+            referencedRelation: "wallet_accounts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      wallet_transactions: {
+        Row: {
+          actor_clerk_user_id: string | null
+          amount_dzd: number
+          balance_after_dzd: number
+          clerk_user_id: string
+          created_at: string
+          direction: Database["public"]["Enums"]["wallet_transaction_direction"]
+          id: string
+          idempotency_key: string
+          kind: Database["public"]["Enums"]["wallet_transaction_kind"]
+          memo: string | null
+          payment_method:
+            | Database["public"]["Enums"]["wallet_payment_method"]
+            | null
+          reference_id: string
+          reference_label: string | null
+          reference_type: string
+          wallet_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor_clerk_user_id?: string | null
+          amount_dzd: number
+          balance_after_dzd: number
+          clerk_user_id: string
+          created_at?: string
+          direction: Database["public"]["Enums"]["wallet_transaction_direction"]
+          id?: string
+          idempotency_key: string
+          kind: Database["public"]["Enums"]["wallet_transaction_kind"]
+          memo?: string | null
+          payment_method?:
+            | Database["public"]["Enums"]["wallet_payment_method"]
+            | null
+          reference_id: string
+          reference_label?: string | null
+          reference_type: string
+          wallet_id: string
+        }
+        Update: {
+          actor_clerk_user_id?: string | null
+          amount_dzd?: number
+          balance_after_dzd?: number
+          clerk_user_id?: string
+          created_at?: string
+          direction?: Database["public"]["Enums"]["wallet_transaction_direction"]
+          id?: string
+          idempotency_key?: string
+          kind?: Database["public"]["Enums"]["wallet_transaction_kind"]
+          memo?: string | null
+          payment_method?:
+            | Database["public"]["Enums"]["wallet_payment_method"]
+            | null
+          reference_id?: string
+          reference_label?: string | null
+          reference_type?: string
+          wallet_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wallet_transactions_wallet_id_fkey"
             columns: ["wallet_id"]
             isOneToOne: false
             referencedRelation: "wallet_accounts"
