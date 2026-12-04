@@ -29,7 +29,7 @@ export const en = {
     search: "Search games", openMenu: "Open menu", closeMenu: "Close menu", menu: "Menu", home: "Celestia home",
     cart: (n: number): string  => `Cart, ${n} ${n === 1 ? "item" : "items"}`, cartShort: "Cart",
     switchTo: "العربية", switchLabel: "Switch to Arabic", language: "Language", skip: "Skip to content", scrollTop: "Back to top",
-    whatsapp: "Message us on WhatsApp", closeSearch: "Close search",
+    whatsapp: "Message us on WhatsApp", closeSearch: "Close search", downloadApp: "Download App",
   },
   auth: {
     login: "Log in", adminLogin: "Administrator sign-in", register: "Register", account: "My account", logout: "Log out",
@@ -321,7 +321,7 @@ export const ar: Dict = {
     search: "البحث عن لعبة", openMenu: "فتح القائمة", closeMenu: "إغلاق القائمة", menu: "القائمة", home: "الصفحة الرئيسية لسيليستيا",
     cart: (n: number): string  => `السلة، ${n} ${n === 1 ? "عنصر" : "عناصر"}`, cartShort: "السلة",
     switchTo: "English", switchLabel: "التبديل إلى الإنجليزية", language: "اللغة", skip: "الانتقال إلى المحتوى", scrollTop: "العودة إلى الأعلى",
-    whatsapp: "التواصل عبر واتساب", closeSearch: "إغلاق البحث",
+    whatsapp: "التواصل عبر واتساب", closeSearch: "إغلاق البحث", downloadApp: "تنزيل التطبيق",
   },
   auth: {
     login: "تسجيل الدخول", adminLogin: "دخول المسؤول", register: "إنشاء حساب", account: "حسابي", logout: "تسجيل الخروج",
