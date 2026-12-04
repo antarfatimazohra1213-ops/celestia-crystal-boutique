@@ -58,5 +58,6 @@ export default function NotificationsPage() {
 }
 
 export function AdminNotificationsPage() {
-  return <AdminShell title="Notifications" subtitle="Order alerts and website activity." next="/admin/notifications"><AdminPushSettings /><NotificationHistory admin /></AdminShell>;
+  const { tr } = useI18n();
+  return <AdminShell title={tr("Notifications", "الإشعارات")} subtitle={tr("Order alerts and website activity.", "تنبيهات الطلبات ونشاط الموقع.")} next="/admin/notifications"><AdminPushSettings /><NotificationHistory admin /></AdminShell>;
 }
