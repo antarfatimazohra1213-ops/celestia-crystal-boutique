@@ -14,16 +14,68 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      store_admin_emails: {
+        Row: {
+          email: string
+        }
+        ComputedFields: never
+        Insert: {
+          email: string
+        }
+        Update: {
+          email?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin"
+      customer_order_completion_email_status:
+        | "not_started"
+        | "not_configured"
+        | "sending"
+        | "sent"
+        | "failed"
+        | "skipped"
+      customer_order_payment_method: "baridimob" | "ccp" | "binance"
+      customer_order_status:
+        | "pending"
+        | "accepted"
+        | "rejected"
+        | "processing"
+        | "completed"
+      customer_review_status: "pending" | "approved" | "rejected"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +202,25 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin"],
+      customer_order_completion_email_status: [
+        "not_started",
+        "not_configured",
+        "sending",
+        "sent",
+        "failed",
+        "skipped",
+      ],
+      customer_order_payment_method: ["baridimob", "ccp", "binance"],
+      customer_order_status: [
+        "pending",
+        "accepted",
+        "rejected",
+        "processing",
+        "completed",
+      ],
+      customer_review_status: ["pending", "approved", "rejected"],
+    },
   },
 } as const
