@@ -49,7 +49,7 @@ export function CustomerPushSettings({ reference, token }: { reference: string; 
       if (await Notification.requestPermission() !== "granted") {
         throw new Error("Allow notifications in your browser settings, then try again. · اسمح بالإشعارات من إعدادات المتصفح ثم أعد المحاولة.");
       }
-      const settings = await apiRequest(path, settingsSchema, { headers });
+      const settings = await apiRequest(path, settingsSchema, { headers: { "X-Order-Access-Token": token } });
       const current = subscription ?? await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: applicationKey(settings.publicKey) });
       if (!isTrustedPushEndpoint(current.endpoint)) { throw new Error("This browser push service is not supported."); }
       await apiRequest(path, statusSchema, { method: "POST", headers: { "X-Order-Access-Token": token }, body: JSON.stringify({ ...current.toJSON(), userAgent: navigator.userAgent }) });
