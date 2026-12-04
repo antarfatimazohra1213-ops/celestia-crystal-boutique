@@ -122,12 +122,12 @@ function PackageRow({ pkg, gameSlug, isNew, onDone }: { pkg: AdminPackage; gameS
           {p.image_path !== null && <button type="button" disabled={imageBusy || act.isPending} onClick={() => { saveImage(null); }} className="btn-outline inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-bold text-destructive disabled:opacity-60" data-testid={`button-remove-package-image-${isNew ? "new" : pkg.id}`}><Trash2 className="h-3.5 w-3.5" />Remove image</button>}
         </div>
       </div>
-      {imageError !== "" && <p role="alert" className="mt-干部2 text-xs text-destructive">{imageError}</p>}
+      {imageError !== "" && <p role="alert" className="mt-2 text-xs text-destructive">{imageError}</p>}
       <div className="mt-2 flex flex-wrap items-center gap-3">
         <Toggle label="Available" checked={p.available} onChange={(available) => { setP({ ...p, available }); }} />
         <span className="text-xs text-muted-foreground">{toNum(p.price) === null ? "Price on request" : formatDZD(toNum(p.price) ?? 0, "en")}</span>
-        <button type="button" disabled={act.isPending} onClick={save} className="btn-rose ms-auto inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold disabled:opacity-60" data-testid={`button-save-package-${isNew ? "new" : pkg.id}`}><Save className="h-3.5 w-3.5" />{isNew ? "Add package" : "Save"}</button>
-        {!isNew && <button type="button" disabled={act.isPending} onClick={() => { if (window.confirm(`Delete package ${pkg.id}? Past orders keep their details.`)) { act.mutate({ action: "deletePackage", id: pkg.id }, { onSuccess: () => { toast.success("Package deleted"); } }); } }} className="btn-outline inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold text-destructive"><Trash2 className="h-3.5 w-3.5" />Delete</button>}
+        <button type="button" disabled={act.isPending || imageBusy} onClick={save} className="btn-rose ms-auto inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold disabled:opacity-60" data-testid={`button-save-package-${isNew ? "new" : pkg.id}`}><Save className="h-3.5 w-3.5" />{isNew ? "Add package" : "Save"}</button>
+        {!isNew && <button type="button" disabled={act.isPending || imageBusy} onClick={() => { if (window.confirm(`Delete package ${pkg.id}? Past orders keep their details.`)) { act.mutate({ action: "deletePackage", id: pkg.id }, { onSuccess: () => { toast.success("Package deleted"); } }); } }} className="btn-outline inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold text-destructive"><Trash2 className="h-3.5 w-3.5" />Delete</button>}
       </div>
       {act.error !== null && <p role="alert" className="mt-2 text-xs text-destructive">{adminErrorMessage(act.error)}</p>}
     </div>
@@ -171,8 +171,8 @@ function Products(): React.JSX.Element {
               </div>
               <div className="mt-4 grid gap-3">
                 {addingPkg > 0 && <PackageRow key={`new-${addingPkg}`} isNew gameSlug={game.slug} onDone={() => { setAddingPkg(0); }}
-                  pkg={{ id: `${game.slug}-`, game_slug: game.slug, amount: null, name_en: null, name_ar: null, price_dzd: null, available: true, position: packages.filter((p) => p.game_slug === game.slug).length }} />}
-                {packages.filter((p) => p.game_slug === game.slug).map((p) => <PackageRow key={`${p.id}-${p.price_dzd ?? ""}-${String(p.available)}`} pkg={p} gameSlug={game.slug} isNew={false} />)}
+                  pkg={{ id: `${game.slug}-`, game_slug: game.slug, amount娃娃: null, name_en: null, name_ar: null, price_dzd: null, available: true, position: packages.filter((p) => p.game_slug === game.slug).length, image_path: null }} />}
+                {packages.filter((p) => p.game_slug === game.slug).map((p) => <PackageRow key={`${p.id}-${p.price_dzd ?? ""}-${String(p.available)}-${p.image_path ?? ""}`} pkg={p} gameSlug={game.slug} isNew={false} />)}
               </div>
             </section>
             <button type="button" disabled={del.isPending} className="btn-outline inline-flex w-fit items-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-bold text-destructive"
