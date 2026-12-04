@@ -29,9 +29,9 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
     window.addEventListener("celestia-orders-changed", update);
     return () => { window.removeEventListener("storage", update); window.removeEventListener("celestia-orders-changed", update); };
   }, []);
-  const customer = useQuery({ queryKey: [...CUSTOMER_KEY, orders.map((o) => o.reference).join(",")], enabled: ready && orders.length > 0, queryFn: () => apiRequest("/api/orders/notifications", customerSchema, { method: "POST", body: JSON.stringify({ orders: orders.map(({ reference, token }) => ({ reference, token })) }) }), refetchInterval: 15000, refetchOnWindowFocus: true });
+  const customer = useQuery({ queryKey: [...CUSTOMER_KEY, orders.map((o) => `${o.reference}:${o.token}`).join(",")], enabled: ready && orders.length > 0, queryFn: () => apiRequest("/api/orders/notifications", customerSchema, { method: "POST", body: JSON.stringify({ orders: orders.map(({ reference, token }) => ({ reference, token })) }) }), refetchInterval: 15000, refetchOnWindowFocus: true });
   const admin = useQuery({ queryKey: [...ADMIN_KEY, user?.id], enabled: isAdmin, queryFn: () => apiRequest("/api/admin/notifications", adminSchema), refetchInterval: 15000 });
-  const topicKey = [...(customer.data?.topics ?? []), ...(isAdmin && user ? [`celestia:admin:${user.id}`] : [])].sort().join(",");
+  const topicKey = [...(orders.length ? customer.data?.topics ?? [] : []), ...(isAdmin && user ? [`celestia:admin:${user.id}`] : [])].sort().join(",");
   useEffect(() => {
     if (!topicKey) { return; }
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -47,7 +47,11 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
     const channels = topicKey.split(",").map((topic) => {
       let connected = false;
       return supabase.channel(topic, { config: { private: true } }).on("broadcast", { event: "changed" }, refresh).subscribe((status) => {
-        if (status === "SUBSCRIBED") { if (connected) { refresh(); } connected = true; }
+        if (status === "SUBSCRIBED") {
+          const cached = qc.getQueryState(topic.startsWith("celestia:admin:") ? [...ADMIN_KEY, user?.id] : [...CUSTOMER_KEY, orders.map((o) => `${o.reference}:${o.token}`).join(",")]);
+          if (connected || (cached && cached.fetchStatus !== "fetching" && Date.now() - cached.dataUpdatedAt > 10000)) { refresh(); }
+          connected = true;
+        }
       });
     });
     const onPush = (event: MessageEvent) => { if (event.data?.type === "celestia-admin-notification") { refresh(); } };
@@ -58,15 +62,15 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
   const mark: Center["mark"] = async (category, ids) => {
     if (category === "customer") {
       const data = await apiRequest("/api/orders/notifications", customerSchema, { method: "POST", body: JSON.stringify({ orders: orders.map(({ reference, token }) => ({ reference, token })), ids }) });
-      qc.setQueryData([...CUSTOMER_KEY, orders.map((o) => o.reference).join(",")], data);
+      qc.setQueryData([...CUSTOMER_KEY, orders.map((o) => `${o.reference}:${o.token}`).join(",")], data);
     } else {
       await apiRequest("/api/admin/notifications", z.object({ ok: z.boolean() }), { method: "POST", body: JSON.stringify({ category, ids }) });
       await qc.invalidateQueries({ queryKey: ADMIN_KEY });
       await qc.invalidateQueries({ queryKey: ["/api/admin/order-notifications"] });
     }
   };
-  const unread = isAdmin ? (admin.data?.orders.unreadCount ?? 0) + (admin.data?.site.unreadCount ?? 0) : customer.data?.unreadCount ?? 0;
-  return <Context.Provider value={{ admin: isAdmin ? admin.data : undefined, customer: customer.data, isAdmin, unread, loading: isAdmin ? admin.isLoading : customer.isLoading, error: isAdmin ? admin.isError : customer.isError, refresh, mark }}>{children}</Context.Provider>;
+  const unread = isAdmin ? (admin.data?.orders.unreadCount ?? 0) + (admin.data?.site.unreadCount ?? 0) : orders.length ? customer.data?.unreadCount ?? 0 : 0;
+  return <Context.Provider value={{ admin: isAdmin ? admin.data : undefined, customer: orders.length ? customer.data : undefined, isAdmin, unread, loading: isAdmin ? admin.isLoading : orders.length > 0 && customer.isLoading, error: isAdmin ? admin.isError : orders.length > 0 && customer.isError, refresh, mark }}>{children}</Context.Provider>;
 }
 
 export function useNotifications(): Center {
