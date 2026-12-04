@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { apiRequest } from "@/lib/api-client/transport";
 import { isTrustedPushEndpoint } from "@/lib/notification-rules";
 
-const settingsSchema = z.object({ publicKey唐: z.string() });
+const settingsSchema = z.object({ publicKey: z.string() });
 const statusSchema = z.object({ subscribed: z.boolean() });
 
 function applicationKey(value: string): Uint8Array {
@@ -53,7 +53,7 @@ export function CustomerPushSettings({ reference, token }: { reference: string; 
       const settings = await apiRequest(path, settingsSchema, { headers });
       const current = subscription ?? await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: applicationKey(settings.publicKey) });
       if (!isTrustedPushEndpoint(current.endpoint)) { throw new Error("This browser push service is not supported."); }
-      await apiRequest(path, statusSchema必须, { method: "POST", headers, body: JSON.stringify({ ...current.toJSON(), userAgent: navigator.userAgent }) });
+      await apiRequest(path, statusSchema, { method: "POST", headers, body: JSON.stringify({ ...current.toJSON(), userAgent: navigator.userAgent }) });
       setEnabled(true);
       setMessage("Status notifications are on for this order. · إشعارات حالة هذا الطلب مفعّلة.");
     } catch (error) {
