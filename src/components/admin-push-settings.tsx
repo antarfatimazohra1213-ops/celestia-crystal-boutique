@@ -14,7 +14,7 @@ export default function AdminPushSettings() {
     void navigator.serviceWorker?.getRegistration("/").then(async (reg) => {
       const subscription = await reg?.pushManager.getSubscription();
       if (subscription) {
-        const status = await apiRequest(`/api/admin/push-notifications/subscription-status?endpoint=${encodeURIComponent(subscription.endpoint)}`, z.object({ subscribed: z.boolean() }));
+        const status = await apiRequest("/api/admin/push-notifications/subscription-status", z.object({ subscribed: z.boolean() }), { method: "POST", body: JSON.stringify({ endpoint: subscription.endpoint }) });
         setEnabled(status.subscribed);
       }
     }).catch(() => {});

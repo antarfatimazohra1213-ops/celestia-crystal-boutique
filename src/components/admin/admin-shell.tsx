@@ -1,14 +1,16 @@
 import type { ReactNode } from "react";
-import { LayoutDashboard, Package, ShoppingBag, Star, Image, BadgePercent, Settings, LogOut } from "lucide-react";
+import { LayoutDashboard, Package, ShoppingBag, Star, Image, BadgePercent, Settings, LogOut, Bell } from "lucide-react";
 import { Link, useLocation } from "@/lib/router-compat";
 import { useClerk, useUser } from "@/lib/auth";
 import { ApiError } from "@/lib/api-client/transport";
 import { useAdminAccess } from "@/lib/admin-client";
+import { NotificationDot } from "@/lib/notification-center";
 
 const NAV = [
   { href: "/admin", label: "Overview", Icon: LayoutDashboard },
   { href: "/admin/products", label: "Products & Prices", Icon: Package },
   { href: "/admin/orders", label: "Orders", Icon: ShoppingBag },
+  { href: "/admin/notifications", label: "Notifications", Icon: Bell },
   { href: "/admin/reviews", label: "Reviews", Icon: Star },
   { href: "/admin/content", label: "Website Content", Icon: Image },
   { href: "/admin/discounts", label: "Discounts", Icon: BadgePercent },
@@ -28,7 +30,7 @@ export function AdminNav(): React.JSX.Element {
           return (
             <Link key={href} href={href} aria-current={active ? "page" : undefined}
               className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-bold transition ${active ? "bg-primary text-[hsl(var(--primary-foreground))]" : "text-[hsl(var(--wine))] hover:bg-secondary"}`}>
-              <Icon className="h-4 w-4" />{label}
+              <span className="relative"><Icon className="h-4 w-4" />{href === "/admin/notifications" && <NotificationDot />}</span>{label}
             </Link>
           );
         })}

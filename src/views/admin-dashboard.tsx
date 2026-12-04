@@ -4,6 +4,7 @@ import AdminOrderNotifications from "@/components/admin-order-notifications";
 import { AdminShell } from "@/components/admin/admin-shell";
 import { useAdminOverview } from "@/lib/admin-client";
 import { formatDZD, usePageMeta } from "@/lib/format";
+import { NotificationHistory } from "@/views/notifications";
 
 const STATUS_LABEL = new Map([["pending", "Pending"], ["accepted", "Accepted"], ["rejected", "Rejected"], ["processing", "Processing"], ["completed", "Completed"]]);
 const when = (iso: string): string => new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "short" }).format(new Date(iso));
@@ -78,6 +79,7 @@ function Overview(): React.JSX.Element {
         </section>
       </div>
       <AdminOrderNotifications />
+      <section className="mt-8 border-t border-border pt-6"><h2 className="mb-4 text-xl">Notification center</h2><NotificationHistory admin /></section>
     </>
   );
 }

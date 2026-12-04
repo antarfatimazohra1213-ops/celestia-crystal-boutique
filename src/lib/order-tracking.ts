@@ -58,6 +58,7 @@ export function saveOrderTrackingLink(
   ].slice(0, MAX_SAVED_ORDERS);
   try {
     storage.setItem(STORAGE_KEY, JSON.stringify(next));
+    if (typeof window !== "undefined") { window.dispatchEvent(new Event("celestia-orders-changed")); }
   } catch {
     return readSavedOrderTrackingLinks(storage);
   }
@@ -72,6 +73,7 @@ export function removeSavedOrderTrackingLink(
   const next = readSavedOrderTrackingLinks(storage).filter((item) => item.reference !== reference);
   try {
     storage.setItem(STORAGE_KEY, JSON.stringify(next));
+    if (typeof window !== "undefined") { window.dispatchEvent(new Event("celestia-orders-changed")); }
   } catch {
     return readSavedOrderTrackingLinks(storage);
   }
