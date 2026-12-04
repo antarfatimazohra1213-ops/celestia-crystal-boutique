@@ -28,7 +28,11 @@ export type AssistantOrder = {
   note: string | null;
 };
 
-export function buildOrderAssistantContext(order: AssistantOrder, history: Array<{ status: OrderStatus; changedAt: string }>, hasPaymentProof: boolean) {
+export function buildOrderAssistantContext(
+  order: AssistantOrder,
+  history: Array<{ status: OrderStatus; changedAt: string }>,
+  hasPaymentProof: boolean,
+) {
   return {
     order: {
       reference: order.reference,
