@@ -55,12 +55,42 @@ function GameForm({ initial, isNew, onSaved }: { initial: AdminGame; isNew: bool
 
 function PackageRow({ pkg, gameSlug, isNew, onDone }: { pkg: AdminPackage; gameSlug: string; isNew: boolean; onDone?: () => void }): React.JSX.Element {
   const act = useAdminAction();
-  const [p, setP] = useState({ id: pkg.id, amount: pkg.amount === null ? "" : String(pkg.amount), name_en: pkg.name_en ?? "", name_ar: pkg.name_ar ?? "", price: pkg.price_dzd === null ? "" : String(pkg.price_dzd), available: pkg.available, position: String(pkg.position) });
+  const [p, setP] = useState({ id: pkg.id, amount: pkg.amount === null ? "" : String(pkg.amount), name_en: pkg.name_en ?? "", name_ar: pkg.name_ar ?? "", price: pkg.price_dzd === null ? "" : String(pkg.price_dzd), available: pkg.available, position: String(pkg.position), image_path: pkg.image_path });
+  const [imageBusy, setImageBusy] = useState(false);
+  const [imageError, setImageError] = useState("");
+  const payload = (imagePath: string | null = p.image_path): PackageInput => ({
+    id: p.id.trim().toLowerCase(), game_slug: gameSlug, amount: toNum(p.amount), name_en: p.name_en, name_ar: p.name_ar,
+    price_dzd: toNum(p.price), available: p.available, position: Math.max(0, Number(p.position) || 0), image_path: imagePath,
+  });
   const save = (): void => {
-    act.mutate({ action: "savePackage", originalId: isNew ? null : pkg.id, pkg: {
-      id: p.id.trim().toLowerCase(), game_slug: gameSlug, amount: toNum(p.amount), name_en: p.name_en, name_ar: p.name_ar,
-      price_dzd: toNum(p.price), available: p.available, position: Math.max(0, Number(p.position) || 0),
-    } }, { onSuccess: () => { toast.success("Package saved"); onDone?.(); } });
+    act.mutate({ action: "savePackage", originalId: isNew ? null : pkg.id, pkg: payload() }, { onSuccess: () => { toast.success("Package saved"); onDone?.(); } });
+  };
+  const saveImage = (imagePath: string | null): void => {
+    setImageError("");
+    if (isNew) {
+      setP((current) => ({ ...current, image_path: imagePath }));
+      return;
+    }
+    act.mutate({ action: "savePackage", originalId: pkg.id, pkg: payload(imagePath) }, {
+      onSuccess: () => {
+        setP((current) => ({ ...current, image_path: imagePath }));
+        toast.success(imagePath === null ? "Package image removed" : "Package image updated");
+      },
+    });
+  };
+  const upload = (file: File): void => {
+    setImageBusy(true);
+    setImageError("");
+    void (async (): Promise<void> => {
+      try {
+        const result = await uploadAdminImage(file);
+        saveImage(result.objectPath);
+      } catch (error) {
+        setImageError(adminErrorMessage(error instanceof Error ? error : null));
+      } finally {
+        setImageBusy(false);
+      }
+    })();
   };
   return (
     <div className="rounded-2xl border border-border bg-card p-3" data-testid={`admin-package-${isNew ? "new" : pkg.id}`}>
