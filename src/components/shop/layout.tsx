@@ -11,6 +11,7 @@ import { useCart } from "@/lib/cart";
 import { useI18n } from "@/lib/i18n";
 import { useCatalog, useStoreContact } from "@/lib/catalog-live";
 import { NotificationDot, useNotifications } from "@/lib/notification-center";
+import { InstallAppButton } from "@/components/install-app";
 
 function useNav() {
   const { t } = useI18n();

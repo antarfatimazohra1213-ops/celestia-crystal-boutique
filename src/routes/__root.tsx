@@ -22,6 +22,7 @@ import { useLocation } from "@/lib/router-compat";
 import NotFound from "@/views/not-found";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { NotificationProvider } from "@/lib/notification-center";
+import { PwaSupport } from "@/components/pwa-support";
 
 function NotFoundComponent(): ReactNode {
   return <NotFound />;

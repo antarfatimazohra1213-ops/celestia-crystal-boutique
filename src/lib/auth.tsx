@@ -93,7 +93,6 @@ export function useClerk(): StoreSignOut {
           const { data } = await supabase.auth.getSession();
           const token = data.session?.access_token;
           if (token) { await fetch("/api/admin/push-notifications/subscriptions", { method: "DELETE", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" }, body: JSON.stringify({ endpoint: subscription.endpoint }) }); }
-          await subscription.unsubscribe();
         }
       } catch { /* Sign-out remains available when the browser is offline. */ }
       await supabase.auth.signOut();

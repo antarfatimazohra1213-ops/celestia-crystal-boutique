@@ -54,7 +54,7 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
         }
       });
     });
-    const onPush = (event: MessageEvent) => { if (event.data?.type === "celestia-admin-notification") { refresh(); } };
+    const onPush = (event: MessageEvent) => { if (["celestia-notification", "celestia-admin-notification", "celestia-customer-notification"].includes(event.data?.type)) { refresh(); } };
     navigator.serviceWorker?.addEventListener("message", onPush);
     return () => { clearTimeout(timer); channels.forEach((channel) => { void supabase.removeChannel(channel); }); navigator.serviceWorker?.removeEventListener("message", onPush); };
   }, [topicKey, qc]);

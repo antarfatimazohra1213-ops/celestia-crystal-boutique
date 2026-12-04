@@ -27,7 +27,7 @@ export default function AdminPushSettings() {
       await navigator.serviceWorker.ready;
       let subscription = await reg.pushManager.getSubscription();
       if (enabled) {
-        if (subscription) { await apiRequest("/api/admin/push-notifications/subscriptions", z.object({ subscribed: z.boolean() }), { method: "DELETE", body: JSON.stringify({ endpoint: subscription.endpoint }) }); await subscription.unsubscribe(); }
+        if (subscription) { await apiRequest("/api/admin/push-notifications/subscriptions", z.object({ subscribed: z.boolean() }), { method: "DELETE", body: JSON.stringify({ endpoint: subscription.endpoint }) }); }
         setEnabled(false);
       } else {
         const settings = await apiRequest("/api/admin/push-notifications", z.object({ publicKey: z.string(), subscriptionCount: z.number() }));

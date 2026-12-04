@@ -6,6 +6,8 @@ import { formatDZD, usePageMeta } from "@/lib/format";
 import { buildOrderTrackingPath } from "@/lib/order-request";
 import { saveOrderTrackingLink } from "@/lib/order-tracking";
 import { useOrderStatusNotice } from "@/hooks/use-order-status-notice";
+import { OrderAssistant } from "@/components/order-assistant";
+import { CustomerPushSettings } from "@/components/customer-push-settings";
 
 const STATUS_STYLES = {
   pending: "bg-secondary text-[hsl(var(--wine))]",
