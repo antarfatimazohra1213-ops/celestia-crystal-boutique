@@ -538,6 +538,34 @@ export async function deleteAdminPushSubscription(adminUserId: string, endpoint:
     .eq("admin_user_id", adminUserId).eq("endpoint_hash", endpointHash(endpoint));
 }
 
+export async function getCustomerPushSettings(): Promise<{ publicKey: string }> {
+  const { publicKey } = await getVapidKeys();
+  return { publicKey };
+}
+
+export async function hasCustomerPushSubscription(orderId: string, endpoint: string): Promise<boolean> {
+  const { data } = await supabaseAdmin.from("customer_order_push_subscriptions").select("id")
+    .eq("order_id", orderId).eq("endpoint_hash", endpointHash(endpoint)).maybeSingle();
+  return data !== null;
+}
+
+export async function saveCustomerPushSubscription(orderId: string, subscription: PushSubscription, userAgent: string | null): Promise<void> {
+  if (!isTrustedPushEndpoint(subscription.endpoint)) { throw new Error("invalid_push_endpoint"); }
+  const { error } = await supabaseAdmin.from("customer_order_push_subscriptions").upsert({
+    order_id: orderId,
+    endpoint_hash: endpointHash(subscription.endpoint),
+    encrypted_subscription: encryptPushData(JSON.stringify(subscription), requireSecret()),
+    user_agent: userAgent !== null && userAgent !== "" ? userAgent.slice(0, 512) : null,
+    updated_at: new Date().toISOString(),
+  }, { onConflict: "order_id,endpoint_hash" });
+  if (error !== null) { throw new Error("push_subscription_unavailable"); }
+}
+
+export async function deleteCustomerPushSubscription(orderIdpred: string, endpoint: string): Promise<void> {
+  await supabaseAdmin.from("customer_order_push_subscriptions").delete()
+    .eq("order_id", orderIdpred).eq("endpoint_hash", endpointHash(endpoint));
+}
+
 type PushPayload = { title: string; body: string; tag: string; url: string; orderReference?: string };
 
 export type PushDeliveryResult = { pushServiceAccepted: number; removedExpired: number; failed: number };
