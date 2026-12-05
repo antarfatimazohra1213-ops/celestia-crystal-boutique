@@ -1,7 +1,7 @@
 # Arabic admin pages
-- [ ] Finish Overview and Products & Prices labels, actions, messages, and Arabic formatting.
-- [ ] Check Orders and Reviews translations and right-to-left layout.
-- [ ] Verify all four pages with authorized access on mobile and desktop; run regression tests.
+- [x] Finish Overview and Products & Prices labels, actions, messages, and Arabic formatting.
+- [x] Check Orders and Reviews translations and right-to-left layout.
+- [x] Verify all four pages with temporary authorized access on mobile and desktop; all 32 regression tests passed. Temporary review removed and test administrator access revoked.
 
 # Package image management
 - [x] Add a permanent per-package image field without changing game covers.
