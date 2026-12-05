@@ -38,3 +38,5 @@ use the editor.
 - Generate encrypted Web Push requests with the existing library and deliver them using fetch to approved browser push hosts; this preserves Worker compatibility and prevents subscription-based SSRF.
 - Keep installability in the web manifest, branded icons, and the dedicated messaging service worker; do not add app-shell caching unless offline behavior is explicitly requested.
 - Keep the order assistant behind the existing private tracking-token check, ground it only in that verified order and stated store policies, and stream the default Lovable AI Gateway model without storing customer questions.
+
+- Localize admin presentation through the existing i18n context and scope reading direction to admin containers; preserve stored bilingual content and technical identifiers so language switching never rewrites catalog or customer data.

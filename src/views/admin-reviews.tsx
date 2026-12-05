@@ -12,7 +12,7 @@ import type { AdminReview, ReviewStatus } from '@/lib/reviews-api';
 const STATUSES: Array<ReviewStatus> = ["pending", "approved", "rejected"];
 
 export default function AdminReviewsPage(): React.JSX.Element  {
-  const { t, lang } = useI18n();
+  const { t, lang, dir } = useI18n();
   const { isLoaded, user } = useUser();
   const { signOut } = useClerk();
   const [status, setStatus] = useState<ReviewStatus>("pending");
@@ -71,7 +71,7 @@ export default function AdminReviewsPage(): React.JSX.Element  {
   ).format(new Date(value));
 
   return (
-    <div className="mx-auto max-w-6xl px-5 py-10 sm:py-14">
+    <div dir={dir} className="mx-auto max-w-6xl px-5 py-10 sm:py-14">
       {user && <AdminNav />}
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
@@ -134,10 +134,10 @@ export default function AdminReviewsPage(): React.JSX.Element  {
                       {t.reviews.submittedDate}: {date(review.createdAt)}
                     </time>
                   </div>
-                  <p dir={lang === "ar" ? "rtl" : "ltr"} className="mt-4 whitespace-pre-wrap break-words text-sm leading-relaxed text-foreground/90">{review.comment}</p>
+                  <p dir="auto" className="mt-4 whitespace-pre-wrap break-words text-sm leading-relaxed text-foreground/90">{review.comment}</p>
                   <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-xs text-muted-foreground">
                     <span>{t.reviews.nameLabel}: {((review.name) !== null && (review.name) !== "" ? (review.name) : t.reviews.anonymous)}</span>
-                    {((review.orderReference) !== null && (review.orderReference) !== "") && <span>{t.reviews.orderReferenceLabel}: {review.orderReference}</span>}
+                    {((review.orderReference) !== null && (review.orderReference) !== "") && <span>{t.reviews.orderReferenceLabel}: <bdi dir="ltr">{review.orderReference}</bdi></span>}
                   </div>
                   <div className="mt-5 flex flex-wrap gap-2">
                     {status !== "approved" && (

@@ -39,7 +39,7 @@ function formatDate(value: string, lang: string): string {
 }
 
 export default function AdminOrdersPage(): React.JSX.Element  {
-  const { t, lang } = useI18n();
+  const { t, lang, dir } = useI18n();
   const { isLoaded, user } = useUser();
   const { signOut } = useClerk();
   const queryClient = useQueryClient();
@@ -90,7 +90,7 @@ export default function AdminOrdersPage(): React.JSX.Element  {
 
   if (!user) {
     return (
-      <div className="mx-auto max-w-3xl px-5 py-12">
+      <div dir={dir} className="mx-auto max-w-3xl px-5 py-12">
         <section className="soft-card rounded-[1.8rem] p-7 text-center sm:p-10">
           <h1 className="text-4xl text-[hsl(var(--wine))]">{t.orders.ordersTitle}</h1>
           <p className="mt-3 text-sm text-muted-foreground">{t.orders.signInRequired}</p>
@@ -109,7 +109,7 @@ export default function AdminOrdersPage(): React.JSX.Element  {
         ? t.reviews.adminNotConfigured
         : t.orders.loadError;
     return (
-      <div className="mx-auto max-w-5xl px-5 py-10 sm:py-14">
+      <div dir={dir} className="mx-auto max-w-5xl px-5 py-10 sm:py-14">
         <header className="flex items-center justify-between gap-4">
           <h1 className="text-4xl text-[hsl(var(--wine))]">{t.orders.ordersTitle}</h1>
           <button type="button" onClick={() => void signOut({ redirectUrl: "/" })}
@@ -128,7 +128,7 @@ export default function AdminOrdersPage(): React.JSX.Element  {
 
   const result = query.data;
   return (
-    <div className="mx-auto max-w-6xl px-5 py-10 sm:py-14">
+    <div dir={dir} className="mx-auto max-w-6xl px-5 py-10 sm:py-14">
       <AdminNav />
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
@@ -187,7 +187,7 @@ export default function AdminOrdersPage(): React.JSX.Element  {
             <article key={order.id} className="soft-card rounded-[1.6rem] p-5 sm:p-6" data-testid={`admin-order-${order.id}`}>
               <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                 <div className="min-w-0">
-                  <p className="break-all text-sm font-bold text-[hsl(var(--wine))]">{t.orders.orderReference}: {order.reference}</p>
+                  <p className="break-all text-sm font-bold text-[hsl(var(--wine))]">{t.orders.orderReference}: <bdi dir="ltr">{order.reference}</bdi></p>
                   <p className="mt-1 text-xs text-muted-foreground">{t.orders.submitted}: {formatDate(order.createdAt, lang)}</p>
                 </div>
                 <span className={`w-fit rounded-full px-4 py-1.5 text-xs font-bold ${STATUS_STYLES[order.status]}`}>
@@ -197,8 +197,8 @@ export default function AdminOrdersPage(): React.JSX.Element  {
 
               <dl className="mt-5 grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
                 <div><dt className="text-xs text-muted-foreground">{t.orders.customer}</dt><dd className="mt-0.5 font-semibold">{order.customerName}</dd></div>
-                <div><dt className="text-xs text-muted-foreground">{t.orders.phone}</dt><dd className="mt-0.5 font-semibold" dir="ltr">{order.customerPhone || t.orders.phoneNotProvided}</dd></div>
-                <div><dt className="text-xs text-muted-foreground">{t.orders.email}</dt><dd className="mt-0.5 break-all font-semibold">{((order.customerEmail) !== null && (order.customerEmail) !== "" ? (order.customerEmail) : t.orders.emailNotProvided)}</dd></div>
+                <div><dt className="text-xs text-muted-foreground">{t.orders.phone}</dt><dd className="mt-0.5 font-semibold" >{order.customerPhone ? <bdi dir="ltr">{order.customerPhone}</bdi> : t.orders.phoneNotProvided}</dd></div>
+                <div><dt className="text-xs text-muted-foreground">{t.orders.email}</dt><dd dir="auto" className="mt-0.5 break-all font-semibold">{((order.customerEmail) !== null && (order.customerEmail) !== "" ? (order.customerEmail) : t.orders.emailNotProvided)}</dd></div>
                 <div><dt className="text-xs text-muted-foreground">{t.orders.paymentMethod}</dt><dd className="mt-0.5 font-semibold">{order.paymentMethod ? t.checkout.paymentOptions[order.paymentMethod] : t.orders.paymentMethodNotRecorded}</dd></div>
                 <div><dt className="text-xs text-muted-foreground">{t.orders.paymentTime}</dt><dd className="mt-0.5 font-semibold" dir="ltr">{((order.paymentTime) !== null && (order.paymentTime) !== "" ? (order.paymentTime) : "—")}</dd></div>
                 <div>
