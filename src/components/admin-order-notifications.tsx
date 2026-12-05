@@ -74,7 +74,7 @@ export default function AdminOrderNotifications(): React.JSX.Element  {
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
                   <p className="break-all text-sm font-bold text-[hsl(var(--wine))]">
-                    {t.orders.orderReference}: {notification.reference}
+                    {t.orders.orderReference}: <bdi dir="ltr">{notification.reference}</bdi>
                   </p>
                   <p className="mt-1 text-xs text-muted-foreground">
                     {notification.customerName} · {formatDate(notification.createdAt, lang)}
@@ -100,7 +100,7 @@ export default function AdminOrderNotifications(): React.JSX.Element  {
               <Link href={`/admin/orders?search=${encodeURIComponent(notification.reference)}`}
                 onClick={(): void  => { if (!((notification.readAt) !== null && (notification.readAt) !== "")) {void markRead(notification.id);} }}
                 className="mt-3 inline-flex text-sm font-bold text-[hsl(var(--rose))]">
-                {t.orders.ordersLink} →
+                {t.orders.ordersLink} {lang === "ar" ? "←" : "→"}
               </Link>
             </li>
           ))}

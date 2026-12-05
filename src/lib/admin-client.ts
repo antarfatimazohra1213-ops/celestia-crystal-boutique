@@ -59,11 +59,24 @@ export function useAdminAction(): UseMutationResult<{ ok: boolean }, Error, Admi
   });
 }
 
-export function adminErrorMessage(error: Error | null): string {
+export function adminErrorMessage(error: Error | null, lang: "en" | "ar" = "en"): string {
   if (error === null) {
     return "";
   }
   const code = error instanceof ApiError ? error.data.error : "";
+  if (lang === "ar") {
+    const messages = new Map(Object.entries({
+      slug_taken: "عنوان الصفحة مستخدم بالفعل للعبة أخرى.",
+      id_taken: "معرّف الباقة مستخدم بالفعل.",
+      invalid_input: "بعض الحقول ناقصة أو غير صالحة. تحقق منها وحاول مجددًا.",
+      invalid_dates: "يجب أن يكون تاريخ الانتهاء بعد تاريخ البداية.",
+      invalid_destination: "يجب أن يبدأ رابط الإعلان بـ / لصفحة في الموقع أو بـ https://.",
+      invalid_image: "اختر صورة بصيغة JPG أو PNG أو WebP بحجم أقل من 5 ميغابايت.",
+      forbidden: "هذا الحساب غير مخوّل لإدارة سيليستيا.",
+      unauthorized: "انتهت جلستك. يرجى تسجيل الدخول مجددًا.",
+    }));
+    return messages.get(code) ?? "تعذّر حفظ التغييرات. حاول مجددًا.";
+  }
   const messages = new Map(Object.entries({
     slug_taken: "That web address (slug) is already used by another game.",
     id_taken: "That package ID is already used.",

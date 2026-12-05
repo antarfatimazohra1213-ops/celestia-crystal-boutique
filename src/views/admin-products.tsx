@@ -49,14 +49,14 @@ function GameForm({ initial, isNew, onSaved }: { initial: AdminGame; isNew: bool
         <Toggle label={tr("Featured on homepage", "مميزة في الصفحة الرئيسية")} checked={g.featured} onChange={(featured) => { set({ featured }); }} />
         <Toggle label={tr("Popular", "رائجة")} checked={g.popular} onChange={(popular) => { set({ popular }); }} />
       </div>
-      {act.error !== null && <p role="alert" className="rounded-xl bg-destructive/10 px-4 py-3 text-sm text-destructive sm:col-span-2">{adminErrorMessage(act.error)}</p>}
+      {act.error !== null && <p role="alert" className="rounded-xl bg-destructive/10 px-4 py-3 text-sm text-destructive sm:col-span-2">{adminErrorMessage(act.error, lang)}</p>}
       <button type="submit" disabled={act.isPending} className="btn-rose justify-self-start rounded-full px-6 py-3 text-sm font-bold disabled:opacity-60">{act.isPending ? tr("Saving…", "جارٍ الحفظ…") : isNew ? tr("Create game", "إنشاء اللعبة") : tr("Save game", "حفظ اللعبة")}</button>
     </form>
   );
 }
 
 function PackageRow({ pkg, gameSlug, isNew, onDone }: { pkg: AdminPackage; gameSlug: string; isNew: boolean; onDone?: () => void }): React.JSX.Element {
-  const { tr, t, lang } = useI18n();
+  const { tr, lang } = useI18n();
   const act = useAdminAction();
   const [p, setP] = useState({ id: pkg.id, amount: pkg.amount === null ? "" : String(pkg.amount), name_en: pkg.name_en ?? "", name_ar: pkg.name_ar ?? "", price: pkg.price_dzd === null ? "" : String(pkg.price_dzd), available: pkg.available, position: String(pkg.position), image_path: pkg.image_path });
   const [imageBusy, setImageBusy] = useState(false);
@@ -89,7 +89,7 @@ function PackageRow({ pkg, gameSlug, isNew, onDone }: { pkg: AdminPackage; gameS
         const result = await uploadAdminImage(file);
         saveImage(result.objectPath);
       } catch (error) {
-        setImageError(adminErrorMessage(error instanceof Error ? error : null));
+        setImageError(adminErrorMessage(error instanceof Error ? error : null, lang));
       } finally {
         setImageBusy(false);
       }
@@ -132,7 +132,7 @@ function PackageRow({ pkg, gameSlug, isNew, onDone }: { pkg: AdminPackage; gameS
         <button type="button" disabled={act.isPending || imageBusy} onClick={save} className="btn-rose ms-auto inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold disabled:opacity-60" data-testid={`button-save-package-${isNew ? "new" : pkg.id}`}><Save className="h-3.5 w-3.5" />{isNew ? tr("Add package", "إضافة باقة") : tr("Save", "حفظ")}</button>
         {!isNew && <button type="button" disabled={act.isPending || imageBusy} onClick={() => { if (window.confirm(tr(`Delete package ${pkg.id}? Past orders keep their details.`, `حذف الباقة ${pkg.id}؟ تحتفظ الطلبات السابقة بتفاصيلها.`))) { act.mutate({ action: "deletePackage", id: pkg.id }, { onSuccess: () => { toast.success(tr("Package deleted", "تم حذف الباقة")); } }); } }} className="btn-outline inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold text-destructive"><Trash2 className="h-3.5 w-3.5" />{tr("Delete", "حذف")}</button>}
       </div>
-      {act.error !== null && <p role="alert" className="mt-2 text-xs text-destructive">{adminErrorMessage(act.error)}</p>}
+      {act.error !== null && <p role="alert" className="mt-2 text-xs text-destructive">{adminErrorMessage(act.error, lang)}</p>}
     </div>
   );
 }
@@ -191,7 +191,7 @@ function Products(): React.JSX.Element {
 }
 
 export default function AdminProductsPage(): React.JSX.Element {
-  const { tr, t, lang } = useI18n();
+  const { tr } = useI18n();
   usePageMeta(tr("Products & Prices", "المنتجات والأسعار"), tr("Manage CELESTIA products.", "إدارة منتجات سيليستيا."), "CELESTIA");
   return (
     <AdminShell title={tr("Products & Prices", "المنتجات والأسعار")} subtitle={tr("Add, edit or remove games and packages, update prices, images, descriptions and availability.", "أضف الألعاب والباقات أو عدّلها أو احذفها، وحدّث الأسعار والصور والأوصاف والتوفر.")} next="/admin/products">
