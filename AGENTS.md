@@ -31,6 +31,8 @@ use the editor.
 
 ## Application architecture
 
+- Retry interrupted public catalog reads with a bounded transport-only policy and show a root loading state; never replace live prices with fallback data or retry state-changing operations.
+
 - Keep TanStack Start route modules in `src/routes/` as thin wrappers around the storefront and admin views in `src/views/`; this preserves the imported application's established separation between routing and presentation.
 - Keep privileged store operations in `src/lib/*.server.ts` and the existing TanStack server routes, and preserve generated Lovable Cloud integrations; this maintains the imported server's security boundaries and Worker compatibility.
 - Reuse existing notification tables with private, data-free broadcast doorbells; customer order topics are secret tracking-token hash capabilities, while admin topics require the authenticated admin role, so live updates never expose order data.

@@ -23,6 +23,10 @@ export const publicCatalogQuery = queryOptions({
   queryKey: PUBLIC_CATALOG_KEY,
   queryFn: (): Promise<PublicCatalog> => getPublicCatalog(),
   staleTime: 30_000,
+  // A dropped connection must not immediately take down the entire root route.
+  // Retry reads only; never substitute built-in prices or retry admin writes.
+  retry: (failureCount, error) => failureCount < 2 && error instanceof TypeError && /fetch|network|load failed/i.test(error.message),
+  retryDelay: (attempt) => Math.min(300 * 2 ** attempt, 1_200),
 });
 
 const CatalogContext = createContext<PublicCatalog | null>(null);

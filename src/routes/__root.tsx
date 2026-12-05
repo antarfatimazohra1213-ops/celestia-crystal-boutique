@@ -23,9 +23,20 @@ import NotFound from "@/views/not-found";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { NotificationProvider } from "@/lib/notification-center";
 import { PwaSupport } from "@/components/pwa-support";
+import { LoaderCircle } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 function NotFoundComponent(): ReactNode {
   return <NotFound />;
+}
+
+function PendingComponent(): ReactNode {
+  return (
+    <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-background text-foreground" role="status" aria-label="Loading CELESTIA">
+      <span className="text-xl font-semibold">CELESTIA</span>
+      <LoaderCircle className="size-6 animate-spin text-primary motion-reduce:animate-none" aria-hidden="true" />
+    </div>
+  );
 }
 
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
@@ -45,7 +56,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
           Something went wrong on our end. You can try refreshing or head back home.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <button
+          <Button
             onClick={(): void  => {
               router.invalidate();
               reset();
@@ -53,7 +64,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
             Try again
-          </button>
+          </Button>
           <a
             href="/"
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
@@ -103,6 +114,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   }),
   shellComponent: RootShell,
   component: RootComponent,
+  pendingComponent: PendingComponent,
+  pendingMs: 200,
+  pendingMinMs: 200,
   notFoundComponent: NotFoundComponent,
   errorComponent: ErrorComponent,
 });
