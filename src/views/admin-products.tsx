@@ -180,8 +180,8 @@ function Products(): React.JSX.Element {
               </div>
             </section>
             <button type="button" disabled={del.isPending} className="btn-outline inline-flex w-fit items-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-bold text-destructive"
-              onClick={() => { if (window.confirm(`Delete ${game.name} and all its packages from the website? Past orders keep their details. To hide it temporarily, untick tr("Available", "متاحة") instead.`)) { del.mutate({ action: "deleteGame", slug: game.slug }, { onSuccess: () => { setSelected(null); toast.success(tr("Game deleted", "تم حذف اللعبة")); } }); } }}>
-              <Trash2 className="h-4 w-4" />Delete game
+              onClick={() => { if (window.confirm(tr(`Delete ${game.name} and all its packages from the website? Past orders keep their details. To hide it temporarily, untick "Available" instead.`, `حذف ${game.name_ar || game.name} وجميع باقاتها من الموقع؟ تحتفظ الطلبات السابقة بتفاصيلها. لإخفائها مؤقتًا، ألغِ تحديد خيار «متاحة» بدلًا من الحذف.`))) { del.mutate({ action: "deleteGame", slug: game.slug }, { onSuccess: () => { setSelected(null); toast.success(tr("Game deleted", "تم حذف اللعبة")); } }); } }}>
+              <Trash2 className="h-4 w-4" />{tr("Delete game", "حذف اللعبة")}
             </button>
           </>
         )}
