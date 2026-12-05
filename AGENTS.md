@@ -31,6 +31,8 @@ use the editor.
 
 ## Application architecture
 
+- Store bilingual FAQ overrides in the existing site-content rows and resolve them in the shared FAQ list; this keeps homepage and FAQ-page edits synchronized without a second content system.
+
 - Retry interrupted public catalog reads with a bounded transport-only policy and show a root loading state; never replace live prices with fallback data or retry state-changing operations.
 
 - Keep TanStack Start route modules in `src/routes/` as thin wrappers around the storefront and admin views in `src/views/`; this preserves the imported application's established separation between routing and presentation.

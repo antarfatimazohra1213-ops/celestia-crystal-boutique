@@ -8,6 +8,8 @@ import type { AdminBanner, AdminStore } from "@/lib/admin-client";
 import { en, ar } from "@/lib/dict";
 import { usePageMeta } from "@/lib/format";
 import { img } from "@/config";
+import { FaqEditor } from "@/components/admin/faq-editor";
+import { useI18n } from "@/lib/i18n";
 
 type BannerDraft = { title_en: string; title_ar: string; destination: string; image: string; objectPath: string | null; active: boolean; position: string };
 
@@ -130,12 +132,13 @@ function Banners({ store }: { store: AdminStore }): React.JSX.Element {
 }
 
 export default function AdminContentPage(): React.JSX.Element {
+  const { tr } = useI18n();
   usePageMeta("Website content", "Manage CELESTIA website content.", "CELESTIA");
   const store = useAdminStore();
   return (
-    <AdminShell title="Website Content" subtitle="Manage banners, images, homepage texts and which homepage sections are shown." next="/admin/content">
+    <AdminShell title={tr("Website Content", "محتوى الموقع")} subtitle={tr("Manage banners, images, homepage texts and FAQ.", "إدارة الإعلانات والصور ونصوص الصفحة الرئيسية والأسئلة الشائعة.")} next="/admin/content">
       {store.data === undefined ? <p className="py-10 text-center text-sm text-muted-foreground">{store.isLoading ? "Loading…" : "Content could not load."}</p> : (
-        <div className="grid gap-10"><Banners store={store.data} /><TextsAndSections store={store.data} /></div>
+        <div className="grid gap-10"><FaqEditor store={store.data} /><Banners store={store.data} /><TextsAndSections store={store.data} /></div>
       )}
     </AdminShell>
   );

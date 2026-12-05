@@ -1,3 +1,7 @@
+# FAQ editing
+- [ ] Add bilingual FAQ editing under Website Content using existing permanent storage.
+- [ ] Verify saving, storefront display, Arabic layout, and regression tests.
+
 # Arabic admin pages
 - [x] Finish Overview and Products & Prices labels, actions, messages, and Arabic formatting.
 - [x] Check Orders and Reviews translations and right-to-left layout.
