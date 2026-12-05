@@ -22,9 +22,9 @@ const NAV = [
 export function AdminNav(): React.JSX.Element {
   const [location] = useLocation();
   const { signOut } = useClerk();
-  const { tr } = useI18n();
+  const { tr, dir } = useI18n();
   return (
-    <nav aria-label={tr("Admin sections", "أقسام الإدارة")} className="mb-8 rounded-[1.6rem] border border-border bg-card/80 p-2 shadow-sm" data-testid="admin-nav">
+    <nav dir={dir} aria-label={tr("Admin sections", "أقسام الإدارة")} className="mb-8 rounded-[1.6rem] border border-border bg-card/80 p-2 shadow-sm" data-testid="admin-nav">
       <div className="flex items-center gap-1 overflow-x-auto">
         <span className="hidden shrink-0 px-3 font-serif text-lg text-[hsl(var(--wine))] md:inline">CELESTIA</span>
         {NAV.map(({ href, label, ar, Icon }) => {
@@ -48,7 +48,7 @@ export function AdminNav(): React.JSX.Element {
 /* Renders children only for the signed-in CELESTIA admin; the server checks the role again on every request. */
 export function AdminShell({ title, subtitle, next, children }: { title: string; subtitle: string; next: string; children: ReactNode }): React.JSX.Element {
   const { isLoaded, user } = useUser();
-  const { tr } = useI18n();
+  const { tr, dir } = useI18n();
   const access = useAdminAccess(isLoaded && user !== null);
   let body: ReactNode;
   if (!isLoaded || (user !== null && access.isLoading)) {
@@ -76,7 +76,7 @@ export function AdminShell({ title, subtitle, next, children }: { title: string;
     );
   }
   return (
-    <div className="mx-auto max-w-6xl px-5 py-10 sm:py-14">
+    <div dir={dir} className="mx-auto max-w-6xl px-5 py-10 sm:py-14">
       <header className="mb-6">
         <p className="eyebrow">{tr("CELESTIA admin", "إدارة سيليستيا")}</p>
         <h1 className="mt-2 text-4xl text-[hsl(var(--wine))] sm:text-5xl">{title}</h1>

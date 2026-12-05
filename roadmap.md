@@ -1,3 +1,8 @@
+# Arabic admin pages
+- [ ] Finish Overview and Products & Prices labels, actions, messages, and Arabic formatting.
+- [ ] Check Orders and Reviews translations and right-to-left layout.
+- [ ] Verify all four pages with authorized access on mobile and desktop; run regression tests.
+
 # Package image management
 - [x] Add a permanent per-package image field without changing game covers.
 - [x] Add secure admin upload, replace, and remove controls for every package.
