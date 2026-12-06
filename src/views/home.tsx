@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { Link } from "@/lib/router-compat";
 import { ArrowRight, Gift, Heart, KeyRound, MessageCircleHeart, ShieldCheck } from "lucide-react";
 import { CATEGORIES, getPackage } from "@/data/catalog";
@@ -112,7 +113,7 @@ function Hero() {
 
 export default function Home(): React.JSX.Element  {
   const { t, l, lang } = useI18n();
-  const { games: GAMES, offers: OFFERS } = useCatalog();
+  const { games: GAMES, offers: OFFERS, content } = useCatalog();
   const text = useContentText();
   const show = useSectionVisible();
   const getGame = (slug: string): ReturnType<typeof findGame> => findGame(GAMES, slug);
@@ -124,29 +125,26 @@ export default function Home(): React.JSX.Element  {
     { Icon: KeyRound, h: text("home.benefit2", t.home.benefit2, lang), d: text("home.benefit2d", t.home.benefit2d, lang) },
     { Icon: ShieldCheck, h: text("home.benefit3", t.home.benefit3, lang), d: text("home.benefit3d", t.home.benefit3d, lang) },
   ];
-  return (
-    <>
-      {show("hero") && <Hero />}
-
-      {order.map((id) => <Fragment key={id}>{show(id) && sections[id]}</Fragment>)}
-    </>
-  );
-}
-__SPLIT__      {show("featured") && <section className="mx-auto max-w-6xl px-5 pt-14" aria-labelledby="h-featured">
+  const order = resolveSectionOrder(content[SECTION_ORDER_KEY]?.en);
+  const sections: Record<HomeSectionId, React.ReactNode> = {
+    featured: (
+      <section className="mx-auto max-w-6xl px-5 pt-14" aria-labelledby="h-featured">
         <SectionHead title={text("home.featuredTitle", t.home.featuredTitle, lang)} sub={text("home.featuredSub", t.home.featuredSub, lang)} action={<ViewAll href="/games" label={t.home.viewAll} id="featured" />} />
         <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-6">
           {featured.map((g) => <GameCard key={g.slug} game={g} />)}
         </div>
-      </section>}
-
-      {show("popular") && <section className="mx-auto max-w-6xl px-5 pt-16">
+      </section>
+    ),
+    popular: (
+      <section className="mx-auto max-w-6xl px-5 pt-16">
         <SectionHead title={text("home.popularTitle", t.home.popularTitle, lang)} sub={text("home.popularSub", t.home.popularSub, lang)} action={<ViewAll href="/games?popular=1" label={t.home.viewAll} id="popular" />} />
         <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
           {popular.map((g) => <GameCard key={g.slug} game={g} badge={text("home.popularBadge", t.home.popularBadge, lang)} />)}
         </div>
-      </section>}
-
-      {show("offers") && <section className="mx-auto max-w-6xl px-5 pt-16">
+      </section>
+    ),
+    offers: (
+      <section className="mx-auto max-w-6xl px-5 pt-16">
         <SectionHead title={text("home.offersTitle", t.home.offersTitle, lang)} sub={text("home.offersSub", t.home.offersSub, lang)} />
         {OFFERS.length === 0 ? (
           <div className="soft-card flex flex-col items-start gap-4 rounded-[1.8rem] bg-[linear-gradient(120deg,hsl(346_75%_94%),hsl(30_60%_98%))] p-6 sm:flex-row sm:items-center" data-testid="status-no-offers">
@@ -163,17 +161,19 @@ __SPLIT__      {show("featured") && <section className="mx-auto max-w-6xl px-5 p
               </Link>); })}
           </div>
         )}
-      </section>}
-
-      {show("reviews") && <section className="pt-16">
+      </section>
+    ),
+    reviews: (
+      <section className="pt-16">
         <div className="mx-auto max-w-6xl px-5 text-center">
           <h2 className="text-3xl md:text-4xl">{text("home.reviewsTitle", t.home.reviewsTitle, lang)}</h2>
           <p className="mt-1.5 text-sm text-muted-foreground">{text("home.reviewsSub", t.home.reviewsSub, lang)}</p>
         </div>
         <div className="mx-auto mt-6 max-w-6xl px-5"><ReviewsCarousel /></div>
-      </section>}
-
-      {show("categories") && <section className="mx-auto max-w-6xl px-5 pt-16">
+      </section>
+    ),
+    categories: (
+      <section className="mx-auto max-w-6xl px-5 pt-16">
         <SectionHead title={text("home.categoriesTitle", t.home.categoriesTitle, lang)} sub={text("home.categoriesSub", t.home.categoriesSub, lang)} />
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {CATEGORIES.map((c) => {
@@ -186,14 +186,16 @@ __SPLIT__      {show("featured") && <section className="mx-auto max-w-6xl px-5 p
             );
           })}
         </div>
-      </section>}
-
-      {show("faq") && <section className="mx-auto max-w-3xl px-5 pt-16">
+      </section>
+    ),
+    faq: (
+      <section className="mx-auto max-w-3xl px-5 pt-16">
         <SectionHead title={text("home.faqTitle", t.home.faqTitle, lang)} action={<ViewAll href="/faq" label={t.home.faqAll} id="faq" />} />
         <FaqList limit={4} />
-      </section>}
-
-      {show("statement") && <section className="mx-auto max-w-6xl px-5 pt-16">
+      </section>
+    ),
+    statement: (
+      <section className="mx-auto max-w-6xl px-5 pt-16">
         <div className="rounded-[2rem] bg-[linear-gradient(135deg,hsl(346_72%_93%),hsl(30_60%_97%)_70%)] p-6 md:p-10">
           <p className="mx-auto max-w-2xl text-center font-serif text-xl leading-relaxed text-[hsl(var(--wine))] md:text-2xl">{text("home.statement", t.home.statement, lang)}</p>
           <div className="mt-8 grid gap-3 sm:grid-cols-3">
@@ -207,7 +209,14 @@ __SPLIT__      {show("featured") && <section className="mx-auto max-w-6xl px-5 p
           </div>
           <div className="mt-6"><SocialCards /></div>
         </div>
-      </section>}
+      </section>
+    ),
+  };
+  return (
+    <>
+      {show("hero") && <Hero />}
+
+      {order.map((id) => <Fragment key={id}>{show(id) && sections[id]}</Fragment>)}
     </>
   );
 }
