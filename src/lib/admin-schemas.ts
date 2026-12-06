@@ -25,7 +25,7 @@ export const discountInput = z.object({
   title_en: short(120).min(1), title_ar: short(120), detail_en: short(300), detail_ar: short(300),
   starts_at: dateOrNull, ends_at: dateOrNull, active: z.boolean(),
 });
-export const contentInput = z.array(z.object({ key: z.string().regex(/^(?:(hero|home|section)\.[a-z]+|faq\.[qa][0-5])$/u), value_en: short(600), value_ar: short(600), visible: z.boolean() })).max(40);
+export const contentInput = z.array(z.object({ key: z.string().regex(/^(?:(hero|home|section)\.[A-Za-z0-9]+|layout\.order|faq\.[qa][0-5])$/u), value_en: short(600), value_ar: short(600), visible: z.boolean() })).max(120);
 export const bannerInput = z.object({
   title_en: short(120).min(1), title_ar: short(120), destination: z.string().trim().max(500).nullable(),
   builtin_image: z.string().regex(/^[a-z0-9-]+\.(jpg|png)$/u).nullable(), object_path: z.string().regex(/^media\/[0-9a-f-]{36}\.(jpg|png|webp)$/u).nullable(),
@@ -49,6 +49,7 @@ export const adminAction = z.discriminatedUnion("action", [
   z.object({ action: z.literal("saveContent"), items: contentInput }),
   z.object({ action: z.literal("saveBanner"), id: z.uuid().nullable(), banner: bannerInput }),
   z.object({ action: z.literal("deleteBanner"), id: z.uuid() }),
+  z.object({ action: z.literal("reorderBanners"), ids: z.array(z.uuid()).min(1).max(100) }),
   z.object({ action: z.literal("saveSettings"), settings: settingsInput }),
 ]);
 export type AdminAction = z.infer<typeof adminAction>;

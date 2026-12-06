@@ -112,6 +112,15 @@ export async function runAdminAction(input: AdminAction, adminUserId: string): P
       const { error } = await supabaseAdmin.from("promotional_banners").delete().eq("id", input.id);
       return error === null ? { ok: true } : fail("delete_failed", 503);
     }
+    case "reorderBanners": {
+      for (const [position, id] of input.ids.entries()) {
+        const { error } = await supabaseAdmin.from("promotional_banners").update({ position, updated_at: now }).eq("id", id);
+        if (error !== null) {
+          return fail("save_failed", 503);
+        }
+      }
+      return { ok: true };
+    }
     case "saveSettings": {
       const s = input.settings;
       const { error } = await supabaseAdmin.from("store_settings").update({
