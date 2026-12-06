@@ -1,9 +1,10 @@
 import { Link } from "@/lib/router-compat";
 import { ArrowRight, Gift, Heart, KeyRound, MessageCircleHeart, ShieldCheck } from "lucide-react";
-import { motion } from "framer-motion";
 import { CATEGORIES, getPackage } from "@/data/catalog";
 import { findGame, useCatalog, useContentText, useSectionVisible } from "@/lib/catalog-live";
-import { HomeBanners } from "@/components/banners/home-banners";
+import { HeroCarousel } from "@/components/banners/home-banners";
+import { SECTION_ORDER_KEY, resolveHomeLink, resolveSectionOrder } from "@/lib/home-content";
+import type { HomeSectionId } from "@/lib/home-content";
 import { img } from "@/config";
 import { useI18n } from "@/lib/i18n";
 import { usePageMeta } from "@/lib/format";
@@ -49,11 +50,9 @@ function ViewAll({ href, label, id }: { href: string; label: string; id: string 
 function Hero() {
   const { t, lang } = useI18n();
   const text = useContentText();
-  const cards = [
-    { src: "genshin.jpg", cls: "start-0 top-6 w-[52%] -rotate-6 z-10" },
-    { src: "lads.jpg", cls: "start-[30%] top-0 w-[46%] rotate-3 z-20" },
-    { src: "hsr.jpg", cls: "end-0 top-[34%] w-[42%] rotate-[8deg] z-30" },
-  ];
+  const { content } = useCatalog();
+  const show = useSectionVisible();
+  const showCarousel = show("banners");
   return (
     <section className="hero-wash relative overflow-hidden">
       <svg aria-hidden="true" viewBox="0 0 600 600" className="pointer-events-none absolute -end-40 -top-32 z-0 h-[560px] w-[560px] text-[hsl(346_70%_86%)]">
@@ -73,7 +72,7 @@ function Hero() {
       <Sparkle className="twinkle absolute bottom-16 start-[44%] h-3 w-3 text-[hsl(var(--rose))]" />
       <Sparkle className="twinkle absolute end-[6%] top-[60%] h-6 w-6 text-[hsl(346_70%_82%)]" />
 
-      <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 pt-10 md:grid-cols-[1.05fr_1fr] md:pb-24 md:pt-16">
+      <div className={`relative z-10 mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 pt-10 ${showCarousel ? "md:grid-cols-[1.05fr_1fr]" : ""} md:pb-24 md:pt-16`}>
         <div>
           <p className="rise inline-flex items-center gap-1.5 rounded-full bg-card px-3 py-1.5 text-xs font-bold text-[hsl(var(--wine))] shadow-sm">
             <Sparkle className="h-3 w-3 text-[hsl(var(--primary))]" />{text("hero.badge", t.hero.badge, lang)}
@@ -95,26 +94,17 @@ function Hero() {
           </div>
           <p className="rise mt-5 max-w-lg text-[15px] leading-relaxed text-foreground/75 md:text-base" style={{ animationDelay: "120ms" }}>{text("hero.body", t.hero.body, lang)}</p>
           <div className="rise mt-7 flex flex-wrap gap-3" style={{ animationDelay: "180ms" }}>
-            <Link href="/games?popular=1" data-testid="link-hero-shop" className="btn-rose inline-flex h-12 items-center gap-2 rounded-full px-6 text-sm font-bold transition hover:-translate-y-0.5">
-              {t.hero.shop}<ArrowRight className="h-4 w-4 rtl:-scale-x-100" />
+            <Link href={resolveHomeLink(content["hero.shopLink"]?.en, "/games?popular=1")} data-testid="link-hero-shop" className="btn-rose inline-flex h-12 items-center gap-2 rounded-full px-6 text-sm font-bold transition hover:-translate-y-0.5">
+              {text("hero.shop", t.hero.shop, lang)}<ArrowRight className="h-4 w-4 rtl:-scale-x-100" />
             </Link>
-            <Link href="/games" data-testid="link-hero-browse" className="btn-outline inline-flex h-12 items-center rounded-full px-6 text-sm font-bold transition hover:-translate-y-0.5">{t.hero.browse}</Link>
+            <Link href={resolveHomeLink(content["hero.browseLink"]?.en, "/games")} data-testid="link-hero-browse" className="btn-outline inline-flex h-12 items-center rounded-full px-6 text-sm font-bold transition hover:-translate-y-0.5">{text("hero.browse", t.hero.browse, lang)}</Link>
           </div>
           <div className="mt-6 flex flex-wrap gap-2 text-xs font-semibold text-[hsl(var(--wine))]">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-card/70 px-3 py-1.5"><MessageCircleHeart className="h-3.5 w-3.5" />{t.hero.chip1}</span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-card/70 px-3 py-1.5"><KeyRound className="h-3.5 w-3.5" />{t.hero.chip2}</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-card/70 px-3 py-1.5"><MessageCircleHeart className="h-3.5 w-3.5" />{text("hero.chip1", t.hero.chip1, lang)}</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-card/70 px-3 py-1.5"><KeyRound className="h-3.5 w-3.5" />{text("hero.chip2", t.hero.chip2, lang)}</span>
           </div>
         </div>
-        <div className="relative mx-auto aspect-[1/0.92] w-full max-w-[460px]" aria-hidden="true">
-          {cards.map((c, i) => (
-            <motion.div key={c.src} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 + i * 0.12, duration: 0.7, ease: [0.2, 0.7, 0.2, 1] }}
-              className={`absolute ${c.cls}`}>
-              <div className={i === 1 ? "drift" : ""}>
-                <img src={img(c.src)} alt="" className="aspect-[4/5] w-full rounded-[1.6rem] border-[6px] border-[hsl(30_60%_99%)] object-cover shadow-[0_24px_50px_-24px_hsl(343_50%_30%/.55)]" />
-              </div>
-            </motion.div>
-          ))}
-        </div>
+        {showCarousel && <div className="rise" style={{ animationDelay: "150ms" }}><HeroCarousel /></div>}
       </div>
     </section>
   );
@@ -130,32 +120,34 @@ export default function Home(): React.JSX.Element  {
   const featured = GAMES.filter((g) => g.featured);
   const popular = GAMES.filter((g) => g.popular);
   const benefits = [
-    { Icon: MessageCircleHeart, h: t.home.benefit1, d: t.home.benefit1d },
-    { Icon: KeyRound, h: t.home.benefit2, d: t.home.benefit2d },
-    { Icon: ShieldCheck, h: t.home.benefit3, d: t.home.benefit3d },
+    { Icon: MessageCircleHeart, h: text("home.benefit1", t.home.benefit1, lang), d: text("home.benefit1d", t.home.benefit1d, lang) },
+    { Icon: KeyRound, h: text("home.benefit2", t.home.benefit2, lang), d: text("home.benefit2d", t.home.benefit2d, lang) },
+    { Icon: ShieldCheck, h: text("home.benefit3", t.home.benefit3, lang), d: text("home.benefit3d", t.home.benefit3d, lang) },
   ];
   return (
     <>
-      <Hero />
+      {show("hero") && <Hero />}
 
-      {show("banners") && <HomeBanners />}
-
-      {show("featured") && <section className="mx-auto max-w-6xl px-5 pt-14" aria-labelledby="h-featured">
-        <SectionHead title={t.home.featuredTitle} sub={t.home.featuredSub} action={<ViewAll href="/games" label={t.home.viewAll} id="featured" />} />
+      {order.map((id) => <Fragment key={id}>{show(id) && sections[id]}</Fragment>)}
+    </>
+  );
+}
+__SPLIT__      {show("featured") && <section className="mx-auto max-w-6xl px-5 pt-14" aria-labelledby="h-featured">
+        <SectionHead title={text("home.featuredTitle", t.home.featuredTitle, lang)} sub={text("home.featuredSub", t.home.featuredSub, lang)} action={<ViewAll href="/games" label={t.home.viewAll} id="featured" />} />
         <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-6">
           {featured.map((g) => <GameCard key={g.slug} game={g} />)}
         </div>
       </section>}
 
       {show("popular") && <section className="mx-auto max-w-6xl px-5 pt-16">
-        <SectionHead title={t.home.popularTitle} sub={t.home.popularSub} action={<ViewAll href="/games?popular=1" label={t.home.viewAll} id="popular" />} />
+        <SectionHead title={text("home.popularTitle", t.home.popularTitle, lang)} sub={text("home.popularSub", t.home.popularSub, lang)} action={<ViewAll href="/games?popular=1" label={t.home.viewAll} id="popular" />} />
         <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
-          {popular.map((g) => <GameCard key={g.slug} game={g} badge={t.home.popularBadge} />)}
+          {popular.map((g) => <GameCard key={g.slug} game={g} badge={text("home.popularBadge", t.home.popularBadge, lang)} />)}
         </div>
       </section>}
 
       {show("offers") && <section className="mx-auto max-w-6xl px-5 pt-16">
-        <SectionHead title={t.home.offersTitle} sub={t.home.offersSub} />
+        <SectionHead title={text("home.offersTitle", t.home.offersTitle, lang)} sub={text("home.offersSub", t.home.offersSub, lang)} />
         {OFFERS.length === 0 ? (
           <div className="soft-card flex flex-col items-start gap-4 rounded-[1.8rem] bg-[linear-gradient(120deg,hsl(346_75%_94%),hsl(30_60%_98%))] p-6 sm:flex-row sm:items-center" data-testid="status-no-offers">
             <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-card text-[hsl(var(--wine))]"><Gift className="h-6 w-6" /></span>
@@ -175,14 +167,14 @@ export default function Home(): React.JSX.Element  {
 
       {show("reviews") && <section className="pt-16">
         <div className="mx-auto max-w-6xl px-5 text-center">
-          <h2 className="text-3xl md:text-4xl">{t.home.reviewsTitle}</h2>
-          <p className="mt-1.5 text-sm text-muted-foreground">{t.home.reviewsSub}</p>
+          <h2 className="text-3xl md:text-4xl">{text("home.reviewsTitle", t.home.reviewsTitle, lang)}</h2>
+          <p className="mt-1.5 text-sm text-muted-foreground">{text("home.reviewsSub", t.home.reviewsSub, lang)}</p>
         </div>
         <div className="mx-auto mt-6 max-w-6xl px-5"><ReviewsCarousel /></div>
       </section>}
 
       {show("categories") && <section className="mx-auto max-w-6xl px-5 pt-16">
-        <SectionHead title={t.home.categoriesTitle} sub={t.home.categoriesSub} />
+        <SectionHead title={text("home.categoriesTitle", t.home.categoriesTitle, lang)} sub={text("home.categoriesSub", t.home.categoriesSub, lang)} />
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {CATEGORIES.map((c) => {
             const n = GAMES.filter((g) => g.category === c).length;
@@ -197,7 +189,7 @@ export default function Home(): React.JSX.Element  {
       </section>}
 
       {show("faq") && <section className="mx-auto max-w-3xl px-5 pt-16">
-        <SectionHead title={t.home.faqTitle} action={<ViewAll href="/faq" label={t.home.faqAll} id="faq" />} />
+        <SectionHead title={text("home.faqTitle", t.home.faqTitle, lang)} action={<ViewAll href="/faq" label={t.home.faqAll} id="faq" />} />
         <FaqList limit={4} />
       </section>}
 
@@ -210,8 +202,8 @@ export default function Home(): React.JSX.Element  {
             ))}
           </div>
           <div className="mt-10 text-center">
-            <h2 className="text-3xl">{t.home.socialTitle}</h2>
-            <p className="mt-1.5 text-sm text-muted-foreground">{t.home.socialSub}</p>
+            <h2 className="text-3xl">{text("home.socialTitle", t.home.socialTitle, lang)}</h2>
+            <p className="mt-1.5 text-sm text-muted-foreground">{text("home.socialSub", t.home.socialSub, lang)}</p>
           </div>
           <div className="mt-6"><SocialCards /></div>
         </div>
